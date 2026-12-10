@@ -95,7 +95,8 @@
         <p class="line">${esc(p.line)}</p>
         <div class="tags">${p.tags.map(t=>`<a href="${url(PAGE_OF[t])}">${esc(t)}</a>`).join('')}</div>
       </div></section>
-      <div class="reelbox"><div class="reel"><video src="${url('assets/video/'+p.video+'.mp4')}${still?'#t='+(p.t||.5):''}" ${still?'controls preload="metadata"':'autoplay muted loop playsinline preload="auto"'} muted aria-label="${esc(p.name)} loop"></video></div></div>
+      <div class="reelbox"><div class="reel" id="film"><video src="${url('assets/video/'+p.video+'.mp4')}${still?'#t='+(p.t||.5):''}" ${still?'preload="metadata"':'autoplay loop playsinline preload="auto"'} muted aria-label="${esc(p.name)} loop"></video>
+        ${p.film?`<button class="btn" type="button" aria-pressed="false">Play with sound</button>`:''}</div></div>
       <section class="band"><div class="wrap">
         <div class="facts">
           <div><h2>Role</h2><p>${esc(p.role)}</p></div>
@@ -111,6 +112,21 @@
           <span class="vid"><video src="${vsrc(n)}" muted loop playsinline preload="metadata" aria-hidden="true"></video></span></a>
       </div></section>
       <section class="band tight" data-section="cta">${SECTIONS.cta()}</section>`;
+    // The hero plays the short silent loop. "Play with sound" swaps in the full film with audio and controls.
+    const film=$('#film'),fv=$('video',film),fb=$('button',film);
+    if(still&&!p.film)fv.controls=true;
+    fb&&fb.addEventListener('click',()=>{
+      if(fb.getAttribute('aria-pressed')==='true'){fv.muted=true;fv.pause();fb.setAttribute('aria-pressed','false');fb.textContent='Play with sound';return}
+      if(!film.classList.contains('on-sound')){
+        film.classList.add('on-sound');fv.loop=false;fv.src=url(p.film);fv.controls=true;
+        fv.setAttribute('aria-label',`${p.name} film with sound`);
+      }
+      fv.muted=false;fv.play().catch(()=>{});
+      fb.setAttribute('aria-pressed','true');fb.textContent='Pause';
+    });
+    fv.addEventListener('play',()=>{if(fb&&film.classList.contains('on-sound')&&!fv.muted){fb.setAttribute('aria-pressed','true');fb.textContent='Pause'}});
+    fv.addEventListener('pause',()=>{if(fb&&film.classList.contains('on-sound')){fb.setAttribute('aria-pressed','false');fb.textContent='Play with sound'}});
+    fv.addEventListener('volumechange',()=>{if(fb&&film.classList.contains('on-sound')&&fv.muted&&!fv.paused){fb.setAttribute('aria-pressed','false');fb.textContent='Play with sound'}});
   }
 
   /* Work grids: <div data-grid="All" | "Motion" | "Brand Identity|Graphic Design" data-limit="n"></div>

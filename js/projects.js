@@ -8,7 +8,8 @@
    kind      short label under the tile
    line      one-line description at the top of the project page
    tags      any of: 'Brand Identity', 'Graphic Design', 'Motion', '3D'
-   video     file name in assets/video (without .mp4)
+   video     file name in assets/video (without .mp4): the short silent loop
+   film      optional full-length film WITH sound (assets/video/full/<slug>.mp4); adds a "Play with sound" button. Leave out if the source has no audio.
    t         second the still frame is taken from (so no tile opens on a blank frame)
    role      what Dili did
    deliver   list of deliverables
@@ -16,7 +17,7 @@
    confirm   true while the words are Claude's guesses. Shows a small "Dili to confirm" badge on local preview only.
              Delete the line once Dili has checked the entry. Never add client results or quotes that are not real. */
 window.PROJECTS = [
-  {slug:'vent', name:'Vent', kind:'Crypto app', video:'vent', t:6,
+  {slug:'vent', film:'assets/video/full/vent.mp4', name:'Vent', kind:'Crypto app', video:'vent', t:6,
    tags:['Graphic Design','Motion','3D'],
    line:'Launch motion and 3D visuals for a crypto app.',
    role:'Motion and 3D designer',
@@ -30,42 +31,42 @@ window.PROJECTS = [
    deliver:['Brand identity','3D card renders','Launch film'],
    media:[], confirm:true},
 
-  {slug:'krwq', name:'KRWQ', kind:'Stablecoin', video:'krwq', t:6,
+  {slug:'krwq', film:'assets/video/full/krwq.mp4', name:'KRWQ', kind:'Stablecoin', video:'krwq', t:6,
    tags:['Motion'],
    line:'A brand film introducing a Korean won stablecoin.',
    role:'Motion designer',
    deliver:['Brand film','Social cutdowns'],
    media:[], confirm:true},
 
-  {slug:'send', name:'Send', kind:'Payments app', video:'send', t:2.4,
+  {slug:'send', film:'assets/video/full/send.mp4', name:'Send', kind:'Payments app', video:'send', t:2.4,
    tags:['Motion'],
    line:'App launch motion for a payments product.',
    role:'Motion designer',
    deliver:['App launch film','UI motion','Social cutdowns'],
    media:[], confirm:true},
 
-  {slug:'unifai', name:'UnifAI', kind:'AI agents', video:'unifai', t:2.4,
+  {slug:'unifai', film:'assets/video/full/unifai.mp4', name:'UnifAI', kind:'AI agents', video:'unifai', t:2.4,
    tags:['Motion'],
    line:'A product film for an AI agents platform.',
    role:'Motion designer',
    deliver:['Product film','UI motion'],
    media:[], confirm:true},
 
-  {slug:'salypay-ai', name:'Salypay AI', kind:'Fintech app', video:'salypay', t:6,
+  {slug:'salypay-ai', film:'assets/video/full/salypay-ai.mp4', name:'Salypay AI', kind:'Fintech app', video:'salypay', t:6,
    tags:['Motion'],
    line:'App launch motion for an AI-powered fintech app.',
    role:'Motion designer',
    deliver:['App launch film','UI motion'],
    media:[], confirm:true},
 
-  {slug:'tradepal-ai', name:'Tradepal AI', kind:'AI trading', video:'tradepal', t:6,
+  {slug:'tradepal-ai', film:'assets/video/full/tradepal-ai.mp4', name:'Tradepal AI', kind:'AI trading', video:'tradepal', t:6,
    tags:['Brand Identity','Motion'],
    line:'Logo and launch film for an AI trading assistant.',
    role:'Brand and motion designer',
    deliver:['Logo','Logo animation','Launch film'],
    media:[], confirm:true},
 
-  {slug:'hackrowd', name:'Hackrowd', kind:'Security', video:'hackrowd', t:2.4,
+  {slug:'hackrowd', film:'assets/video/full/hackrowd.mp4', name:'Hackrowd', kind:'Security', video:'hackrowd', t:2.4,
    tags:['Motion'],
    line:'An explainer film for a security platform.',
    role:'Motion designer',
@@ -100,7 +101,7 @@ window.PROJECTS = [
    deliver:['Logo','Logo animation'],
    media:[], confirm:true},
 
-  {slug:'aworan-ai', name:'Aworan.ai', kind:'AI', video:'aworan', t:2.4,
+  {slug:'aworan-ai', film:'assets/video/full/aworan-ai.mp4', name:'Aworan.ai', kind:'AI', video:'aworan', t:2.4,
    tags:['Motion'],
    line:'A brand film for an AI image product.',
    role:'Motion designer',
