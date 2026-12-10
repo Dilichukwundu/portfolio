@@ -42,11 +42,16 @@
     R.setPixelRatio(Math.min(devicePixelRatio,2));
     const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,.1,100);C.position.set(0,0,9);
     const G=new THREE.Group();S.add(G);
-    G.add(new THREE.Mesh(new THREE.TorusKnotGeometry(1.3,.44,260,36,2,3),new THREE.MeshStandardMaterial({color:0xf4f2ec,roughness:.22,metalness:.15})));
-    const ball=new THREE.Mesh(new THREE.SphereGeometry(.42,48,48),new THREE.MeshStandardMaterial({color:0x5b6bff,roughness:.3,metalness:.2}));G.add(ball);
-    S.add(new THREE.HemisphereLight(0xdfe3ff,0x101112,.8));
+    const knotM=new THREE.MeshStandardMaterial({roughness:.22,metalness:.15}),ballM=new THREE.MeshStandardMaterial({roughness:.3,metalness:.2});
+    G.add(new THREE.Mesh(new THREE.TorusKnotGeometry(1.3,.44,260,36,2,3),knotM));
+    const ball=new THREE.Mesh(new THREE.SphereGeometry(.42,48,48),ballM);G.add(ball);
+    const hemi=new THREE.HemisphereLight(0xe6ffee,0x101112,.8);S.add(hemi);
     const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(4,5,6);S.add(key);
-    const rim=new THREE.PointLight(0x5b6bff,2,20);rim.position.set(-4,-2,3);S.add(rim);
+    const rim=new THREE.PointLight(0x3dff7a,2,20);rim.position.set(-4,-2,3);S.add(rim);
+    // Follows light and dark mode: a cream knot on dark, a near-black knot on light, green highlight in both
+    const dark=matchMedia('(prefers-color-scheme: dark)');
+    const theme=()=>{const d=dark.matches;knotM.color.set(d?0xf4f2ec:0x1c1d1c);ballM.color.set(d?0x3dff7a:0x2fe26a);hemi.groundColor.set(d?0x101112:0xf6f4ee);rim.intensity=d?2:1.4;R.render(S,C)};
+    theme();dark.addEventListener('change',theme);
     const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
     let vx=.002,vy=.006,down=false,px=0,py=0,run=false;
     const draw=()=>R.render(S,C);
