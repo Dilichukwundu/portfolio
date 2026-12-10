@@ -1,0 +1,182 @@
+/* Dili portfolio, shared script for every page.
+   Load after js/projects.js. Builds the header, footer, work grids, shared sections and project pages. */
+{
+  // Paste your real links here. Any link left empty stays hidden.
+  // "Book a call" falls back to email while the call link is empty.
+  const LINKS={
+    call:'',      // https://cal.com/...
+    whatsapp:'',  // https://wa.me/234...
+    email:'mailto:dilichukwuvictory@gmail.com',
+    resume:'https://drive.google.com/file/d/1yPds69o5Xn8-OzzATjPqBiv3O1xnr2qE/view?usp=sharing',
+    linkedin:'',behance:'',instagram:'',x:''
+  };
+  // Put a photo in assets/img and its path here to replace the "D" circle, e.g. 'assets/img/dili.jpg'
+  const PHOTO='';
+
+  const ROOT=document.currentScript.src.replace(/js\/site\.js(\?.*)?$/,'');
+  const P=window.PROJECTS||[],KW=window.KIND_WORDS||[];
+  const B='Brand Identity',G='Graphic Design',M='Motion',D='3D',CATS=[B,G,M,D];
+  const PAGE_OF={[B]:'brand.html',[G]:'brand.html',[M]:'motion.html',[D]:'3d.html'};
+  const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const local=/^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname);
+  const page=document.body.dataset.page||'';
+  const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const url=p=>ROOT+p;
+  const vsrc=p=>url(`assets/video/${p.video}.mp4#t=${p.t||.5}`);
+
+  /* Header */
+  const NAV=[['Work','work.html','work'],['Brand Design','brand.html','brand'],['Motion','motion.html','motion'],['3D','3d.html','3d'],['About','about.html','about']];
+  const cur=page==='project'?'work':page;
+  const head=$('#site-head');
+  if(head){
+    head.className='nav';
+    head.innerHTML=`<a class="skip" href="#main">Skip to content</a><div class="nav-in">
+      <a class="logo" href="${url('index.html')}" aria-label="Dili, home">dili</a>
+      <button class="btn ghost menu" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
+      <nav id="mainnav" aria-label="Main">${NAV.map(([t,h,k])=>`<a href="${url(h)}"${k===cur?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
+      <a class="btn" data-link="call">Book a call</a></div>`;
+    const menu=$('.menu',head);
+    const setMenu=o=>{head.classList.toggle('open',o);menu.setAttribute('aria-expanded',String(o));menu.textContent=o?'Close':'Menu'};
+    menu.addEventListener('click',()=>setMenu(!head.classList.contains('open')));
+    addEventListener('keydown',e=>{if(e.key==='Escape'&&head.classList.contains('open')){setMenu(false);menu.focus()}});
+    $('#mainnav',head).addEventListener('click',()=>setMenu(false));
+    const solid=()=>head.classList.toggle('solid',scrollY>8);
+    addEventListener('scroll',solid,{passive:true});solid();
+  }
+
+  /* Shared sections: <div data-section="services|process|clients|about-line|faq|cta"></div> */
+  const SECTIONS={
+    services:()=>`<div class="head"><h2>Ways to work <em>together</em></h2><p>Three clear offers. Each has a fixed scope, timeline and price, agreed before we start.</p></div>
+      <div class="svc">
+        <article><h3>Brand sprint</h3><p>A new or refreshed identity, built to move from day one.</p><h4>What you get</h4><ul><li>Strategy and positioning</li><li>Logo, colour and type</li><li>Motion principles for the brand</li><li>Brand guidelines</li></ul><p class="t">About 3 to 4 weeks</p></article>
+        <article><h3>Launch motion pack</h3><p>Everything you need to launch a product or a feature.</p><h4>What you get</h4><ul><li>Launch or explainer film</li><li>Logo animation</li><li>3D product and card shots</li><li>Social cutdowns and ads</li></ul><p class="t">About 2 to 3 weeks</p></article>
+        <article><h3>Design retainer</h3><p>A monthly design partner for teams that ship every week.</p><h4>What you get</h4><ul><li>Campaign and social graphics</li><li>Motion for content and ads</li><li>Ongoing brand care</li><li>Priority turnaround</li></ul><p class="t">Monthly, cancel anytime</p></article>
+      </div>`,
+    process:()=>`<div class="head"><h2>How a project <em>runs</em></h2><p>The same four stages every time, with two rounds of feedback in each.</p></div>
+      <div class="steps">
+        <div><span>1</span><h3>Discover</h3><p>A call and a short brief to agree goals, audience, scope and dates.</p></div>
+        <div><span>2</span><h3>Direct</h3><p>Moodboards and style frames, so we agree the look before anything moves.</p></div>
+        <div><span>3</span><h3>Design</h3><p>Identity, layouts, animation and 3D, shared in previews as it grows.</p></div>
+        <div><span>4</span><h3>Deliver</h3><p>Final files in every format and size, plus a handover guide.</p></div>
+      </div>`,
+    clients:()=>`<div class="head"><h2>Brands I've <em>worked with</em></h2></div>
+      <ul class="clients" aria-label="Clients">${P.map(p=>`<li><a href="${url('work/'+p.slug+'.html')}">${esc(p.name)}</a></li>`).join('')}</ul>
+      ${KW.length?`<div class="quotes">${KW.map(q=>`<figure><blockquote>${esc(q.quote)}</blockquote><figcaption>${esc(q.name)}, ${esc(q.role)}${q.company?', '+esc(q.company):''}</figcaption></figure>`).join('')}</div>`:''}`,
+    'about-line':()=>`<div class="about">
+        <div class="face" aria-hidden="true">${PHOTO?`<img src="${url(PHOTO)}" alt="">`:'D'}</div>
+        <div><p class="kick" style="margin:0 0 8px">About <span class="avail">Open to work</span></p><h2>I'm Dili. I design brands, then make them move in 2D and 3D.</h2><p>Based in Lagos, working with fintech, crypto and AI teams anywhere. Open to freelance projects and full-time roles.</p></div>
+        <a class="btn ghost" href="${url('about.html')}">More about me</a>
+      </div>`,
+    faq:()=>`<div class="faq"><h2>Before you <em>ask</em></h2><div>
+        <details open><summary>How long does a project take?</summary><p>A launch motion pack takes 2 to 3 weeks and a brand sprint 3 to 4 weeks. The retainer runs month to month.</p></details>
+        <details><summary>How many revisions do I get?</summary><p>Two rounds at every stage. We agree the look in style frames before anything moves, so there are few surprises later.</p></details>
+        <details><summary>How does pricing work?</summary><p>Each project has a clear scope and a fixed price, agreed before we start. The design retainer is monthly.</p></details>
+        <details><summary>What do I get at the end?</summary><p>Final files in every format and size you need, plus a handover guide.</p></details>
+        <details><summary>Are you open to full-time roles?</summary><p>Yes, both freelance projects and full-time roles. I'm based in Lagos and work with teams anywhere.</p></details>
+      </div></div>`,
+    cta:()=>`<div class="cta"><h2>Got a launch <em>coming up?</em></h2>
+        <p>Tell me what you're building and when it ships. I reply within one working day.</p>
+        <div class="pill"><a class="btn" data-link="call">Book a call</a><a class="btn ghost" data-link="whatsapp">WhatsApp</a><a class="btn ghost" data-link="email">Email</a></div></div>`
+  };
+  $$('[data-section]').forEach(el=>{const f=SECTIONS[el.dataset.section];if(f)el.innerHTML=f()});
+
+  /* Project page: work/<slug>.html */
+  if(page==='project'){
+    const slug=(new URLSearchParams(location.search).get('p')||location.pathname.split('/').pop().replace(/\.html$/,''));
+    const i=Math.max(0,P.findIndex(p=>p.slug===slug)),p=P[i],n=P[(i+1)%P.length];
+    document.title=`${p.name}, Dili`;
+    const md=$('meta[name=description]');if(md)md.content=`${p.name}: ${p.line}`;
+    $('#main').innerHTML=`
+      <section class="band proj" style="padding-bottom:40px"><div class="wrap">
+        <a class="back" href="${url('work.html')}">&larr; All work</a>
+        <p class="kick" style="margin-top:20px">${esc(p.kind)}${p.confirm&&local?'<span class="check">Dili to confirm</span>':''}</p>
+        <h1>${esc(p.name)}</h1>
+        <p class="line">${esc(p.line)}</p>
+        <div class="tags">${p.tags.map(t=>`<a href="${url(PAGE_OF[t])}">${esc(t)}</a>`).join('')}</div>
+      </div></section>
+      <div class="reelbox"><div class="reel"><video src="${url('assets/video/'+p.video+'.mp4')}${still?'#t='+(p.t||.5):''}" ${still?'controls preload="metadata"':'autoplay muted loop playsinline preload="auto"'} muted aria-label="${esc(p.name)} loop"></video></div></div>
+      <section class="band"><div class="wrap">
+        <div class="facts">
+          <div><h2>Role</h2><p>${esc(p.role)}</p></div>
+          <div><h2>Deliverables</h2><ul>${p.deliver.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
+          <div><h2>Disciplines</h2><ul>${p.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+        </div>
+        ${p.media&&p.media.length?`<div class="gallery" style="margin-top:56px">${p.media.map(m=>m.video
+          ?`<video class="${m.full?'full':''}" src="${url(m.video)}" ${still?'controls':'autoplay'} muted loop playsinline preload="metadata" aria-label="${esc(m.alt||'')}"></video>`
+          :`<img class="${m.full?'full':''}" src="${url(m.src)}" alt="${esc(m.alt||'')}" loading="lazy">`).join('')}</div>`:''}
+      </div></section>
+      <section class="band tight"><div class="wrap">
+        <a class="next" href="${url('work/'+n.slug+'.html')}"><span><small>Next project</small><strong>${esc(n.name)} &rarr;</strong></span>
+          <span class="vid"><video src="${vsrc(n)}" muted loop playsinline preload="metadata" aria-hidden="true"></video></span></a>
+      </div></section>
+      <section class="band tight" data-section="cta">${SECTIONS.cta()}</section>`;
+  }
+
+  /* Work grids: <div data-grid="All" | "Motion" | "Brand Identity|Graphic Design" data-limit="n"></div>
+     with an optional strip: <div data-strip-for="gridId"></div> */
+  $$('[data-grid]').forEach(grid=>{
+    const only=grid.dataset.grid==='All'?CATS:grid.dataset.grid.split('|');
+    const list=P.filter(p=>p.tags.some(t=>only.includes(t)));
+    grid.innerHTML=list.map(p=>`<a class="card" href="${url('work/'+p.slug+'.html')}" data-t="${esc(p.tags.join('|'))}">
+      <div class="vid"><video src="${vsrc(p)}" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="go">View project &rarr;</span></div>
+      <div class="meta"><h3>${esc(p.name)}</h3><span>${esc(p.kind)}</span></div>
+      <div class="tags">${p.tags.map(t=>`<b>${esc(t)}</b>`).join('')}</div></a>`).join('');
+    const strip=$(`[data-strip-for="${grid.id}"]`);
+    if(!strip)return;
+    const cats=['All',...only.filter(c=>list.some(p=>p.tags.includes(c)))];
+    strip.setAttribute('role','group');
+    strip.innerHTML=cats.map((c,i)=>`<button type="button" aria-pressed="${i===0}" data-c="${esc(c)}">${esc(c==='All'?'All work':c)}<sup>${c==='All'?list.length:list.filter(p=>p.tags.includes(c)).length}</sup></button>`).join('');
+    strip.addEventListener('click',e=>{
+      const b=e.target.closest('button');if(!b)return;
+      $$('button',strip).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+      const c=b.dataset.c;
+      $$('.card',grid).forEach(k=>{k.hidden=!(c==='All'||k.dataset.t.split('|').includes(c))});
+    });
+  });
+
+  /* About page: one line per project */
+  const wl=$('[data-worklist]');
+  if(wl)wl.innerHTML=P.map(p=>`<a href="${url('work/'+p.slug+'.html')}"><strong>${esc(p.name)}</strong><span>${esc(p.line)}</span><i>${esc(p.tags.join(', '))}</i></a>`).join('');
+  if(PHOTO)$('[data-photo]').forEach(f=>f.innerHTML=`<img src="${url(PHOTO)}" alt="Dili">`);
+  if(local)document.documentElement.classList.add('local');
+
+  /* Footer */
+  const foot=$('#site-foot');
+  if(foot){
+    foot.className='foot';
+    foot.innerHTML=`<div class="foot-in">
+      <div class="foot-top"><a class="logo" href="${url('index.html')}">dili</a>
+        <nav aria-label="Footer">${NAV.map(([t,h])=>`<a href="${url(h)}">${t}</a>`).join('')}</nav></div>
+      <div class="foot-bot"><span>&copy; ${new Date().getFullYear()} Dili. Brand, motion and 3D, Lagos.</span>
+        <nav aria-label="Social"><a data-link="email">Email</a><a data-link="linkedin">LinkedIn</a><a data-link="behance">Behance</a><a data-link="instagram">Instagram</a><a data-link="x">X</a><a data-link="resume">Resume</a></nav></div>
+    </div>`;
+  }
+
+  /* Links: fill from LINKS, hide the empty ones */
+  $$('[data-link]').forEach(a=>{
+    let u=LINKS[a.dataset.link];
+    if(!u&&a.dataset.link==='call'&&LINKS.email)u=LINKS.email+'?subject='+encodeURIComponent('Booking a call');
+    if(u){a.href=u;if(u.startsWith('http')){a.target='_blank';a.rel='noopener'}}
+    else a.hidden=true;
+  });
+
+  /* Loops play only while on screen, never under reduced motion */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!still)v.play().catch(()=>{});else v.pause()}),{threshold:.2});
+  $$('.card video,.next video,.gallery video').forEach(v=>io.observe(v));
+
+  /* Homepage reel */
+  const reel=$('#reel'),snd=$('#snd');
+  if(reel){
+    if(still){reel.removeAttribute('autoplay');reel.pause()}
+    // Silent play skips the reel's own title card and end card
+    const IN=3.6,OUT=115;
+    const skip=()=>{if(reel.muted&&!still&&!reel.seeking&&(reel.currentTime<IN-.1||reel.currentTime>OUT)&&reel.seekable.length&&reel.seekable.end(0)>IN)reel.currentTime=IN};
+    reel.addEventListener('timeupdate',skip);reel.addEventListener('loadedmetadata',skip);
+    snd&&snd.addEventListener('click',()=>{
+      const on=reel.muted;reel.muted=!on;
+      if(on){reel.currentTime=0;reel.play().catch(()=>{})}
+      snd.setAttribute('aria-pressed',String(on));snd.textContent=on?'Mute reel':'Play reel with sound';
+    });
+  }
+}

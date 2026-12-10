@@ -1,5 +1,5 @@
-/about.html /#about 301
-/all-work.html /#work 301
-/project.html /#work 301
-/playground.html /#work 301
-/contact.html /#contact 301
+/all-work.html /work.html 301
+/project.html /work.html 301
+/playground.html /work.html 301
+/contact.html /about.html#contact 301
+/work/rolo.html /work.html 302

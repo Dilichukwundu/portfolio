@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D design, Dili</title>
+<meta name="description" content="3D design by Dili: product and card renders, 3D scenes for launch films and interactive 3D for websites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="3d">
+<header id="site-head" class="nav"></header>
+
+<main id="main">
+<section class="band phead"><div class="wrap">
+  <p class="kick">3D design</p>
+  <h1>3D you can <em>see, spin and play</em> with</h1>
+  <p>Product and card renders, 3D scenes for launch films, and interactive 3D for websites, so people can drag and explore a brand instead of just looking at it.</p>
+</div></section>
+<section class="band tight"><div class="wrap">
+  <div class="stage"><canvas id="gl" aria-label="Interactive 3D object, drag to rotate"></canvas><small>Live WebGL scene. Drag the object.</small></div>
+</div></section>
+<section class="band tight"><div class="wrap">
+  <div class="head"><h2>3D <em>projects</em></h2></div>
+  <div class="grid" id="grid" data-grid="3D"></div>
+</div></section>
+<section class="band tight" id="contact"><div class="wrap" data-section="cta"></div></section>
+</main>
+
+<footer id="site-foot"></footer>
+<script src="js/projects.js"></script>
+<script src="js/site.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+  const cv=document.getElementById('gl');
+  try{
+    if(!window.THREE)throw 0;
+    const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+    R.setPixelRatio(Math.min(devicePixelRatio,2));
+    const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,.1,100);C.position.set(0,0,9);
+    const G=new THREE.Group();S.add(G);
+    G.add(new THREE.Mesh(new THREE.TorusKnotGeometry(1.3,.44,260,36,2,3),new THREE.MeshStandardMaterial({color:0xf4f2ec,roughness:.22,metalness:.15})));
+    const ball=new THREE.Mesh(new THREE.SphereGeometry(.42,48,48),new THREE.MeshStandardMaterial({color:0x5b6bff,roughness:.3,metalness:.2}));G.add(ball);
+    S.add(new THREE.HemisphereLight(0xdfe3ff,0x101112,.8));
+    const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(4,5,6);S.add(key);
+    const rim=new THREE.PointLight(0x5b6bff,2,20);rim.position.set(-4,-2,3);S.add(rim);
+    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let vx=.002,vy=.006,down=false,px=0,py=0,run=false;
+    const draw=()=>R.render(S,C);
+    cv.addEventListener('pointerdown',e=>{down=true;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+    cv.addEventListener('pointermove',e=>{if(!down)return;vy=(e.clientX-px)*.004;vx=(e.clientY-py)*.004;px=e.clientX;py=e.clientY;if(still){G.rotation.y+=vy;G.rotation.x+=vx;draw()}});
+    const up=()=>{down=false;cv.style.cursor='grab'};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();draw()};
+    new ResizeObserver(fit).observe(cv);fit();
+    ball.position.set(2.2,0,0);
+    const t0=performance.now();
+    const loop=now=>{
+      if(!run)return;
+      const t=(now-t0)/1000;
+      G.rotation.y+=vy;G.rotation.x+=vx;
+      if(!down){vy+=(.006-vy)*.03;vx+=(.002-vx)*.03}
+      ball.position.set(Math.cos(t*1.2)*2.2,Math.sin(t*1.2)*.8,Math.sin(t*1.2)*1.3);
+      rim.position.x=-4+Math.sin(t*.8)*3;
+      draw();requestAnimationFrame(loop);
+    };
+    // Only animate while the stage is on screen
+    if(!still)new IntersectionObserver(([e])=>{const was=run;run=e.isIntersecting;if(run&&!was)requestAnimationFrame(loop)}).observe(cv);
+    draw();
+  }catch(e){cv.parentElement.hidden=true}
+}
+</script>
+</body>
+</html>

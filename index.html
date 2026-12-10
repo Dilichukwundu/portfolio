@@ -3,419 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dili Motion Portfolio</title>
-<meta name="description" content="Dili is a brand, motion and 3D designer in Lagos, working with fintech, crypto and AI teams.">
-<meta name="claude:search" content="Portfolio website for a brand, motion and 3D designer. A full-screen showreel hero with a large serif greeting, a mosaic of looping client motion work for fintech, crypto and AI brands, an interactive 3D scene, services, process, about and contact. Dark, cinematic, editorial look like a Framer designer portfolio.">
+<title>Dili, brand, motion and 3D designer</title>
+<meta name="description" content="Dili is a brand, motion and 3D designer in Lagos, working with fintech, crypto and AI startups.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE occasion: a designer's front door, cinematic and calm, the work does the talking
-   IDEA a screening room: the reel plays first, then a wall of monitors looping client work
-   PICTURE full-screen showreel behind a big serif greeting, then a bento wall of live video tiles
-   COLOUR warm black #121010 ground in both themes, cream ink #f2efe5, reel blue #5b6bff accent
-   TYPE Instrument Serif for display, Geist for text (after Dili's two references)
-   LAYOUT laptop: greeting bottom-left over the reel, mosaic 6 columns; phone: stacked, one tile per row */
-:root{color-scheme:dark;--bg:#121010;--bg2:#1b1817;--ink:#f2efe5;--soft:#a9a39a;--line:#2c2826;--blue:#5b6bff;--blue2:#8f9bff}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;letter-spacing:-.01em}
-h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.02;margin:0;text-wrap:balance}
-h2{font-size:clamp(40px,5.6vw,72px)}
-h3{font-size:28px}
-p{margin:0}
-a{color:inherit}
-em{font-style:italic;color:var(--blue2)}
-.wrap{max-width:1320px;margin:0 auto}
-.band{padding-block:clamp(56px,8vw,120px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
-.nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;padding:14px max(4vw,16px);background:linear-gradient(#121010cc,#12101000)}
-.logo{font:400 30px "Instrument Serif",serif;text-decoration:none}
-.nav nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-left:auto}
-.nav nav a{text-decoration:none;font-size:15px;color:#f2efe5e0;padding:10px 0}
-.nav nav a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#121010;text-decoration:none;font-weight:600;font-size:15px;border:0;cursor:pointer;font-family:inherit}
-.btn.ghost{background:#f2efe514;color:var(--ink);border:1px solid #f2efe533;backdrop-filter:blur(8px)}
-.btn:hover{transform:translateY(-1px)}
-.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
-.hero{position:relative;min-height:min(100svh,980px);display:grid;align-items:end;overflow:hidden;background:#000}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#12101055 0%,#12101000 35%,#121010cc 78%,#121010 100%)}
-.hero .in{position:relative;z-index:2;padding:0 max(4vw,16px) clamp(32px,5vw,64px);display:grid;gap:22px;max-width:1320px;width:100%;margin:0 auto}
-.hero h1{font-size:clamp(48px,8vw,116px);max-width:13ch}
-.into{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:clamp(17px,1.6vw,22px)}
-.into span{color:var(--soft)}
-.into b{font-weight:400}
-.into i{font-style:normal;color:#f2efe555}
-.hrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.snd{margin-left:auto}
-.trust{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;white-space:nowrap}
-.trust div{display:inline-flex;gap:56px;padding-right:56px;animation:tick 40s linear infinite;font:400 34px "Instrument Serif",serif;color:#f2efe5aa}
-@keyframes tick{to{transform:translateX(-50%)}}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:36px}
-.head p{color:var(--soft);max-width:44ch;font-size:17px}
-.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(190px,19vw,290px);gap:14px}
-.tile{position:relative;border-radius:18px;overflow:hidden;background:var(--bg2);text-decoration:none;isolation:isolate}
-.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
-.tile:hover video{transform:scale(1.04)}
-.tile::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(#0000,#000000b3);z-index:1}
-.tile .cap{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:4px 12px}
-.tile h3{font-size:clamp(24px,2.4vw,32px);color:#fff}
-.tile .cap span{font-size:13px;color:#ffffffcc}
-.w2{grid-column:span 2}.w3{grid-column:span 3}.w4{grid-column:span 4}.t2{grid-row:span 2}
-.note{font-size:13px;color:var(--soft);margin-top:18px}
-.three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 56px;align-items:center}
-.three p{color:var(--soft);font-size:17px;margin-top:18px;max-width:42ch}
-.stage{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#2a2f7a,#121010 70%);border:1px solid var(--line)}
-#gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
-.stage small{position:absolute;left:16px;bottom:12px;font-size:13px;color:var(--soft)}
-.svc{border-top:1px solid var(--line)}
-.svc details{border-bottom:1px solid var(--line)}
-.svc summary{list-style:none;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) auto;gap:8px 32px;align-items:baseline;padding:26px 0;cursor:pointer}
-.svc summary::-webkit-details-marker{display:none}
-.svc summary h3{font-size:clamp(30px,3.4vw,44px)}
-.svc summary p{color:var(--soft)}
-.svc summary b{font-weight:500;font-size:14px;white-space:nowrap;color:var(--blue2)}
-.svc ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 26px;padding:0}
-.svc li{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.steps div{background:var(--bg2);border-radius:18px;padding:24px 20px 26px;display:grid;gap:10px;align-content:start}
-.steps span{font:italic 400 40px "Instrument Serif",serif;color:var(--blue2)}
-.steps h3{font-size:30px}
-.steps p{color:var(--soft);font-size:15px}
-.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 64px;align-items:start}
-.about .txt{display:grid;gap:16px;color:var(--soft);font-size:17px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.tags span{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--ink)}
-.contact h2{font-size:clamp(52px,9vw,140px);max-width:12ch}
-.contact p{color:var(--soft);font-size:18px;max-width:48ch;margin-top:22px}
-.contact .hrow{margin-top:30px}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding:26px max(4vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
-footer nav{display:flex;flex-wrap:wrap;gap:20px}
-footer a{text-decoration:none}
-footer a:hover{color:var(--ink)}
-/* v3: header, drag comparison, statement, featured work, FAQ, closer */
-.hero::after{background:radial-gradient(85% 95% at 0% 100%,#121010e6 0%,#121010b8 45%,#12101000 100%),linear-gradient(180deg,#121010b3 0%,#12101000 24%,#12101000 60%,#121010 100%)}
-.hero .in{max-width:none;padding-inline:max(4vw,16px,(100% - 1320px)/2)}
-.hero::after,.hero h1,.hero .into{transition:opacity .4s}
-.hero video{filter:brightness(.62);transition:filter .4s}.hero.watch video{filter:none}
-.hero.watch::after{opacity:.35}.hero.watch h1,.hero.watch .into{opacity:0}
-.nav{transition:background .3s}
-.nav.solid{background:#121010e6;backdrop-filter:blur(14px)}
-.menu{display:none}
-[hidden]{display:none!important}
-.cmp{position:relative;aspect-ratio:16/9;max-height:66svh;width:100%;border-radius:22px;overflow:hidden;background:var(--bg2);--x:50%}
-.cmp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cmp .frozen{filter:grayscale(1) contrast(.9) brightness(.8);clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.cmp .bar{position:absolute;inset:0 auto 0 var(--x);width:2px;margin-left:-1px;background:var(--ink);pointer-events:none}
-.cmp .bar::after{content:"";position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%23121010' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center no-repeat}
-.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
-.cmp:focus-within:has(:focus-visible){outline:2px solid var(--blue2);outline-offset:4px}
-.cmp .lab{position:absolute;bottom:16px;padding:6px 14px;border-radius:99px;background:#121010d9;font-size:14px;pointer-events:none}
-.cmp .l{left:16px}.cmp .r{right:16px}
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.pick button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--soft);font:500 15px Geist,system-ui,sans-serif;cursor:pointer}
-.pick button[aria-pressed=true]{background:var(--bg2);color:var(--ink);border-color:#f2efe555}
-.say{position:relative;min-height:110svh;display:grid;place-items:center;padding:clamp(150px,20vw,260px) max(4vw,16px);overflow:hidden}
-.say p{position:relative;z-index:1;max-width:19ch;text-align:center;font:400 clamp(38px,5.4vw,80px)/1.06 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
-.say p span{opacity:.18;transition:opacity .35s}
-.say p span.on{opacity:1}
-.say video{position:absolute;width:clamp(150px,21vw,320px);aspect-ratio:16/9;object-fit:cover;border-radius:12px}
-.say video:nth-of-type(1){left:4%;top:9%;rotate:-8deg}
-.say video:nth-of-type(2){right:5%;top:12%;rotate:6deg}
-.say video:nth-of-type(3){left:7%;bottom:11%;rotate:5deg}
-.say video:nth-of-type(4){right:4%;bottom:8%;rotate:-7deg}
-.feat{position:relative;padding-bottom:16svh}
-.feat>h2{position:sticky;top:0;height:100svh;display:grid;place-items:center;font-size:min(46vw,92svh);line-height:.8;letter-spacing:-.05em;overflow:hidden}
-.reelcards{position:relative;z-index:1;display:grid;gap:20svh;padding:0 max(4vw,16px);margin-top:-18svh}
-.card{width:min(52vw,820px);color:inherit;text-align:left;background:none;border:0;padding:0;font:inherit;cursor:pointer}
-.card:nth-child(even){justify-self:end}
-.card video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;background:var(--bg2)}
-.card .cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-top:-18px;padding:34px 20px 16px;background:var(--bg2);border-radius:0 0 18px 18px}
-.card video{position:relative;z-index:1}
-.card strong,.tile strong{font:400 32px/1.05 "Instrument Serif",Georgia,serif;letter-spacing:-.02em}
-.card .cap span{color:var(--soft);font-size:15px}
-button.tile{border:0;padding:0;font:inherit;text-align:left;cursor:pointer;color:#fff}
-.view{width:min(1200px,94vw);max-width:none;padding:0;border:0;border-radius:18px;background:var(--bg2);color:var(--ink);overflow:hidden}
-.view::backdrop{background:#0a0909e6}
-.view video{display:block;width:100%;max-height:76svh;background:#000}
-.view div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 14px 14px 20px}
-.view p{font-size:15px;color:var(--soft)}
-.view strong{font:400 28px "Instrument Serif",Georgia,serif;color:var(--ink);margin-right:12px}
-.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 56px;align-items:start}
-.faq details{border-bottom:1px solid var(--line)}
-.faq details:first-child{border-top:1px solid var(--line)}
-.faq summary{list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:19px;font-weight:500;cursor:pointer}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--blue2);font-size:24px;line-height:1.1}
-.faq details[open] summary::after{content:"\2212"}
-.faq details p{color:var(--soft);font-size:17px;max-width:58ch;padding-bottom:24px}
-.contact h2{font-size:clamp(56px,17.5vw,330px);max-width:none;line-height:.92;letter-spacing:-.035em;text-wrap:nowrap}
-.contact h2 em{display:inline-block}
-.contact h2 em.swap{animation:swap .5s cubic-bezier(.22,1,.36,1)}
-@keyframes swap{from{transform:translateY(.22em);opacity:0}}
-.end{background:radial-gradient(90% 120% at 85% 110%,#3a49e0 0%,#1e2360 38%,#12101000 72%)}
-@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(180px,34vw,300px)}.w2,.w3,.w4{grid-column:span 1}.t2{grid-column:span 2;grid-row:span 1}.wide{grid-column:span 2}}
-@media(max-width:720px){.three,.about{grid-template-columns:minmax(0,1fr)}.svc summary{grid-template-columns:minmax(0,1fr)}.nav nav{order:3;width:100%;margin-left:0}.snd{margin-left:0}}
-@media(max-width:560px){.bento{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}.tile{aspect-ratio:16/10}.t2,.wide{grid-column:span 1}.steps{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-@media(max-width:720px){
-.nav nav{display:none}.nav.open nav{display:flex;flex-direction:column;gap:0;font-size:18px}.nav.open{background:#121010}
-.nav.open nav a{font-size:20px}.menu{display:inline-flex;margin-left:auto}.nav{gap:8px}
-.feat>h2{font-size:54vw;place-items:start center;padding-top:110px}.cmp{aspect-ratio:4/5}.faq{grid-template-columns:minmax(0,1fr)}
-.card,.card:nth-child(even){width:88%}.reelcards{gap:12svh}
-.say video{width:40vw}.contact h2{font-size:18.5vw}
-}
-</style>
+<link rel="stylesheet" href="css/site.css">
 </head>
-<body>
-<header class="nav">
-  <a class="logo" href="#top">Dili</a>
-  <button class="btn ghost menu" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
-  <nav id="mainnav" aria-label="Main"><a href="#work">Work</a><a href="#three">3D</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-  <a class="btn" href="#contact">Get in touch</a>
-</header>
+<body data-page="home">
+<header id="site-head" class="nav"></header>
 
-<main id="top">
-<section class="hero" aria-label="Showreel">
-  <video id="reel" src="assets/video/reel-720.mp4" poster="assets/video/reel-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
-  <div class="in">
-    <h1>hi, i'm <em>Dili</em>. I design brands and make them move.</h1>
-    <div class="into"><span>Stuff I do:</span><b>Brand identity</b><i>|</i><b>Motion design</b><i>|</i><b>3D design</b><i>|</i><b>Interactive 3D</b></div>
-    <div class="hrow">
-      <a class="btn" href="#contact">Get in touch</a>
-      <a class="btn ghost" href="#work">See the work</a>
-      <button class="btn ghost snd" id="snd" type="button" aria-pressed="false">Play reel with sound</button>
-    </div>
-  </div>
+<main id="main">
+<section class="band hero">
+  <p class="kick">A one-person studio for brand, motion and 3D</p>
+  <h1>Brand, motion and 3D for fintech, AI and crypto startups</h1>
+  <p class="sub">I help ambitious tech teams look trustworthy, launch loud and stand out, with identities that move from the logo to the launch film.</p>
+  <div class="pill"><a class="btn" data-link="call">Book a call</a><a class="btn ghost" href="#work">See work</a></div>
 </section>
 
-<div class="trust" aria-label="Brands I've made work for"><div id="tk"></div></div>
+<div class="reelbox">
+  <div class="reel">
+    <video id="reel" src="assets/video/reel-720.mp4" poster="assets/video/reel-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Dili 2026 showreel"></video>
+    <button class="btn" id="snd" type="button" aria-pressed="false">Play reel with sound</button>
+  </div>
+</div>
 
-<section class="band" id="compare"><div class="wrap">
-  <div class="head">
-    <h2>Same frame. Now it <em>moves</em>.</h2>
-    <p>Drag across. On the left, one frame from the film, held still. On the right, the finished motion.</p>
-  </div>
-  <div class="cmp" id="cmp">
-    <video class="live" muted loop playsinline preload="metadata"></video>
-    <video class="frozen" muted playsinline preload="auto" aria-hidden="true"></video>
-    <span class="bar"></span><span class="lab l">Still</span><span class="lab r">In motion</span>
-    <input type="range" min="0" max="100" value="50" aria-label="Compare the still frame with the finished motion">
-  </div>
-  <div class="pick" id="pick" role="group" aria-label="Choose a project"></div>
+<section class="band" id="work"><div class="wrap">
+  <div class="head"><h2>Selected <em>work</em></h2><p>Every project is tagged with the skills it used. Pick a discipline to filter, or open a project.</p></div>
+  <div class="strip" data-strip-for="grid" aria-label="Filter work by discipline"></div>
+  <div class="grid" id="grid" data-grid="All"></div>
+  <p class="more"><a class="btn ghost" href="work.html">See all work</a></p>
 </div></section>
 
-<section class="say" id="say" aria-label="What I do">
-  <video src="assets/video/roost.mp4#t=4" muted playsinline preload="metadata" aria-hidden="true"></video>
-  <video src="assets/video/krwq.mp4#t=6" muted playsinline preload="metadata" aria-hidden="true"></video>
-  <video src="assets/video/hackrowd.mp4#t=2.4" muted playsinline preload="metadata" aria-hidden="true"></video>
-  <video src="assets/video/salypay.mp4#t=6" muted playsinline preload="metadata" aria-hidden="true"></video>
-  <p>I design brand identities, then bring them to life with motion and 3D, for products where trust matters: money, crypto and AI.</p>
-</section>
-
-<section id="work">
-  <div class="feat"><h2>Work</h2><div class="reelcards" id="feat"></div></div>
-  <div class="band" style="padding-top:0"><div class="wrap">
-    <div class="head"><h2>More from the <em>wall</em></h2><p>Launch films, logo animation and product motion for fintech, crypto and AI teams. Open any clip to watch it larger.</p></div>
-    <div class="bento" id="bento"></div>
-    <p class="note">Short loops cut from client and personal projects. Full case studies are coming, starting with Rolo.</p>
-  </div></div>
-</section>
-
-<section class="band" id="three" style="padding-top:0"><div class="wrap three">
-  <div>
-    <h2>3D you can <em>play</em> with.</h2>
-    <p>Besides rendered 3D for films and ads, I build interactive 3D for websites and launches, so people can spin, drag and explore a brand. Try it: drag the object.</p>
-  </div>
-  <div class="stage"><canvas id="gl" aria-label="Interactive 3D object, drag to rotate"></canvas><small>Live WebGL scene</small></div>
-</div></section>
-
-<section class="band" id="services" style="padding-top:0"><div class="wrap">
-  <div class="head"><h2>Ways to work <em>together</em></h2><p>Each one has a clear scope, timeline and fixed price. Open one to see what's included.</p></div>
-  <div class="svc">
-    <details open><summary><h3>Brand sprint</h3><p>A new or refreshed identity, built to move from day one.</p><b>3 to 4 weeks</b></summary><ul><li>Strategy and positioning</li><li>Logo, colour, type</li><li>Motion principles</li><li>Brand guidelines</li></ul></details>
-    <details><summary><h3>Launch motion pack</h3><p>Everything you need to launch a product or feature.</p><b>2 to 3 weeks</b></summary><ul><li>Launch or explainer film</li><li>Logo animation</li><li>Social cutdowns and ads</li><li>UI motion</li></ul></details>
-    <details><summary><h3>3D and interactive</h3><p>3D brand worlds people can see, spin and play with.</p><b>2 to 4 weeks</b></summary><ul><li>3D logo and product renders</li><li>Interactive 3D for websites</li><li>3D scenes for films</li><li>Assets for social</li></ul></details>
-    <details><summary><h3>Design retainer</h3><p>A monthly design partner for teams that ship every week.</p><b>Monthly</b></summary><ul><li>Campaign and social graphics</li><li>Motion for content and ads</li><li>Ongoing brand care</li><li>Priority turnaround</li></ul></details>
-  </div>
-</div></section>
-
-<section class="band" id="process" style="padding-top:0"><div class="wrap">
-  <div class="head"><h2>How a project <em>runs</em></h2><p>Clear stages, one shared timeline and two rounds of revisions at every stage.</p></div>
-  <div class="steps">
-    <div><span>1</span><h3>Discover</h3><p>A call and a short brief to agree goals, audience and scope.</p></div>
-    <div><span>2</span><h3>Direct</h3><p>Moodboards and style frames, so we agree the look before anything moves.</p></div>
-    <div><span>3</span><h3>Design</h3><p>Identity, layouts and the key frames for every scene.</p></div>
-    <div><span>4</span><h3>Animate</h3><p>2D and 3D motion, sound and timing, reviewed in previews.</p></div>
-    <div><span>5</span><h3>Deliver</h3><p>Final files in every format and size, plus a handover guide.</p></div>
-  </div>
-</div></section>
-
-<section class="band" id="faq" style="padding-top:0"><div class="wrap faq">
-  <h2>Before you <em>ask</em></h2>
-  <div>
-    <details open><summary>How long does a project take?</summary><p>A launch motion pack takes 2 to 3 weeks, 3D and interactive work 2 to 4 weeks, and a brand sprint 3 to 4 weeks.</p></details>
-    <details><summary>How many revisions do I get?</summary><p>Two rounds at every stage. We agree the look in style frames before anything moves, so there are few surprises later.</p></details>
-    <details><summary>How does pricing work?</summary><p>Each project has a clear scope and a fixed price, agreed before we start. The design retainer is monthly.</p></details>
-    <details><summary>What do I get at the end?</summary><p>Final files in every format and size you need, plus a handover guide.</p></details>
-    <details><summary>Are you open to full-time roles?</summary><p>Yes, both freelance projects and full-time roles. I'm based in Lagos and work with teams anywhere.</p></details>
-  </div>
-</div></section>
-
-<section class="band" id="about" style="padding-top:0"><div class="wrap about">
-  <h2>A designer who makes brands <em>move</em>, in 2D and 3D.</h2>
-  <div class="txt">
-    <p>I obsess over easing, timing and light, the small things that make motion feel expensive.</p>
-    <p>Based in Lagos, working with teams anywhere. Open to freelance projects and full-time roles.</p>
-    <div class="tags"><span>After Effects</span><span>Blender</span><span>Affinity</span><span>Figma</span><span>Cavalry</span></div>
-  </div>
-</div></section>
-
-<section class="band end" id="contact"><div class="wrap contact">
-  <h2 aria-label="Let's move your brand">Let's move<br>your <em id="swap">brand</em></h2>
-  <p>Tell me about your product, your launch date and what you need. I reply within one working day.</p>
-  <div class="hrow"><a class="btn" data-link="email">Email me</a><a class="btn ghost" data-link="call">Book a call</a><a class="btn ghost" data-link="whatsapp">Message on WhatsApp</a><a class="btn ghost" data-link="resume">Resume</a></div>
-</div></section>
+<section class="band tight" id="services"><div class="wrap" data-section="services"></div></section>
+<section class="band tight" id="process"><div class="wrap" data-section="process"></div></section>
+<section class="band tight" id="clients"><div class="wrap" data-section="clients"></div></section>
+<section class="band tight" id="about"><div class="wrap" data-section="about-line"></div></section>
+<section class="band tight" id="faq"><div class="wrap" data-section="faq"></div></section>
+<section class="band tight" id="contact"><div class="wrap" data-section="cta"></div></section>
 </main>
 
-<dialog class="view" id="view" aria-labelledby="vn"><video controls loop muted playsinline></video><div><p><strong id="vn"></strong><span id="vk"></span></p><button class="btn" type="button">Close</button></div></dialog>
-
-<footer>
-  <span>Dili, brand, motion and 3D designer, Lagos</span>
-  <nav aria-label="Social"><a data-link="linkedin">LinkedIn</a><a data-link="behance">Behance</a><a data-link="instagram">Instagram</a><a data-link="x">X</a></nav>
-</footer>
-
-<script>
-{
-  // Paste your real links here. Any link left empty stays hidden.
-  const LINKS={
-    call:'',      // https://cal.com/...
-    whatsapp:'',  // https://wa.me/234...
-    email:'mailto:dilichukwuvictory@gmail.com',
-    resume:'https://drive.google.com/file/d/1yPds69o5Xn8-OzzATjPqBiv3O1xnr2qE/view?usp=sharing',
-    linkedin:'',behance:'',instagram:'',x:''
-  };
-  document.querySelectorAll('[data-link]').forEach(a=>{
-    const u=LINKS[a.dataset.link];
-    if(u){a.href=u;if(u.startsWith('http')){a.target='_blank';a.rel='noopener'}}
-    else a.hidden=true;
-  });
-  // f: featured over the big word. t: second to start on, so no clip opens on a blank frame.
-  const work=[
-    {n:'Mooon',k:'Fintech card, 3D',v:'moon',t:4,f:1},
-    {n:'KRWQ',k:'Stablecoin, brand film',v:'krwq',t:6,f:1},
-    {n:'Vent',k:'Crypto app, launch motion',v:'vent',t:6,f:1},
-    {n:'UnifAI',k:'AI agents, product film',v:'unifai',t:2.4,f:1},
-    {n:'Send',k:'Fintech, app launch',v:'send',t:2.4,c:'w4 t2'},
-    {n:'Tradepal AI',k:'AI trading, logo and film',v:'tradepal',t:6,c:'w2'},
-    {n:'Hackrowd',k:'Security, explainer',v:'hackrowd',t:2.4,c:'w2'},
-    {n:'Salypay AI',k:'Fintech, app launch',v:'salypay',t:6,c:'w2'},
-    {n:'Aworan.ai',k:'AI, brand film',v:'aworan',t:2.4,c:'w2'},
-    {n:'Roost',k:'Logo animation',v:'roost',t:4,c:'w2 wide'}
-  ];
-  const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clip=(w,i,cls)=>`<button type="button" class="${cls}" data-i="${i}" aria-label="Watch ${esc(w.n)}, ${esc(w.k)}"><video src="assets/video/${w.v}.mp4#t=${w.t}" muted loop playsinline preload="metadata"></video><span class="cap"><strong>${esc(w.n)}</strong><span>${esc(w.k)}</span></span></button>`;
-  document.getElementById('feat').innerHTML=work.map((w,i)=>w.f?clip(w,i,'card'):'').join('');
-  document.getElementById('bento').innerHTML=work.map((w,i)=>w.f?'':clip(w,i,'tile '+w.c)).join('');
-
-  // Watch larger
-  const view=document.getElementById('view'),vv=view.querySelector('video');
-  document.getElementById('work').addEventListener('click',e=>{
-    const b=e.target.closest('[data-i]');if(!b)return;
-    const w=work[b.dataset.i];
-    document.getElementById('vn').textContent=w.n;document.getElementById('vk').textContent=w.k;
-    vv.src=`assets/video/${w.v}.mp4`;view.showModal();if(!still)vv.play().catch(()=>{});
-  });
-  view.addEventListener('click',e=>{if(e.target===view||e.target.closest('button'))view.close()});
-  view.addEventListener('close',()=>{vv.pause();vv.removeAttribute('src');vv.load()});
-
-  // Still / in motion
-  const cmp=document.getElementById('cmp'),live=cmp.querySelector('.live'),frozen=cmp.querySelector('.frozen'),pick=document.getElementById('pick');
-  const show=n=>{
-    const w=work.find(w=>w.n===n),seen=!live.paused;
-    live.src=`assets/video/${w.v}.mp4#t=0.5`;frozen.src=`assets/video/${w.v}.mp4#t=${w.t}`;
-    if(seen)live.play().catch(()=>{});
-    pick.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===n)));
-  };
-  pick.innerHTML=['Mooon','Send','Salypay AI'].map(n=>`<button type="button">${n}</button>`).join('');
-  pick.addEventListener('click',e=>{if(e.target.matches('button'))show(e.target.textContent)});
-  cmp.querySelector('input').addEventListener('input',e=>cmp.style.setProperty('--x',e.target.value+'%'));
-  show('Mooon');
-
-  // Statement lights up word by word; header turns solid past the hero
-  const say=document.querySelector('#say p'),nav=document.querySelector('.nav');
-  say.innerHTML=say.textContent.split(' ').map(w=>`<span>${esc(w)}</span>`).join(' ');
-  const ws=[...say.children];
-  const onScroll=()=>{
-    nav.classList.toggle('solid',scrollY>innerHeight*.7);
-    const r=say.getBoundingClientRect(),p=(innerHeight*.85-r.top)/(innerHeight*.35+r.height);
-    ws.forEach((w,i)=>w.classList.toggle('on',still||p>i/ws.length));
-  };
-  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
-
-  const menu=document.querySelector('.menu');
-  const setMenu=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',String(o));menu.textContent=o?'Close':'Menu'};
-  menu.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
-  document.getElementById('mainnav').addEventListener('click',()=>setMenu(false));
-
-  // Closing line swaps its last word, only while on screen
-  if(!still){
-    const sw=document.getElementById('swap'),opts=['brand','launch','product','logo'];let k=0,vis=false;
-    new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(sw);
-    setInterval(()=>{if(!vis)return;sw.textContent=opts[k=++k%opts.length];sw.classList.remove('swap');void sw.offsetWidth;sw.classList.add('swap')},2200);
-  }
-  const names=work.map(w=>esc(w.n)).concat(['Rolo']).map(n=>`<span>${n}</span>`).join('');
-  document.getElementById('tk').innerHTML=names+names;
-  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!still){v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
-  document.querySelectorAll('.tile video,.card video,.cmp .live').forEach(v=>io.observe(v));
-  const reel=document.getElementById('reel'),snd=document.getElementById('snd');
-  if(still){reel.removeAttribute('autoplay');reel.pause()}
-  // Silent background play skips the reel's own title card, so it never sits under the headline
-  const IN=3.6,OUT=115;
-  const skip=()=>{if(reel.muted&&!still&&!reel.seeking&&(reel.currentTime<IN-.1||reel.currentTime>OUT)&&reel.seekable.length&&reel.seekable.end(0)>IN)reel.currentTime=IN};
-  reel.addEventListener('timeupdate',skip);reel.addEventListener('loadedmetadata',skip);skip();
-  snd.addEventListener('click',()=>{
-    const on=reel.muted;reel.muted=!on;
-    if(on){reel.currentTime=0;reel.play().catch(()=>{})}
-    snd.setAttribute('aria-pressed',String(on));reel.parentElement.classList.toggle('watch',on);snd.textContent=on?'Mute reel':'Play reel with sound';
-  });
-}
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-{
-  const cv=document.getElementById('gl');
-  try{
-    if(!window.THREE)throw 0;
-    const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-    R.setPixelRatio(Math.min(devicePixelRatio,2));
-    const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,.1,100);C.position.set(0,0,9);
-    const G=new THREE.Group();S.add(G);
-    const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.3,.44,260,36,2,3),new THREE.MeshStandardMaterial({color:0xf2efe5,roughness:.22,metalness:.15}));G.add(knot);
-    const ball=new THREE.Mesh(new THREE.SphereGeometry(.42,48,48),new THREE.MeshStandardMaterial({color:0x5b6bff,roughness:.3,metalness:.2}));G.add(ball);
-    S.add(new THREE.HemisphereLight(0xdfe3ff,0x121010,.8));
-    const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(4,5,6);S.add(key);
-    const rim=new THREE.PointLight(0x5b6bff,2,20);rim.position.set(-4,-2,3);S.add(rim);
-    let vx=.002,vy=.006,down=false,px=0,py=0;
-    cv.addEventListener('pointerdown',e=>{down=true;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
-    cv.addEventListener('pointermove',e=>{if(!down)return;vy=(e.clientX-px)*.004;vx=(e.clientY-py)*.004;px=e.clientX;py=e.clientY});
-    const up=()=>{down=false;cv.style.cursor='grab'};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-    const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};
-    const ro=new ResizeObserver(fit);ro.observe(cv);fit();
-    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const t0=performance.now();
-    const loop=now=>{
-      const t=(now-t0)/1000;
-      G.rotation.y+=vy;G.rotation.x+=vx;
-      if(!down){vy+=(.006-vy)*.03;vx+=(.002-vx)*.03}
-      ball.position.set(Math.cos(t*1.2)*2.2,Math.sin(t*1.2)*.8,Math.sin(t*1.2)*1.3);
-      rim.position.x=-4+Math.sin(t*.8)*3;
-      R.render(S,C);
-      if(!still)requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
-  }catch(e){cv.remove()}
-}
-</script>
+<footer id="site-foot"></footer>
+<script src="js/projects.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>
