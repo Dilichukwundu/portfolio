@@ -26,7 +26,7 @@
   const vsrc=p=>url(`assets/video/${p.video}.mp4#t=${p.t||.5}`);
 
   /* Header */
-  const NAV=[['Work','work.html','work'],['Brand Design','brand.html','brand'],['Motion','motion.html','motion'],['3D','3d.html','3d'],['About','about.html','about']];
+  const NAV=[['Home','index.html','home'],['Work','work.html','work'],['Brand Design','brand.html','brand'],['Motion','motion.html','motion'],['3D','3d.html','3d'],['About','about.html','about']];
   const cur=page==='project'?'work':page;
   const head=$('#site-head');
   if(head){
