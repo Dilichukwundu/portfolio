@@ -27,7 +27,7 @@ let projects=files.map(f=>{
     name:j.title||slug, kind:j.industry||'', client:j.client||'', year:j.year?String(j.year):'',
     line:j.one_liner||'', tags,
     video:clean(j.loop_video), t:Number(j.still_second)||0.5,
-    film:clean(j.film_with_sound), poster:clean(j.poster),
+    film:clean(j.film_with_sound), portrait:clean(j.portrait_film), poster:clean(j.poster), featured:!!j.featured,
     role:j.role||'', deliver:list(j.deliverables), description:j.description||'',
     media:(j.gallery||[]).filter(g=>g&&clean(g.file)).map(g=>{
       const file=clean(g.file),isVid=g.type==='video'||/\.(mp4|webm|mov)$/i.test(file);
@@ -38,7 +38,7 @@ let projects=files.map(f=>{
 }).filter(p=>p&&!p.draft).sort((a,b)=>a.order-b.order||a.name.localeCompare(b.name));
 
 // Missing files are a warning, not a failure, so one bad upload never takes the site down
-for(const p of projects)for(const f of [p.video,p.film,p.poster,...p.media.map(m=>m.src||m.video)])
+for(const p of projects)for(const f of [p.video,p.film,p.portrait,p.poster,...p.media.map(m=>m.src||m.video)])
   if(f&&!/^https?:/.test(f)&&!fs.existsSync(rel(f)))problems.push(`${p.slug}: file not found: ${f}`);
 
 const L=site.links||{};

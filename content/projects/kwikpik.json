@@ -1,0 +1,29 @@
+{
+  "title": "Kwikpik",
+  "slug": "kwikpik",
+  "order": 1,
+  "featured": true,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "A 40-second concept launch film for Kwikpik, the wallet that pays your bills on autopilot, in landscape and portrait.",
+  "client": "Kwikpik (unsolicited concept)",
+  "year": "2026",
+  "industry": "Concept, fintech app",
+  "tags": [
+    "Motion"
+  ],
+  "loop_video": "assets/video/kwikpik.mp4",
+  "still_second": 3.2,
+  "film_with_sound": "assets/video/full/kwikpik.mp4",
+  "portrait_film": "assets/video/full/kwikpik-portrait.mp4",
+  "poster": "",
+  "role": "Concept, script, style frames and motion design",
+  "deliverables": [
+    "40s launch film, 16:9",
+    "40s launch film, 9:16 for Reels, TikTok and Status",
+    "Style frames",
+    "Voiceover and sound mix"
+  ],
+  "description": "An unsolicited concept piece, not commissioned by Kwikpik. The idea is bills on autopilot: open on the stress of Nigerian bills piling up, freeze the chaos with one purple swipe, then show Kwikpik catching every bill calmly and automatically.",
+  "gallery": []
+}

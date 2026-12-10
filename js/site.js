@@ -96,6 +96,8 @@
       </div></section>
       <div class="reelbox"><div class="reel" id="film"><video src="${url(p.video)}${still?'#t='+(p.t||.5):''}" ${still?'preload="metadata"':'autoplay loop playsinline preload="auto"'} muted aria-label="${esc(p.name)} loop"></video>
         ${p.film?`<button class="btn" type="button" aria-pressed="false">Play with sound</button>`:''}</div></div>
+      ${p.portrait?`<section class="band portrait"><div class="wrap"><div class="phone" id="pfilm"><video src="${url(p.portrait)}${still?'#t='+(p.t||.5):''}" ${still?'preload="metadata"':'autoplay loop playsinline preload="auto"'} muted aria-label="${esc(p.name)} portrait film"></video><button class="btn" type="button" aria-pressed="false">Play with sound</button></div>
+        <div><p class="kick">Portrait cut, 9:16</p><h2>Made for <em>the phone</em></h2><p>The same film, rebuilt for Reels, TikTok and Status, so nothing important gets cropped.</p></div></div></section>`:''}
       <section class="band"><div class="wrap">
         <div class="facts">
           <div><h2>Role</h2><p>${esc(p.role)}</p></div>
@@ -112,21 +114,30 @@
           <span class="vid"><video src="${vsrc(n)}" muted loop playsinline preload="metadata" aria-hidden="true"></video></span></a>
       </div></section>
       <section class="band tight" data-section="cta">${SECTIONS.cta()}</section>`;
-    // The hero plays the short silent loop. "Play with sound" swaps in the full film with audio and controls.
-    const film=$('#film'),fv=$('video',film),fb=$('button',film);
-    if(still&&!p.film)fv.controls=true;
-    fb&&fb.addEventListener('click',()=>{
-      if(fb.getAttribute('aria-pressed')==='true'){fv.muted=true;fv.pause();fb.setAttribute('aria-pressed','false');fb.textContent='Play with sound';return}
-      if(!film.classList.contains('on-sound')){
-        film.classList.add('on-sound');fv.loop=false;fv.src=url(p.film);fv.controls=true;
-        fv.setAttribute('aria-label',`${p.name} film with sound`);
-      }
-      fv.muted=false;fv.play().catch(()=>{});
-      fb.setAttribute('aria-pressed','true');fb.textContent='Pause';
-    });
-    fv.addEventListener('play',()=>{if(fb&&film.classList.contains('on-sound')&&!fv.muted){fb.setAttribute('aria-pressed','true');fb.textContent='Pause'}});
-    fv.addEventListener('pause',()=>{if(fb&&film.classList.contains('on-sound')){fb.setAttribute('aria-pressed','false');fb.textContent='Play with sound'}});
-    fv.addEventListener('volumechange',()=>{if(fb&&film.classList.contains('on-sound')&&fv.muted&&!fv.paused){fb.setAttribute('aria-pressed','false');fb.textContent='Play with sound'}});
+    // Films start as silent loops. "Play with sound" (swaps in the full film if there is one) restarts with audio and controls.
+    // Only one film plays with sound at a time.
+    const players=[];
+    const soundify=(box,src,label)=>{
+      const v=$('video',box),b=$('button',box);
+      if(!b){if(still)v.controls=true;return}
+      const set=on=>{b.setAttribute('aria-pressed',String(on));b.textContent=on?'Pause':'Play with sound'};
+      const quiet=()=>{v.muted=true;v.pause();set(false)};
+      players.push(quiet);
+      b.addEventListener('click',()=>{
+        if(b.getAttribute('aria-pressed')==='true'){quiet();return}
+        players.forEach(q=>q!==quiet&&q());
+        if(!box.classList.contains('on-sound')){
+          box.classList.add('on-sound');v.loop=false;v.controls=true;v.setAttribute('aria-label',label);
+          if(src)v.src=src;else v.currentTime=0;
+        }
+        v.muted=false;v.play().catch(()=>{});set(true);
+      });
+      v.addEventListener('play',()=>{if(box.classList.contains('on-sound')&&!v.muted)set(true)});
+      v.addEventListener('pause',()=>{if(box.classList.contains('on-sound'))set(false)});
+      v.addEventListener('volumechange',()=>{if(box.classList.contains('on-sound')&&v.muted&&!v.paused)set(false)});
+    };
+    soundify($('#film'),p.film&&url(p.film),`${p.name} film with sound`);
+    if(p.portrait)soundify($('#pfilm'),'',`${p.name} portrait film with sound`);
   }
 
   /* Work grids: <div data-grid="All" | "Motion" | "Brand Identity|Graphic Design" data-limit="n"></div>
@@ -134,7 +145,7 @@
   $$('[data-grid]').forEach(grid=>{
     const only=grid.dataset.grid==='All'?CATS:grid.dataset.grid.split('|');
     const list=P.filter(p=>p.tags.some(t=>only.includes(t)));
-    grid.innerHTML=list.map(p=>`<a class="card" href="${url('work/'+p.slug+'.html')}" data-t="${esc(p.tags.join('|'))}">
+    grid.innerHTML=list.map((p,i)=>`<a class="card${p.featured&&i===0?' feature':''}" href="${url('work/'+p.slug+'.html')}" data-t="${esc(p.tags.join('|'))}">
       <div class="vid"><video src="${vsrc(p)}" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="go">View project &rarr;</span></div>
       <div class="meta"><h3>${esc(p.name)}</h3><span>${esc(p.kind)}</span></div>
       <div class="tags">${p.tags.map(t=>`<b>${esc(t)}</b>`).join('')}</div></a>`).join('');

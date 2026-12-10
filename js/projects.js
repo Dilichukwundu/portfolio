@@ -2,6 +2,33 @@
    edit content/projects/<slug>.json and content/site.json instead (or use /admin). */
 window.PROJECTS = [
  {
+  "slug": "kwikpik",
+  "name": "Kwikpik",
+  "kind": "Concept, fintech app",
+  "client": "Kwikpik (unsolicited concept)",
+  "year": "2026",
+  "line": "A 40-second concept launch film for Kwikpik, the wallet that pays your bills on autopilot, in landscape and portrait.",
+  "tags": [
+   "Motion"
+  ],
+  "video": "assets/video/kwikpik.mp4",
+  "t": 3.2,
+  "film": "assets/video/full/kwikpik.mp4",
+  "portrait": "assets/video/full/kwikpik-portrait.mp4",
+  "poster": "",
+  "featured": true,
+  "role": "Concept, script, style frames and motion design",
+  "deliver": [
+   "40s launch film, 16:9",
+   "40s launch film, 9:16 for Reels, TikTok and Status",
+   "Style frames",
+   "Voiceover and sound mix"
+  ],
+  "description": "An unsolicited concept piece, not commissioned by Kwikpik. The idea is bills on autopilot: open on the stress of Nigerian bills piling up, freeze the chaos with one purple swipe, then show Kwikpik catching every bill calmly and automatically.",
+  "media": [],
+  "confirm": true
+ },
+ {
   "slug": "vent",
   "name": "Vent",
   "kind": "Crypto app",
@@ -16,7 +43,9 @@ window.PROJECTS = [
   "video": "assets/video/vent.mp4",
   "t": 6,
   "film": "assets/video/full/vent.mp4",
+  "portrait": "",
   "poster": "",
+  "featured": false,
   "role": "Motion and 3D designer",
   "deliver": [
    "Launch film",
@@ -42,7 +71,9 @@ window.PROJECTS = [
   "video": "assets/video/moon.mp4",
   "t": 4,
   "film": "",
+  "portrait": "",
   "poster": "",
+  "featured": false,
   "role": "Brand, motion and 3D designer",
   "deliver": [
    "Brand identity",
@@ -66,7 +97,9 @@ window.PROJECTS = [
   "video": "assets/video/krwq.mp4",
   "t": 6,
   "film": "assets/video/full/krwq.mp4",
+  "portrait": "",
   "poster": "",
+  "featured": false,
   "role": "Motion designer",
   "deliver": [
    "Brand film",
@@ -89,7 +122,9 @@ window.PROJECTS = [
   "video": "assets/video/send.mp4",
   "t": 2.4,
   "film": "assets/video/full/send.mp4",
+  "portrait": "",
   "poster": "",
+  "featured": false,
   "role": "Motion designer",
   "deliver": [
    "App launch film",
@@ -113,7 +148,9 @@ window.PROJECTS = [
   "video": "assets/video/unifai.mp4",
   "t": 2.4,
   "film": "assets/video/full/unifai.mp4",
+  "portrait": "",
   "poster": "",
+  "featured": false,
   "role": "Motion designer",
   "deliver": [
    "Product film",
@@ -136,7 +173,9 @@ window.PROJECTS = [
   "video": "assets/video/salypay.mp4",
   "t": 6,
   "film": "assets/video/full/salypay-ai.mp4",
+  "portrait": "",
   "poster": "",
+  "featured": false,
   "role": "Motion designer",
   "deliver": [
    "App launch film",
@@ -160,7 +199,9 @@ window.PROJECTS = [
   "video": "assets/video/tradepal.mp4",
   "t": 6,
   "film": "assets/video/full/tradepal-ai.mp4",
+  "portrait": "",
   "poster": "",
+  "featured": false,
   "role": "Brand and motion designer",
   "deliver": [
    "Logo",
@@ -184,7 +225,9 @@ window.PROJECTS = [
   "video": "assets/video/hackrowd.mp4",
   "t": 2.4,
   "film": "assets/video/full/hackrowd.mp4",
+  "portrait": "",
   "poster": "",
+  "featured": false,
   "role": "Motion designer",
   "deliver": [
    "Explainer film",
@@ -207,7 +250,9 @@ window.PROJECTS = [
   "video": "assets/video/glona.mp4",
   "t": 1,
   "film": "",
+  "portrait": "",
   "poster": "",
+  "featured": false,
   "role": "Brand designer",
   "deliver": [
    "Logo and mark",
@@ -232,7 +277,9 @@ window.PROJECTS = [
   "video": "assets/video/pryse.mp4",
   "t": 1,
   "film": "",
+  "portrait": "",
   "poster": "",
+  "featured": false,
   "role": "Brand and graphic designer",
   "deliver": [
    "Brand identity",
@@ -256,7 +303,9 @@ window.PROJECTS = [
   "video": "assets/video/silverline.mp4",
   "t": 1,
   "film": "",
+  "portrait": "",
   "poster": "",
+  "featured": false,
   "role": "Graphic designer",
   "deliver": [
    "Social graphics",
@@ -280,7 +329,9 @@ window.PROJECTS = [
   "video": "assets/video/roost.mp4",
   "t": 4,
   "film": "",
+  "portrait": "",
   "poster": "",
+  "featured": false,
   "role": "Brand and motion designer",
   "deliver": [
    "Logo",
@@ -303,7 +354,9 @@ window.PROJECTS = [
   "video": "assets/video/aworan.mp4",
   "t": 2.4,
   "film": "assets/video/full/aworan-ai.mp4",
+  "portrait": "",
   "poster": "",
+  "featured": false,
   "role": "Motion designer",
   "deliver": [
    "Brand film"
