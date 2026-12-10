@@ -1,0 +1,10 @@
+# Netlify runs the build on every push, including every save in /admin.
+# It turns content/ into js/projects.js and the work/<slug>.html pages.
+[build]
+  command = "node tools/make-project-pages.js"
+  publish = "."
+
+[[headers]]
+  for = "/js/projects.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

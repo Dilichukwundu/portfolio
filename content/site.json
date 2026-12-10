@@ -1,0 +1,79 @@
+{
+  "links": {
+    "email": "dilichukwuvictory@gmail.com",
+    "booking": "",
+    "whatsapp": "",
+    "resume": "https://drive.google.com/file/d/1yPds69o5Xn8-OzzATjPqBiv3O1xnr2qE/view?usp=sharing",
+    "linkedin": "",
+    "behance": "",
+    "instagram": "",
+    "x": ""
+  },
+  "photo": "",
+  "clients": [
+    {
+      "name": "Vent",
+      "logo": ""
+    },
+    {
+      "name": "Mooon",
+      "logo": ""
+    },
+    {
+      "name": "KRWQ",
+      "logo": ""
+    },
+    {
+      "name": "Send",
+      "logo": ""
+    },
+    {
+      "name": "UnifAI",
+      "logo": ""
+    },
+    {
+      "name": "Salypay AI",
+      "logo": ""
+    },
+    {
+      "name": "Tradepal AI",
+      "logo": ""
+    },
+    {
+      "name": "Hackrowd",
+      "logo": ""
+    },
+    {
+      "name": "Glona",
+      "logo": ""
+    },
+    {
+      "name": "Pryse",
+      "logo": ""
+    },
+    {
+      "name": "Silverline",
+      "logo": ""
+    },
+    {
+      "name": "Roost",
+      "logo": ""
+    },
+    {
+      "name": "Aworan.ai",
+      "logo": ""
+    }
+  ],
+  "kind_words": [],
+  "about": {
+    "title_line": "Brand, motion and 3D designer",
+    "open_to_work": true,
+    "headline": "I'm Dili. I design brands and make them move.",
+    "paragraphs": [
+      "I help startups launch with a brand people trust, mostly in fintech, crypto and AI, where looking credible is half the product.",
+      "My work usually starts with an identity and ends with a launch: the mark, colour and type, then the launch film, the product motion and the 3D shots that carry it into the world. Keeping all of it in one pair of hands keeps a brand consistent from the first frame to the last.",
+      "I work across brand identity, graphic design, motion design and 3D, in After Effects, Cavalry, Blender, Affinity and Figma.",
+      "Based in Lagos, working with teams anywhere. Open to freelance projects and full-time roles."
+    ]
+  }
+}

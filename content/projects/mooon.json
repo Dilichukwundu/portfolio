@@ -1,0 +1,28 @@
+{
+  "title": "Mooon",
+  "slug": "mooon",
+  "order": 20,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "Brand identity and a 3D card launch for a fintech card product.",
+  "client": "Mooon",
+  "year": "",
+  "industry": "Fintech card",
+  "tags": [
+    "Brand Identity",
+    "Motion",
+    "3D"
+  ],
+  "loop_video": "assets/video/moon.mp4",
+  "still_second": 4,
+  "film_with_sound": "",
+  "poster": "",
+  "role": "Brand, motion and 3D designer",
+  "deliverables": [
+    "Brand identity",
+    "3D card renders",
+    "Launch film"
+  ],
+  "description": "",
+  "gallery": []
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Aworan.ai",
+  "slug": "aworan-ai",
+  "order": 130,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "A brand film for an AI image product.",
+  "client": "Aworan.ai",
+  "year": "",
+  "industry": "AI",
+  "tags": [
+    "Motion"
+  ],
+  "loop_video": "assets/video/aworan.mp4",
+  "still_second": 2.4,
+  "film_with_sound": "assets/video/full/aworan-ai.mp4",
+  "poster": "",
+  "role": "Motion designer",
+  "deliverables": [
+    "Brand film"
+  ],
+  "description": "",
+  "gallery": []
+}

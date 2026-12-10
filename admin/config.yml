@@ -1,0 +1,120 @@
+# Editor settings for Sveltia CMS (open /admin on the site).
+# Every save is a commit to main on GitHub; Netlify then rebuilds the site (netlify.toml).
+backend:
+  name: github
+  repo: Dilichukwundu/portfolio
+  branch: main
+  # Login uses Netlify's GitHub OAuth provider (Netlify > Project configuration > Access & security > OAuth).
+
+site_url: https://dinduportfolio.netlify.app
+display_url: https://dinduportfolio.netlify.app
+
+# Images you upload go here unless a field says otherwise
+media_folder: assets/img/uploads
+public_folder: /assets/img/uploads
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    description: One entry per project. Lower "Order" numbers come first on the site.
+    folder: content/projects
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: title
+    slug: "{{fields.slug}}"
+    summary: "{{title}} · {{industry}}"
+    sortable_fields: [order, title]
+    fields:
+      - {name: title, label: Project name, widget: string}
+      - {name: slug, label: Page address, widget: string, hint: "Lowercase words joined by dashes, e.g. new-bank. The page will be work/new-bank.html. Don't change it after the project is live.", pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use lowercase letters, numbers and dashes only']}
+      - {name: order, label: Order, widget: number, value_type: int, default: 100, hint: "Lower numbers show first. Current projects use 10, 20, 30..."}
+      - {name: draft, label: Hide from the site (draft), widget: boolean, default: false, required: false}
+      - {name: needs_check, label: Words still need checking, widget: boolean, default: false, required: false, hint: "Shows an orange badge on the local preview only. Never shows on the live site."}
+      - {name: one_liner, label: One-line description, widget: string}
+      - {name: client, label: Client, widget: string, required: false}
+      - {name: year, label: Year, widget: string, required: false}
+      - {name: industry, label: Short label under the tile, widget: string, hint: "e.g. Fintech card, Crypto app, AI agents"}
+      - name: tags
+        label: Disciplines
+        widget: select
+        multiple: true
+        min: 1
+        options: [Brand Identity, Graphic Design, Motion, 3D]
+      - name: loop_video
+        label: Short silent loop (tiles and top of the page)
+        widget: file
+        media_folder: /assets/video
+        public_folder: /assets/video
+        hint: "MP4, a few seconds, no sound, under about 2 MB."
+      - {name: still_second, label: Second to show as the still frame, widget: number, value_type: float, default: 1, required: false}
+      - name: film_with_sound
+        label: Full film with sound (optional)
+        widget: file
+        required: false
+        media_folder: /assets/video/full
+        public_folder: /assets/video/full
+        hint: "Adds a 'Play with sound' button. MP4 under about 20 MB: compress it first (1280 wide, H.264)."
+      - {name: poster, label: Poster image (optional), widget: image, required: false}
+      - {name: role, label: My role, widget: string}
+      - {name: deliverables, label: Deliverables, widget: list, hint: "One per line, e.g. Logo, Launch film"}
+      - {name: description, label: Longer description (optional), widget: text, required: false, hint: "Leave a blank line between paragraphs. Only real facts, no made-up results or quotes."}
+      - name: gallery
+        label: More images and videos
+        widget: list
+        required: false
+        summary: "{{fields.caption}}"
+        fields:
+          - {name: type, label: Type, widget: select, options: [image, video], default: image}
+          - {name: file, label: File, widget: file, hint: "Images: JPG or WebP. Videos: MP4 under about 20 MB."}
+          - {name: caption, label: Caption, widget: string, required: false}
+          - {name: full_width, label: Full width, widget: boolean, default: false, required: false}
+
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Links, brands and about
+        file: content/site.json
+        format: json
+        fields:
+          - name: links
+            label: Links (empty ones stay hidden)
+            widget: object
+            fields:
+              - {name: email, label: Email address, widget: string, required: false}
+              - {name: booking, label: Book a call link, widget: string, required: false, hint: "e.g. https://cal.com/your-name. While empty, Book a call opens an email."}
+              - {name: whatsapp, label: WhatsApp number or link, widget: string, required: false, hint: "e.g. +234 801 234 5678"}
+              - {name: resume, label: Resume link, widget: string, required: false}
+              - {name: linkedin, label: LinkedIn, widget: string, required: false}
+              - {name: behance, label: Behance, widget: string, required: false}
+              - {name: instagram, label: Instagram, widget: string, required: false}
+              - {name: x, label: X, widget: string, required: false}
+          - {name: photo, label: My photo, widget: image, required: false}
+          - name: clients
+            label: Brands I've worked with (sliding row)
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - {name: name, label: Brand name, widget: string}
+              - {name: logo, label: Logo (optional, SVG or PNG on a clear background), widget: image, required: false}
+          - name: kind_words
+            label: Kind words (only real quotes; hidden while empty)
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - {name: quote, label: Quote, widget: text}
+              - {name: name, label: Name, widget: string}
+              - {name: role, label: Role, widget: string}
+              - {name: company, label: Company, widget: string, required: false}
+          - name: about
+            label: About page
+            widget: object
+            fields:
+              - {name: title_line, label: Line above the headline, widget: string}
+              - {name: open_to_work, label: Show "Open to work", widget: boolean, default: true}
+              - {name: headline, label: Headline, widget: string}
+              - {name: paragraphs, label: Paragraphs, widget: list, field: {name: paragraph, label: Paragraph, widget: text}}

@@ -1,0 +1,27 @@
+{
+  "title": "Pryse",
+  "slug": "pryse",
+  "order": 100,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "Brand and campaign graphics for a shopping app.",
+  "client": "Pryse",
+  "year": "",
+  "industry": "Shopping",
+  "tags": [
+    "Brand Identity",
+    "Graphic Design"
+  ],
+  "loop_video": "assets/video/pryse.mp4",
+  "still_second": 1,
+  "film_with_sound": "",
+  "poster": "",
+  "role": "Brand and graphic designer",
+  "deliverables": [
+    "Brand identity",
+    "Campaign ads",
+    "Social graphics"
+  ],
+  "description": "",
+  "gallery": []
+}

@@ -1,0 +1,25 @@
+{
+  "title": "KRWQ",
+  "slug": "krwq",
+  "order": 30,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "A brand film introducing a Korean won stablecoin.",
+  "client": "KRWQ",
+  "year": "",
+  "industry": "Stablecoin",
+  "tags": [
+    "Motion"
+  ],
+  "loop_video": "assets/video/krwq.mp4",
+  "still_second": 6,
+  "film_with_sound": "assets/video/full/krwq.mp4",
+  "poster": "",
+  "role": "Motion designer",
+  "deliverables": [
+    "Brand film",
+    "Social cutdowns"
+  ],
+  "description": "",
+  "gallery": []
+}

@@ -1,0 +1,25 @@
+{
+  "title": "UnifAI",
+  "slug": "unifai",
+  "order": 50,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "A product film for an AI agents platform.",
+  "client": "UnifAI",
+  "year": "",
+  "industry": "AI agents",
+  "tags": [
+    "Motion"
+  ],
+  "loop_video": "assets/video/unifai.mp4",
+  "still_second": 2.4,
+  "film_with_sound": "assets/video/full/unifai.mp4",
+  "poster": "",
+  "role": "Motion designer",
+  "deliverables": [
+    "Product film",
+    "UI motion"
+  ],
+  "description": "",
+  "gallery": []
+}

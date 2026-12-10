@@ -1,0 +1,25 @@
+{
+  "title": "Silverline",
+  "slug": "silverline",
+  "order": 110,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "Graphics for a content studio and its rentable sets.",
+  "client": "Silverline",
+  "year": "",
+  "industry": "Content studio",
+  "tags": [
+    "Graphic Design"
+  ],
+  "loop_video": "assets/video/silverline.mp4",
+  "still_second": 1,
+  "film_with_sound": "",
+  "poster": "",
+  "role": "Graphic designer",
+  "deliverables": [
+    "Social graphics",
+    "Set catalogue"
+  ],
+  "description": "",
+  "gallery": []
+}

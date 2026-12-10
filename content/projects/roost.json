@@ -1,0 +1,26 @@
+{
+  "title": "Roost",
+  "slug": "roost",
+  "order": 120,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "Brand identity and logo animation for a real estate company.",
+  "client": "Roost",
+  "year": "",
+  "industry": "Real estate",
+  "tags": [
+    "Brand Identity",
+    "Motion"
+  ],
+  "loop_video": "assets/video/roost.mp4",
+  "still_second": 4,
+  "film_with_sound": "",
+  "poster": "",
+  "role": "Brand and motion designer",
+  "deliverables": [
+    "Logo",
+    "Logo animation"
+  ],
+  "description": "",
+  "gallery": []
+}

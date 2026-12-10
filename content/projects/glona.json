@@ -1,0 +1,26 @@
+{
+  "title": "Glona",
+  "slug": "glona",
+  "order": 90,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "A bold, yellow-and-black brand identity built around a single G mark.",
+  "client": "Glona",
+  "year": "",
+  "industry": "Brand identity",
+  "tags": [
+    "Brand Identity"
+  ],
+  "loop_video": "assets/video/glona.mp4",
+  "still_second": 1,
+  "film_with_sound": "",
+  "poster": "",
+  "role": "Brand designer",
+  "deliverables": [
+    "Logo and mark",
+    "Colour and type",
+    "Brand guidelines"
+  ],
+  "description": "",
+  "gallery": []
+}

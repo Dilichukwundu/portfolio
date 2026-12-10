@@ -1,0 +1,25 @@
+{
+  "title": "Hackrowd",
+  "slug": "hackrowd",
+  "order": 80,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "An explainer film for a security platform.",
+  "client": "Hackrowd",
+  "year": "",
+  "industry": "Security",
+  "tags": [
+    "Motion"
+  ],
+  "loop_video": "assets/video/hackrowd.mp4",
+  "still_second": 2.4,
+  "film_with_sound": "assets/video/full/hackrowd.mp4",
+  "poster": "",
+  "role": "Motion designer",
+  "deliverables": [
+    "Explainer film",
+    "Social cutdowns"
+  ],
+  "description": "",
+  "gallery": []
+}

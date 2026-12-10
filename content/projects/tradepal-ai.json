@@ -1,0 +1,27 @@
+{
+  "title": "Tradepal AI",
+  "slug": "tradepal-ai",
+  "order": 70,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "Logo and launch film for an AI trading assistant.",
+  "client": "Tradepal AI",
+  "year": "",
+  "industry": "AI trading",
+  "tags": [
+    "Brand Identity",
+    "Motion"
+  ],
+  "loop_video": "assets/video/tradepal.mp4",
+  "still_second": 6,
+  "film_with_sound": "assets/video/full/tradepal-ai.mp4",
+  "poster": "",
+  "role": "Brand and motion designer",
+  "deliverables": [
+    "Logo",
+    "Logo animation",
+    "Launch film"
+  ],
+  "description": "",
+  "gallery": []
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Salypay AI",
+  "slug": "salypay-ai",
+  "order": 60,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "App launch motion for an AI-powered fintech app.",
+  "client": "Salypay AI",
+  "year": "",
+  "industry": "Fintech app",
+  "tags": [
+    "Motion"
+  ],
+  "loop_video": "assets/video/salypay.mp4",
+  "still_second": 6,
+  "film_with_sound": "assets/video/full/salypay-ai.mp4",
+  "poster": "",
+  "role": "Motion designer",
+  "deliverables": [
+    "App launch film",
+    "UI motion"
+  ],
+  "description": "",
+  "gallery": []
+}

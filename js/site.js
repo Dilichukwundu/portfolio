@@ -1,17 +1,9 @@
 /* Dili portfolio, shared script for every page.
    Load after js/projects.js. Builds the header, footer, work grids, shared sections and project pages. */
 {
-  // Paste your real links here. Any link left empty stays hidden.
-  // "Book a call" falls back to email while the call link is empty.
-  const LINKS={
-    call:'',      // https://cal.com/...
-    whatsapp:'',  // https://wa.me/234...
-    email:'mailto:dilichukwuvictory@gmail.com',
-    resume:'https://drive.google.com/file/d/1yPds69o5Xn8-OzzATjPqBiv3O1xnr2qE/view?usp=sharing',
-    linkedin:'',behance:'',instagram:'',x:''
-  };
-  // Put a photo in assets/img and its path here to replace the "D" circle, e.g. 'assets/img/dili.jpg'
-  const PHOTO='';
+  // Links, photo, client names and about text come from content/site.json (edit in /admin).
+  // Any link left empty stays hidden. "Book a call" falls back to email while the booking link is empty.
+  const SITE=window.SITE||{},LINKS=SITE.links||{},PHOTO=SITE.photo||'';
 
   const ROOT=document.currentScript.src.replace(/js\/site\.js(\?.*)?$/,'');
   const P=window.PROJECTS||[],KW=window.KIND_WORDS||[];
@@ -23,7 +15,7 @@
   const page=document.body.dataset.page||'';
   const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
   const url=p=>ROOT+p;
-  const vsrc=p=>url(`assets/video/${p.video}.mp4#t=${p.t||.5}`);
+  const vsrc=p=>url(`${p.video}#t=${p.t||.5}`);
 
   /* Header */
   const NAV=[['Home','index.html','home'],['Work','work.html','work'],['Brand Design','brand.html','brand'],['Motion','motion.html','motion'],['3D','3d.html','3d'],['About','about.html','about']];
@@ -60,8 +52,15 @@
         <div><span>3</span><h3>Design</h3><p>Identity, layouts, animation and 3D, shared in previews as it grows.</p></div>
         <div><span>4</span><h3>Deliver</h3><p>Final files in every format and size, plus a handover guide.</p></div>
       </div>`,
-    clients:()=>`<div class="head"><h2>Brands I've <em>worked with</em></h2></div>
-      <ul class="clients" aria-label="Clients">${P.map(p=>`<li><a href="${url('work/'+p.slug+'.html')}">${esc(p.name)}</a></li>`).join('')}</ul>
+    clients:()=>{
+      // One line that slides across the screen. The set is drawn twice so the loop is seamless.
+      const C=(SITE.clients&&SITE.clients.length?SITE.clients:P.map(p=>({name:p.name})));
+      const item=c=>{const pr=P.find(p=>p.name===c.name),inner=c.logo?`<img src="${url(c.logo)}" alt="${esc(c.name)}" loading="lazy">`:esc(c.name);
+        return `<li>${pr?`<a href="${url('work/'+pr.slug+'.html')}">${inner}</a>`:`<span>${inner}</span>`}</li>`};
+      const set=C.map(item).join('');
+      return `<div class="head"><h2>Brands I've <em>worked with</em></h2></div>
+      <div class="marquee"><ul class="clients" aria-label="Clients">${set}</ul><ul class="clients" aria-hidden="true">${set.replace(/<a /g,'<a tabindex="-1" ')}</ul></div>${SECTIONS._quotes()}`},
+    _quotes:()=>`
       ${KW.length?`<div class="quotes">${KW.map(q=>`<figure><blockquote>${esc(q.quote)}</blockquote><figcaption>${esc(q.name)}, ${esc(q.role)}${q.company?', '+esc(q.company):''}</figcaption></figure>`).join('')}</div>`:''}`,
     'about-line':()=>`<div class="about">
         <div class="face" aria-hidden="true">${PHOTO?`<img src="${url(PHOTO)}" alt="">`:'D'}</div>
@@ -90,12 +89,12 @@
     $('#main').innerHTML=`
       <section class="band proj" style="padding-bottom:40px"><div class="wrap">
         <a class="back" href="${url('work.html')}">&larr; All work</a>
-        <p class="kick" style="margin-top:20px">${esc(p.kind)}${p.confirm&&local?'<span class="check">Dili to confirm</span>':''}</p>
+        <p class="kick" style="margin-top:20px">${esc([p.kind,p.year].filter(Boolean).join(', '))}${p.confirm&&local?'<span class="check">Dili to confirm</span>':''}</p>
         <h1>${esc(p.name)}</h1>
         <p class="line">${esc(p.line)}</p>
         <div class="tags">${p.tags.map(t=>`<a href="${url(PAGE_OF[t])}">${esc(t)}</a>`).join('')}</div>
       </div></section>
-      <div class="reelbox"><div class="reel" id="film"><video src="${url('assets/video/'+p.video+'.mp4')}${still?'#t='+(p.t||.5):''}" ${still?'preload="metadata"':'autoplay loop playsinline preload="auto"'} muted aria-label="${esc(p.name)} loop"></video>
+      <div class="reelbox"><div class="reel" id="film"><video src="${url(p.video)}${still?'#t='+(p.t||.5):''}" ${still?'preload="metadata"':'autoplay loop playsinline preload="auto"'} muted aria-label="${esc(p.name)} loop"></video>
         ${p.film?`<button class="btn" type="button" aria-pressed="false">Play with sound</button>`:''}</div></div>
       <section class="band"><div class="wrap">
         <div class="facts">
@@ -103,6 +102,7 @@
           <div><h2>Deliverables</h2><ul>${p.deliver.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
           <div><h2>Disciplines</h2><ul>${p.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
         </div>
+        ${p.description?`<div class="story">${p.description.split(/\n\s*\n/).map(t=>`<p>${esc(t.trim())}</p>`).join('')}</div>`:''}
         ${p.media&&p.media.length?`<div class="gallery" style="margin-top:56px">${p.media.map(m=>m.video
           ?`<video class="${m.full?'full':''}" src="${url(m.video)}" ${still?'controls':'autoplay'} muted loop playsinline preload="metadata" aria-label="${esc(m.alt||'')}"></video>`
           :`<img class="${m.full?'full':''}" src="${url(m.src)}" alt="${esc(m.alt||'')}" loading="lazy">`).join('')}</div>`:''}
@@ -154,7 +154,14 @@
   /* About page: one line per project */
   const wl=$('[data-worklist]');
   if(wl)wl.innerHTML=P.map(p=>`<a href="${url('work/'+p.slug+'.html')}"><strong>${esc(p.name)}</strong><span>${esc(p.line)}</span><i>${esc(p.tags.join(', '))}</i></a>`).join('');
-  if(PHOTO)$('[data-photo]').forEach(f=>f.innerHTML=`<img src="${url(PHOTO)}" alt="Dili">`);
+  const ab=$('[data-about]'),A=SITE.about||{};
+  if(ab&&A.paragraphs&&A.paragraphs.length){
+    const h1=$('[data-about-headline]');if(h1&&A.headline)h1.innerHTML=esc(A.headline).replace(/move\.?$/,m=>`<em>${m.replace('.','')}</em>${m.endsWith('.')?'.':''}`);
+    const tl=$('[data-about-title]');if(tl&&A.title_line)tl.firstChild.textContent=A.title_line+' ';
+    const av=$('.avail');if(av&&A.open_to_work===false)av.hidden=true;
+    ab.innerHTML=A.paragraphs.map(t=>`<p>${esc(t)}</p>`).join('');
+  }
+  if(PHOTO)$$('[data-photo]').forEach(f=>f.innerHTML=`<img src="${url(PHOTO)}" alt="Dili">`);
   if(local)document.documentElement.classList.add('local');
 
   /* Footer */

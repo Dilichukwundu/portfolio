@@ -1,0 +1,26 @@
+{
+  "title": "Send",
+  "slug": "send",
+  "order": 40,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "App launch motion for a payments product.",
+  "client": "Send",
+  "year": "",
+  "industry": "Payments app",
+  "tags": [
+    "Motion"
+  ],
+  "loop_video": "assets/video/send.mp4",
+  "still_second": 2.4,
+  "film_with_sound": "assets/video/full/send.mp4",
+  "poster": "",
+  "role": "Motion designer",
+  "deliverables": [
+    "App launch film",
+    "UI motion",
+    "Social cutdowns"
+  ],
+  "description": "",
+  "gallery": []
+}
