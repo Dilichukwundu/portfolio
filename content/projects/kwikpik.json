@@ -25,5 +25,105 @@
     "Voiceover and sound mix"
   ],
   "description": "An unsolicited concept piece, not commissioned by Kwikpik. The idea is bills on autopilot: open on the stress of Nigerian bills piling up, freeze the chaos with one purple swipe, then show Kwikpik catching every bill calmly and automatically.",
-  "gallery": []
+  "gallery": [
+    {
+      "type": "image",
+      "file": "assets/img/kwikpik/landscape-01.jpg",
+      "caption": "16:9 style frame 1, Hook",
+      "full_width": false,
+      "tall": false
+    },
+    {
+      "type": "image",
+      "file": "assets/img/kwikpik/landscape-02.jpg",
+      "caption": "16:9 style frame 2, Turn",
+      "full_width": false,
+      "tall": false
+    },
+    {
+      "type": "image",
+      "file": "assets/img/kwikpik/landscape-03.jpg",
+      "caption": "16:9 style frame 3, Bills",
+      "full_width": false,
+      "tall": false
+    },
+    {
+      "type": "image",
+      "file": "assets/img/kwikpik/landscape-04.jpg",
+      "caption": "16:9 style frame 4, Transfer",
+      "full_width": false,
+      "tall": false
+    },
+    {
+      "type": "image",
+      "file": "assets/img/kwikpik/landscape-05.jpg",
+      "caption": "16:9 style frame 5, Stablecoins",
+      "full_width": false,
+      "tall": false
+    },
+    {
+      "type": "image",
+      "file": "assets/img/kwikpik/landscape-06.jpg",
+      "caption": "16:9 style frame 6, Rewards",
+      "full_width": false,
+      "tall": false
+    },
+    {
+      "type": "image",
+      "file": "assets/img/kwikpik/landscape-07.jpg",
+      "caption": "16:9 style frame 7, End card",
+      "full_width": true,
+      "tall": false
+    },
+    {
+      "type": "image",
+      "file": "assets/img/kwikpik/portrait-01.jpg",
+      "caption": "9:16 style frame 1, Hook",
+      "full_width": false,
+      "tall": true
+    },
+    {
+      "type": "image",
+      "file": "assets/img/kwikpik/portrait-02.jpg",
+      "caption": "9:16 style frame 2, Turn",
+      "full_width": false,
+      "tall": true
+    },
+    {
+      "type": "image",
+      "file": "assets/img/kwikpik/portrait-03.jpg",
+      "caption": "9:16 style frame 3, Bills",
+      "full_width": false,
+      "tall": true
+    },
+    {
+      "type": "image",
+      "file": "assets/img/kwikpik/portrait-04.jpg",
+      "caption": "9:16 style frame 4, Transfer",
+      "full_width": false,
+      "tall": true
+    },
+    {
+      "type": "image",
+      "file": "assets/img/kwikpik/portrait-05.jpg",
+      "caption": "9:16 style frame 5, Stablecoins",
+      "full_width": false,
+      "tall": true
+    },
+    {
+      "type": "image",
+      "file": "assets/img/kwikpik/portrait-06.jpg",
+      "caption": "9:16 style frame 6, Rewards",
+      "full_width": false,
+      "tall": true
+    },
+    {
+      "type": "image",
+      "file": "assets/img/kwikpik/portrait-07.jpg",
+      "caption": "9:16 style frame 7, End card",
+      "full_width": false,
+      "tall": true
+    }
+  ],
+  "gallery_title": "Style frames"
 }

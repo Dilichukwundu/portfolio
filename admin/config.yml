@@ -69,6 +69,7 @@ collections:
       - {name: role, label: My role, widget: string}
       - {name: deliverables, label: Deliverables, widget: list, hint: "One per line, e.g. Logo, Launch film"}
       - {name: description, label: Longer description (optional), widget: text, required: false, hint: "Leave a blank line between paragraphs. Only real facts, no made-up results or quotes."}
+      - {name: gallery_title, label: Heading above the images (optional), widget: string, required: false, hint: "e.g. Style frames"}
       - name: gallery
         label: More images and videos
         widget: list
@@ -79,6 +80,7 @@ collections:
           - {name: file, label: File, widget: file, hint: "Images: JPG or WebP. Videos: MP4 under about 20 MB."}
           - {name: caption, label: Caption, widget: string, required: false}
           - {name: full_width, label: Full width, widget: boolean, default: false, required: false}
+          - {name: tall, label: Portrait 9:16 (shown smaller, four across), widget: boolean, default: false, required: false}
 
   - name: settings
     label: Site settings

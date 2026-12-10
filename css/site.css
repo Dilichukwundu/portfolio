@@ -172,9 +172,18 @@ img,video{max-width:100%}
 .facts h2{font:500 13px Geist,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
 .facts ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:18px}
 .facts p{font-size:18px}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.gallery>*{width:100%;border-radius:18px;background:var(--bg2);display:block}
+.gal-title{margin-top:72px}
+.gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.gallery>*{grid-column:span 6;width:100%;border-radius:18px;background:var(--bg2);display:block}
 .gallery .full{grid-column:1/-1}
+.gallery .tall{grid-column:span 3;border-radius:22px}
+.gallery .zoom{padding:0;border:0;cursor:zoom-in;overflow:hidden}
+.gallery .zoom img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.gallery .zoom:hover img{transform:scale(1.02)}
+.lightbox{max-width:min(1400px,94vw);max-height:94svh;padding:0;border:0;border-radius:18px;background:transparent;overflow:visible}
+.lightbox::backdrop{background:#000000e0}
+.lightbox img{display:block;max-width:min(1400px,94vw);max-height:86svh;width:auto;height:auto;border-radius:14px;margin:0 auto}
+.lightbox .btn{display:flex;margin:12px auto 0}
 .next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 48px;align-items:center;text-decoration:none;border-top:1px solid var(--line);padding-top:32px}
 .next small{display:block;color:var(--soft);font-size:15px;margin-bottom:8px}
 .next strong{display:block;font:400 clamp(48px,7vw,96px)/1 var(--serif);letter-spacing:-.02em}
@@ -226,9 +235,10 @@ img,video{max-width:100%}
   .nav.open nav a{font-size:22px;padding:12px 0;border-bottom:1px solid var(--line)}
 }
 @media(max-width:720px){
+  .gallery>*{grid-column:1/-1}
+  .gallery .tall{grid-column:span 6}
   .about{grid-template-columns:minmax(0,1fr)}
   .facts{grid-template-columns:minmax(0,1fr)}
-  .gallery{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:560px){
   .grid{grid-template-columns:minmax(0,1fr)}

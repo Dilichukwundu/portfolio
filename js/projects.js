@@ -25,7 +25,93 @@ window.PROJECTS = [
    "Voiceover and sound mix"
   ],
   "description": "An unsolicited concept piece, not commissioned by Kwikpik. The idea is bills on autopilot: open on the stress of Nigerian bills piling up, freeze the chaos with one purple swipe, then show Kwikpik catching every bill calmly and automatically.",
-  "media": [],
+  "media": [
+   {
+    "src": "assets/img/kwikpik/landscape-01.jpg",
+    "alt": "16:9 style frame 1, Hook",
+    "full": false,
+    "tall": false
+   },
+   {
+    "src": "assets/img/kwikpik/landscape-02.jpg",
+    "alt": "16:9 style frame 2, Turn",
+    "full": false,
+    "tall": false
+   },
+   {
+    "src": "assets/img/kwikpik/landscape-03.jpg",
+    "alt": "16:9 style frame 3, Bills",
+    "full": false,
+    "tall": false
+   },
+   {
+    "src": "assets/img/kwikpik/landscape-04.jpg",
+    "alt": "16:9 style frame 4, Transfer",
+    "full": false,
+    "tall": false
+   },
+   {
+    "src": "assets/img/kwikpik/landscape-05.jpg",
+    "alt": "16:9 style frame 5, Stablecoins",
+    "full": false,
+    "tall": false
+   },
+   {
+    "src": "assets/img/kwikpik/landscape-06.jpg",
+    "alt": "16:9 style frame 6, Rewards",
+    "full": false,
+    "tall": false
+   },
+   {
+    "src": "assets/img/kwikpik/landscape-07.jpg",
+    "alt": "16:9 style frame 7, End card",
+    "full": true,
+    "tall": false
+   },
+   {
+    "src": "assets/img/kwikpik/portrait-01.jpg",
+    "alt": "9:16 style frame 1, Hook",
+    "full": false,
+    "tall": true
+   },
+   {
+    "src": "assets/img/kwikpik/portrait-02.jpg",
+    "alt": "9:16 style frame 2, Turn",
+    "full": false,
+    "tall": true
+   },
+   {
+    "src": "assets/img/kwikpik/portrait-03.jpg",
+    "alt": "9:16 style frame 3, Bills",
+    "full": false,
+    "tall": true
+   },
+   {
+    "src": "assets/img/kwikpik/portrait-04.jpg",
+    "alt": "9:16 style frame 4, Transfer",
+    "full": false,
+    "tall": true
+   },
+   {
+    "src": "assets/img/kwikpik/portrait-05.jpg",
+    "alt": "9:16 style frame 5, Stablecoins",
+    "full": false,
+    "tall": true
+   },
+   {
+    "src": "assets/img/kwikpik/portrait-06.jpg",
+    "alt": "9:16 style frame 6, Rewards",
+    "full": false,
+    "tall": true
+   },
+   {
+    "src": "assets/img/kwikpik/portrait-07.jpg",
+    "alt": "9:16 style frame 7, End card",
+    "full": false,
+    "tall": true
+   }
+  ],
+  "mediaTitle": "Style frames",
   "confirm": true
  },
  {
@@ -54,6 +140,7 @@ window.PROJECTS = [
   ],
   "description": "",
   "media": [],
+  "mediaTitle": "",
   "confirm": true
  },
  {
@@ -82,6 +169,7 @@ window.PROJECTS = [
   ],
   "description": "",
   "media": [],
+  "mediaTitle": "",
   "confirm": true
  },
  {
@@ -107,6 +195,7 @@ window.PROJECTS = [
   ],
   "description": "",
   "media": [],
+  "mediaTitle": "",
   "confirm": true
  },
  {
@@ -133,6 +222,7 @@ window.PROJECTS = [
   ],
   "description": "",
   "media": [],
+  "mediaTitle": "",
   "confirm": true
  },
  {
@@ -158,6 +248,7 @@ window.PROJECTS = [
   ],
   "description": "",
   "media": [],
+  "mediaTitle": "",
   "confirm": true
  },
  {
@@ -183,6 +274,7 @@ window.PROJECTS = [
   ],
   "description": "",
   "media": [],
+  "mediaTitle": "",
   "confirm": true
  },
  {
@@ -210,6 +302,7 @@ window.PROJECTS = [
   ],
   "description": "",
   "media": [],
+  "mediaTitle": "",
   "confirm": true
  },
  {
@@ -235,6 +328,7 @@ window.PROJECTS = [
   ],
   "description": "",
   "media": [],
+  "mediaTitle": "",
   "confirm": true
  },
  {
@@ -261,6 +355,7 @@ window.PROJECTS = [
   ],
   "description": "",
   "media": [],
+  "mediaTitle": "",
   "confirm": true
  },
  {
@@ -288,6 +383,7 @@ window.PROJECTS = [
   ],
   "description": "",
   "media": [],
+  "mediaTitle": "",
   "confirm": true
  },
  {
@@ -313,6 +409,7 @@ window.PROJECTS = [
   ],
   "description": "",
   "media": [],
+  "mediaTitle": "",
   "confirm": true
  },
  {
@@ -339,6 +436,7 @@ window.PROJECTS = [
   ],
   "description": "",
   "media": [],
+  "mediaTitle": "",
   "confirm": true
  },
  {
@@ -363,6 +461,7 @@ window.PROJECTS = [
   ],
   "description": "",
   "media": [],
+  "mediaTitle": "",
   "confirm": true
  }
 ];

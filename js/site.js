@@ -105,9 +105,10 @@
           <div><h2>Disciplines</h2><ul>${p.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
         </div>
         ${p.description?`<div class="story">${p.description.split(/\n\s*\n/).map(t=>`<p>${esc(t.trim())}</p>`).join('')}</div>`:''}
-        ${p.media&&p.media.length?`<div class="gallery" style="margin-top:56px">${p.media.map(m=>m.video
-          ?`<video class="${m.full?'full':''}" src="${url(m.video)}" ${still?'controls':'autoplay'} muted loop playsinline preload="metadata" aria-label="${esc(m.alt||'')}"></video>`
-          :`<img class="${m.full?'full':''}" src="${url(m.src)}" alt="${esc(m.alt||'')}" loading="lazy">`).join('')}</div>`:''}
+        ${p.media&&p.media.length?`${p.mediaTitle?`<h2 class="gal-title">${esc(p.mediaTitle)}</h2>`:''}<div class="gallery" style="margin-top:${p.mediaTitle?24:56}px">${p.media.map(m=>{const c=m.full?'full':m.tall?'tall':'';return m.video
+          ?`<video class="${c}" src="${url(m.video)}" ${still?'controls':'autoplay'} muted loop playsinline preload="metadata" aria-label="${esc(m.alt||'')}"></video>`
+          :`<button type="button" class="zoom ${c}" aria-label="View larger: ${esc(m.alt||'image')}"><img src="${url(m.src)}" alt="${esc(m.alt||'')}" loading="lazy"></button>`}).join('')}</div>
+        <dialog class="lightbox" id="lightbox"><img alt=""><button class="btn" type="button">Close</button></dialog>`:''}
       </div></section>
       <section class="band tight"><div class="wrap">
         <a class="next" href="${url('work/'+n.slug+'.html')}"><span><small>Next project</small><strong>${esc(n.name)} &rarr;</strong></span>
@@ -136,6 +137,13 @@
       v.addEventListener('pause',()=>{if(box.classList.contains('on-sound'))set(false)});
       v.addEventListener('volumechange',()=>{if(box.classList.contains('on-sound')&&v.muted&&!v.paused)set(false)});
     };
+    // Images open larger in a dialog; click anywhere or press Escape to close
+    const lb=$('#lightbox');
+    if(lb){
+      const li=$('img',lb);
+      $$('.gallery .zoom').forEach(b=>b.addEventListener('click',()=>{const im=$('img',b);li.src=im.src;li.alt=im.alt;lb.showModal()}));
+      lb.addEventListener('click',()=>lb.close());
+    }
     soundify($('#film'),p.film&&url(p.film),`${p.name} film with sound`);
     if(p.portrait)soundify($('#pfilm'),'',`${p.name} portrait film with sound`);
   }

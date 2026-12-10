@@ -31,8 +31,9 @@ let projects=files.map(f=>{
     role:j.role||'', deliver:list(j.deliverables), description:j.description||'',
     media:(j.gallery||[]).filter(g=>g&&clean(g.file)).map(g=>{
       const file=clean(g.file),isVid=g.type==='video'||/\.(mp4|webm|mov)$/i.test(file);
-      return isVid?{video:file,alt:g.caption||'',full:!!g.full_width}:{src:file,alt:g.caption||'',full:!!g.full_width};
+      const o={alt:g.caption||'',full:!!g.full_width,tall:!!g.tall};return isVid?{video:file,...o}:{src:file,...o};
     }),
+    mediaTitle:j.gallery_title||'',
     confirm:!!j.needs_check
   };
 }).filter(p=>p&&!p.draft).sort((a,b)=>a.order-b.order||a.name.localeCompare(b.name));
