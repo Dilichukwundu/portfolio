@@ -1,7 +1,7 @@
 {
   "title": "Kwikpik",
   "slug": "kwikpik",
-  "order": 1,
+  "order": 4,
   "featured": true,
   "draft": false,
   "needs_check": true,
@@ -25,6 +25,11 @@
     "Voiceover and sound mix"
   ],
   "description": "An unsolicited concept piece, not commissioned by Kwikpik. The idea is bills on autopilot: open on the stress of Nigerian bills piling up, freeze the chaos with one purple swipe, then show Kwikpik catching every bill calmly and automatically.",
+  "highlights_title": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "gallery_title": "Style frames",
   "gallery": [
     {
       "type": "image",
@@ -124,6 +129,5 @@
       "full_width": false,
       "tall": true
     }
-  ],
-  "gallery_title": "Style frames"
+  ]
 }
