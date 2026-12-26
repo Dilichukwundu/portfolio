@@ -2,7 +2,8 @@
   "title": "Vent",
   "slug": "vent",
   "order": 10,
-  "draft": false,
+  "featured": false,
+  "draft": true,
   "needs_check": true,
   "one_liner": "Launch motion and 3D visuals for a crypto app.",
   "client": "Vent",
@@ -16,6 +17,7 @@
   "loop_video": "assets/video/vent.mp4",
   "still_second": 6,
   "film_with_sound": "assets/video/full/vent.mp4",
+  "portrait_film": "",
   "poster": "",
   "role": "Motion and 3D designer",
   "deliverables": [
@@ -24,5 +26,10 @@
     "Social graphics"
   ],
   "description": "",
+  "highlights_title": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "gallery_title": "",
   "gallery": []
 }
