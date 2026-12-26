@@ -15,7 +15,32 @@
   const page=document.body.dataset.page||'';
   const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
   const url=p=>ROOT+p;
-  const vsrc=p=>url(`${p.video}#t=${p.t||.5}`);
+
+  /* Slow connections. Every clip can have a light version and a still (assets/video/lite, listed in window.LITE).
+     The light one is used when the browser reports a slow network, or as soon as a clip struggles to play. */
+  const LITE=window.LITE||{},net=navigator.connection||{};
+  let slow=!!(net.saveData||/2g|3g/.test(net.effectiveType||'')||(net.downlink&&net.downlink<1.5));
+  // Safari does not report network speed, so look at how long the site's own small files took
+  const took=(performance.getEntriesByType?performance.getEntriesByType('resource'):[]).filter(r=>r.name.startsWith(ROOT)&&/\/(site\.css|projects\.js)/.test(r.name)).map(r=>r.duration);
+  if(took.length>1&&Math.min(...took)>450)slow=true;
+  try{slow=slow||sessionStorage.slow==='1'}catch(e){}
+  const lean=!!(net.saveData||/2g/.test(net.effectiveType||'')); // data saver: stills, no autoplay
+  const quiet=still||lean;
+  const clip=(f,t='')=>url((slow&&LITE[f]&&LITE[f].m)||f)+t;
+  // Pictures come through Netlify's image service at the size the screen needs; the original opens in the larger view
+  const web=f=>/^https?:/.test(f);
+  const own=f=>web(f)?f:url(f);
+  const cdn=(f,w)=>local||web(f)||/\.(svg|gif)$/i.test(f)?own(f):`/.netlify/images?url=${encodeURIComponent('/'+f)}&w=${w}&q=85`;
+  const pic=(f,sizes,extra='')=>{
+    const c=cdn(f,1280),full=esc(own(f));
+    return c.startsWith('/.netlify')?`<img src="${esc(c)}" srcset="${[480,828,1280,1920,2560].map(w=>esc(cdn(f,w))+` ${w}w`).join(', ')}" sizes="${sizes}" data-full="${full}" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full" ${extra}>`:`<img src="${full}" data-full="${full}" ${extra}>`;
+  };
+  // Attributes for a clip: source, and a still that only loads when the clip is close (now=true loads it straight away)
+  const vid=(f,{t='',poster='',now=false}={})=>{
+    const s=poster?cdn(poster,innerWidth<=720?828:1920):LITE[f]&&LITE[f].s?url(LITE[f].s):'';
+    return `src="${esc(clip(f,t))}" data-clip="${esc(f)}" data-t="${t}"${s?` ${now?'':'data-'}poster="${esc(s)}"`:''}`;
+  };
+  const vsrc=p=>vid(p.video,{t:`#t=${p.t||.5}`});
 
   /* Header */
   const NAV=[['Home','index.html','home'],['Work','work.html','work'],['Brand Design','brand.html','brand'],['Motion','motion.html','motion'],['3D','3d.html','3d'],['About','about.html','about']];
@@ -94,10 +119,10 @@
     const paras=t=>t.split(/\n\s*\n/).map(x=>`<p>${esc(x.trim())}</p>`).join('');
     const dark=h=>{const [r,g,b]=[1,3,5].map(i=>{const c=parseInt(h.slice(i,i+2),16)/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b<.179};
     const chMedia=m=>m.type==='film'
-      ?`<figure class="film ${m.size}"><div class="reel"><video src="${url(m.src)}"${m.poster?` poster="${url(m.poster)}"`:''} preload="none" playsinline aria-label="${esc(m.alt)}"></video><button class="btn" type="button" aria-pressed="false" aria-label="Play with sound: ${esc(m.alt)}">Play with sound</button></div><figcaption>${esc(m.alt)}</figcaption></figure>`
+      ?`<figure class="film ${m.size}"><div class="reel"><video ${vid(m.src,{poster:m.poster})} preload="none" playsinline aria-label="${esc(m.alt)}"></video><button class="btn" type="button" aria-pressed="false" aria-label="Play with sound: ${esc(m.alt)}">Play with sound</button></div><figcaption>${esc(m.alt)}</figcaption></figure>`
       :m.type==='video'
-      ?`<video class="${m.size}" src="${url(m.src)}" ${still?'controls':''} muted loop playsinline preload="none" aria-label="${esc(m.alt)}"></video>`
-      :`<button type="button" class="zoom ${m.size}" aria-label="View larger: ${esc(m.alt||'image')}"><img src="${url(m.src)}" alt="${esc(m.alt)}" loading="lazy"></button>`;
+      ?`<video class="${m.size}" ${vid(m.src)} ${quiet?'controls':''} muted loop playsinline preload="none" aria-label="${esc(m.alt)}"></video>`
+      :`<button type="button" class="zoom ${m.size}" aria-label="View larger: ${esc(m.alt||'image')}">${pic(m.src,m.size==='full'?'(max-width:1400px) 94vw, 1320px':'(max-width:720px) 94vw, 50vw',`alt="${esc(m.alt)}" loading="lazy"`)}</button>`;
     const chapters=secs.length?`<nav class="chapters" aria-label="Case study chapters">${secs.map(s=>`<a href="#${chId(s)}">${esc(s.nav)}</a>`).join('')}</nav>
       ${secs.map(s=>`<section class="chapter" id="${chId(s)}" aria-labelledby="${chId(s)}-h"><div class="ch-head"><div><p class="kick">${esc(s.nav)}</p><h2 id="${chId(s)}-h">${esc(s.heading)}</h2></div>${s.text?`<div class="ch-text">${paras(s.text)}</div>`:''}</div>
         ${s.swatches.length?`<ul class="swatches">${s.swatches.map(c=>`<li style="background:${c.hex};color:${dark(c.hex)?'#fff':'#000'}"><b>${esc(c.name)}</b><span>${esc(c.hex)}</span></li>`).join('')}</ul>`:''}
@@ -117,9 +142,9 @@
         <p class="line">${esc(p.line)}</p>
         <div class="tags">${p.tags.map(t=>`<a href="${url(PAGE_OF[t])}">${esc(t)}</a>`).join('')}</div>
       </div></section>
-      <div class="reelbox"><div class="reel" id="film"><video src="${url(p.video)}${still?'#t='+(p.t||.5):''}" ${still?'preload="metadata"':'autoplay loop playsinline preload="auto"'} muted${p.poster?` poster="${url(p.poster)}"`:''} aria-label="${esc(p.name)} loop"></video>
+      <div class="reelbox"><div class="reel" id="film"><video ${vid(p.video,{t:still?'#t='+(p.t||.5):'',poster:p.poster,now:true})} ${quiet?'preload="none" playsinline':'autoplay loop playsinline preload="auto"'} muted aria-label="${esc(p.name)} loop"></video>
         ${p.film?`<button class="btn" type="button" aria-pressed="false">Play with sound</button>`:''}</div></div>
-      ${p.portrait?`<section class="band portrait"><div class="wrap"><div class="phone" id="pfilm"><video src="${url(p.portrait)}${still?'#t='+(p.t||.5):''}" ${still?'preload="metadata"':'autoplay loop playsinline preload="auto"'} muted aria-label="${esc(p.name)} portrait film"></video><button class="btn" type="button" aria-pressed="false">Play with sound</button></div>
+      ${p.portrait?`<section class="band portrait"><div class="wrap"><div class="phone" id="pfilm"><video ${vid(p.portrait,{t:still?'#t='+(p.t||.5):''})} ${still?'preload="metadata"':'loop playsinline preload="none"'} muted aria-label="${esc(p.name)} portrait film"></video><button class="btn" type="button" aria-pressed="false">Play with sound</button></div>
         <div><p class="kick">Portrait cut, 9:16</p><h2>Made for <em>the phone</em></h2><p>The same film, rebuilt for Reels, TikTok and Status, so nothing important gets cropped.</p></div></div></section>`:''}
       ${standout}
       <section class="band${standout?' tight':''}"><div class="wrap">
@@ -130,15 +155,15 @@
         </div>
         ${p.description?`<div class="story">${p.description.split(/\n\s*\n/).map(t=>`<p>${esc(t.trim())}</p>`).join('')}</div>`:''}
         ${p.media&&p.media.length?`${p.mediaTitle?`<h2 class="gal-title">${esc(p.mediaTitle)}</h2>`:''}<div class="gallery" style="margin-top:${p.mediaTitle?24:56}px">${p.media.map(m=>{const c=m.full?'full':m.tall?'tall':'';return m.video
-          ?`<video class="${c}" src="${url(m.video)}" ${still?'controls':'autoplay'} muted loop playsinline preload="metadata" aria-label="${esc(m.alt||'')}"></video>`
-          :`<button type="button" class="zoom ${c}" aria-label="View larger: ${esc(m.alt||'image')}"><img src="${url(m.src)}" alt="${esc(m.alt||'')}" loading="lazy"></button>`}).join('')}</div>
+          ?`<video class="${c}" ${vid(m.video)} ${quiet?'controls':''} muted loop playsinline preload="none" aria-label="${esc(m.alt||'')}"></video>`
+          :`<button type="button" class="zoom ${c}" aria-label="View larger: ${esc(m.alt||'image')}">${pic(m.src,m.full?'(max-width:1400px) 94vw, 1320px':'(max-width:720px) 94vw, 50vw',`alt="${esc(m.alt||'')}" loading="lazy"`)}</button>`}).join('')}</div>
         `:''}
         ${chapters}
         ${secs.length||(p.media&&p.media.length)?lightbox:''}
       </div></section>
       <section class="band tight"><div class="wrap">
         <a class="next" href="${url('work/'+n.slug+'.html')}"><span><small>Next project</small><strong>${esc(n.name)} &rarr;</strong></span>
-          <span class="vid"><video src="${vsrc(n)}" muted loop playsinline preload="none" aria-hidden="true"></video></span></a>
+          <span class="vid"><video ${vsrc(n)} muted loop playsinline preload="none" aria-hidden="true"></video></span></a>
       </div></section>
       <section class="band tight" data-section="cta">${SECTIONS.cta()}</section>`;
     // Films start as silent loops. "Play with sound" (swaps in the full film if there is one) restarts with audio and controls.
@@ -148,14 +173,14 @@
       const v=$('video',box),b=$('button',box);
       if(!b){if(still)v.controls=true;return}
       const set=on=>{b.setAttribute('aria-pressed',String(on));b.textContent=on?'Pause':'Play with sound'};
-      const quiet=()=>{v.muted=true;v.pause();set(false)};
-      players.push(quiet);
+      const hush=()=>{v.muted=true;v.pause();set(false)};
+      players.push(hush);
       b.addEventListener('click',()=>{
-        if(b.getAttribute('aria-pressed')==='true'){quiet();return}
-        players.forEach(q=>q!==quiet&&q());
+        if(b.getAttribute('aria-pressed')==='true'){hush();return}
+        players.forEach(q=>q!==hush&&q());
         if(!box.classList.contains('on-sound')){
           box.classList.add('on-sound');v.loop=false;v.controls=true;v.setAttribute('aria-label',label);
-          if(src)v.src=src;else v.currentTime=0;
+          if(src){v.dataset.clip=src;v.dataset.t='';v.src=clip(src)}else v.currentTime=0;
         }
         v.muted=false;v.play().catch(()=>{});set(true);
       });
@@ -167,10 +192,10 @@
     const lb=$('#lightbox');
     if(lb){
       const li=$('img',lb);
-      $$('.gallery .zoom').forEach(b=>b.addEventListener('click',()=>{const im=$('img',b);li.src=im.src;li.alt=im.alt;lb.showModal()}));
+      $$('.gallery .zoom').forEach(b=>b.addEventListener('click',()=>{const im=$('img',b);li.src=im.dataset.full||im.src;li.alt=im.alt;lb.showModal()}));
       lb.addEventListener('click',()=>lb.close());
     }
-    soundify($('#film'),p.film&&url(p.film),`${p.name} film with sound`);
+    soundify($('#film'),p.film,`${p.name} film with sound`);
     $$('.film .reel').forEach(r=>soundify(r,'',$('video',r).getAttribute('aria-label')));
     if(p.portrait)soundify($('#pfilm'),'',`${p.name} portrait film with sound`);
   }
@@ -181,12 +206,12 @@
     if(PLAY.title)$('[data-play-title]').textContent=PLAY.title;
     const intro=$('[data-play-intro]');intro.textContent=PLAY.intro||'';intro.hidden=!PLAY.intro;
     bento.innerHTML=ITEMS.length?ITEMS.map((m,i)=>`<button class="tile ${m.size}" type="button" data-i="${i}" aria-label="Open ${m.video?'video':'image'}: ${esc(m.caption||`${i+1} of ${ITEMS.length}`)}">
-      ${m.video?`<video src="${url(m.src)}#t=0.1" muted loop playsinline preload="none" aria-hidden="true"></video>`:`<img src="${url(m.src)}" alt="" loading="${i<6?'eager':'lazy'}" decoding="async">`}${m.caption?`<span>${esc(m.caption)}</span>`:''}</button>`).join('')
+      ${m.video?`<video ${vid(m.src,{t:'#t=0.1'})} muted loop playsinline preload="none" aria-hidden="true"></video>`:pic(m.src,/wide|big/.test(m.size)?'(max-width:860px) 94vw, 50vw':'(max-width:860px) 47vw, 25vw',`alt="" loading="${i<3?'eager':'lazy'}" decoding="async"`)}${m.caption?`<span>${esc(m.caption)}</span>`:''}</button>`).join('')
       :'<p class="empty">Nothing here yet. Come back soon.</p>';
     const dlg=$('#playbox'),stage=$('.pstage',dlg);let at=0;
     const show=i=>{
       at=(i+ITEMS.length)%ITEMS.length;const m=ITEMS[at];
-      stage.innerHTML=(m.video?`<video src="${url(m.src)}" controls loop playsinline ${still?'':'autoplay'} aria-label="${esc(m.caption||'Video')}"></video>`:`<img src="${url(m.src)}" alt="${esc(m.caption||'')}">`)+(m.caption?`<p>${esc(m.caption)}</p>`:'');
+      stage.innerHTML=(m.video?`<video ${vid(m.src,{now:true})} controls loop playsinline ${still?'':'autoplay'} aria-label="${esc(m.caption||'Video')}"></video>`:pic(m.src,'94vw',`alt="${esc(m.caption||'')}"`))+(m.caption?`<p>${esc(m.caption)}</p>`:'');
     };
     bento.addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;$$('video',bento).forEach(v=>v.pause());show(+b.dataset.i);dlg.showModal()});
     dlg.addEventListener('click',e=>{const s=e.target.closest('[data-step]');if(s)show(at+ +s.dataset.step);else if(e.target.closest('[data-close]')||!e.target.closest('video,img,p,button'))dlg.close()});
@@ -201,7 +226,7 @@
     const only=grid.dataset.grid==='All'?CATS:grid.dataset.grid.split('|');
     const list=P.filter(p=>p.tags.some(t=>only.includes(t)));
     grid.innerHTML=list.map((p,i)=>`<a class="card${p.featured&&i===0?' feature':''}" href="${url('work/'+p.slug+'.html')}" data-t="${esc(p.tags.join('|'))}">
-      <div class="vid"><video src="${vsrc(p)}" muted loop playsinline preload="none" aria-hidden="true"></video><span class="go">View project &rarr;</span></div>
+      <div class="vid"><video ${vsrc(p)} muted loop playsinline preload="none" aria-hidden="true"></video><span class="go">View project &rarr;</span></div>
       <div class="meta"><h3>${esc(p.name)}</h3><span>${esc(p.kind)}</span></div>
       <div class="tags">${p.tags.map(t=>`<b>${esc(t)}</b>`).join('')}</div></a>`).join('');
     const strip=$(`[data-strip-for="${grid.id}"]`);
@@ -251,18 +276,38 @@
   });
 
   /* Loops play only while on screen, never under reduced motion */
-  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!still)v.play().catch(()=>{});else v.pause()}),{threshold:.2});
-  $$('.card video,.next video,.gallery video[loop],.tile video').forEach(v=>io.observe(v));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!quiet)v.play().catch(()=>{});else v.pause()}),{threshold:.2});
+  $$('.card video,.next video,.gallery video[loop],.portrait video,.tile video').forEach(v=>io.observe(v));
 
   // Loops only start loading when they are close, so the film at the top gets the connection first
-  const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.preload='metadata';near.unobserve(e.target)}}),{rootMargin:'500px'});
-  $$('.case>video,.card video,.next video,.tile video').forEach(v=>near.observe(v));
+  const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const v=e.target;if(v.dataset.poster)v.poster=v.dataset.poster;if(!slow&&!quiet&&!v.closest('.film'))v.preload='metadata';near.unobserve(v)}}),{rootMargin:'500px'});
+  $$('video[data-clip]').forEach(v=>near.observe(v));
+
+  // A clip that is meant to play but has waited 3 seconds moves to its light version. When a second clip
+  // struggles too, the connection is slow and every clip moves.
+  let stalls=0;
+  const goLite=one=>{
+    if(++stalls>1){slow=true;try{sessionStorage.slow='1'}catch(e){}}
+    (slow?$$('video[data-clip]'):[one]).forEach(v=>{
+      const L=LITE[v.dataset.clip],want=L&&L.m?url(L.m)+v.dataset.t:clip(v.dataset.clip,v.dataset.t);
+      if(v.src===new URL(want,location.href).href||(v.readyState===4&&!v.paused))return;
+      const at=v.currentTime,on=!v.paused;v.src=want;
+      if(at>.5&&!v.dataset.t)v.addEventListener('loadedmetadata',()=>{v.currentTime=at},{once:true});
+      if(on)v.play().catch(()=>{});
+    });
+  };
+  const waits=new WeakMap();
+  const wait=e=>{const v=e.target;if(slow||!v.dataset||!LITE[v.dataset.clip]||/\/lite\//.test(v.src))return;if(waits.get(v))return;waits.set(v,setTimeout(()=>{waits.delete(v);if(!v.paused&&v.readyState<3&&!document.hidden)goLite(v)},3000))};
+  ['play','waiting'].forEach(n=>document.addEventListener(n,wait,true));
+  document.addEventListener('playing',e=>{clearTimeout(waits.get(e.target));waits.delete(e.target)},true);
+  $$('video[data-clip]').forEach(v=>{if(v.autoplay||!v.paused)wait({target:v})});
 
   /* Homepage reel */
   const reel=$('#reel'),snd=$('#snd');
   if(reel){
+    if(slow&&!reel.src&&LITE[reel.dataset.clip])reel.src=clip(reel.dataset.clip);
     if(still){reel.removeAttribute('autoplay');reel.pause()}
-    else{const go=()=>reel.play().catch(()=>{});reel.addEventListener('canplay',go,{once:true});go()}
+    else if(!lean){const go=()=>reel.play().catch(()=>{});reel.addEventListener('canplay',go,{once:true});go()}
     // Silent play skips the reel's own title card and end card
     const IN=3.6,OUT=115;
     const skip=()=>{if(reel.muted&&!still&&!reel.seeking&&(reel.currentTime<IN-.1||reel.currentTime>OUT)&&reel.seekable.length&&reel.seekable.end(0)>IN)reel.currentTime=IN};

@@ -8,3 +8,9 @@
   for = "/js/projects.js"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+# Pictures and videos stay on the visitor's device for a day, then refresh in the background
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"

@@ -1867,8 +1867,34 @@ window.SITE = {
   ]
  }
 };
+window.LITE = {"assets/video/reel-1080.mp4":{"m":"assets/video/lite/reel-1080.mp4"},"assets/video/pilo.mp4":{"m":"assets/video/lite/pilo.mp4","s":"assets/video/lite/pilo.webp"},"assets/video/full/pilo.mp4":{"m":"assets/video/lite/full-pilo.mp4"},"assets/video/cases/pilo-lands.mp4":{"m":"assets/video/lite/cases-pilo-lands.mp4","s":"assets/video/lite/cases-pilo-lands.webp"},"assets/video/cases/pilo-construction.mp4":{"m":"assets/video/lite/cases-pilo-construction.mp4","s":"assets/video/lite/cases-pilo-construction.webp"},"assets/video/cases/pilo-colours.mp4":{"m":"assets/video/lite/cases-pilo-colours.mp4","s":"assets/video/lite/cases-pilo-colours.webp"},"assets/video/cases/pilo-type.mp4":{"m":"assets/video/lite/cases-pilo-type.mp4","s":"assets/video/lite/cases-pilo-type.webp"},"assets/video/full/pilo-launch.mp4":{"m":"assets/video/lite/full-pilo-launch.mp4"},"assets/video/full/pilo-app.mp4":{"m":"assets/video/lite/full-pilo-app.mp4"},"assets/video/cases/pilo-days.mp4":{"m":"assets/video/lite/cases-pilo-days.mp4","s":"assets/video/lite/cases-pilo-days.webp"},"assets/video/cases/pilo-portal.mp4":{"m":"assets/video/lite/cases-pilo-portal.mp4","s":"assets/video/lite/cases-pilo-portal.webp"},"assets/video/cases/pilo-pile-for.mp4":{"m":"assets/video/lite/cases-pilo-pile-for.mp4","s":"assets/video/lite/cases-pilo-pile-for.webp"},"assets/video/cases/pilo-poster-row.mp4":{"m":"assets/video/lite/cases-pilo-poster-row.mp4","s":"assets/video/lite/cases-pilo-poster-row.webp"},"assets/video/cases/pilo-post-1.mp4":{"m":"assets/video/lite/cases-pilo-post-1.mp4","s":"assets/video/lite/cases-pilo-post-1.webp"},"assets/video/cases/pilo-post-2.mp4":{"m":"assets/video/lite/cases-pilo-post-2.mp4","s":"assets/video/lite/cases-pilo-post-2.webp"},"assets/video/cases/pilo-post-3.mp4":{"m":"assets/video/lite/cases-pilo-post-3.mp4","s":"assets/video/lite/cases-pilo-post-3.webp"},"assets/video/cases/pilo-post-4.mp4":{"m":"assets/video/lite/cases-pilo-post-4.mp4","s":"assets/video/lite/cases-pilo-post-4.webp"},"assets/video/balaza.mp4":{"m":"assets/video/lite/balaza.mp4","s":"assets/video/lite/balaza.webp"},"assets/video/full/balaza.mp4":{"m":"assets/video/lite/full-balaza.mp4"},"assets/video/cases/balaza-logo.mp4":{"m":"assets/video/lite/cases-balaza-logo.mp4","s":"assets/video/lite/cases-balaza-logo.webp"},"assets/video/full/balaza-toaster.mp4":{"m":"assets/video/lite/full-balaza-toaster.mp4"},"assets/video/full/balaza-moods.mp4":{"m":"assets/video/lite/full-balaza-moods.mp4"},"assets/video/cases/balaza-portal.mp4":{"m":"assets/video/lite/cases-balaza-portal.mp4","s":"assets/video/lite/cases-balaza-portal.webp"},"assets/video/cases/balaza-short-1.mp4":{"m":"assets/video/lite/cases-balaza-short-1.mp4","s":"assets/video/lite/cases-balaza-short-1.webp"},"assets/video/cases/balaza-short-2.mp4":{"m":"assets/video/lite/cases-balaza-short-2.mp4","s":"assets/video/lite/cases-balaza-short-2.webp"},"assets/video/cases/balaza-short-3.mp4":{"m":"assets/video/lite/cases-balaza-short-3.mp4","s":"assets/video/lite/cases-balaza-short-3.webp"},"assets/video/cases/balaza-short-4.mp4":{"m":"assets/video/lite/cases-balaza-short-4.mp4","s":"assets/video/lite/cases-balaza-short-4.webp"},"assets/video/shipr.mp4":{"m":"assets/video/lite/shipr.mp4","s":"assets/video/lite/shipr.webp"},"assets/video/full/shipr.mp4":{"m":"assets/video/lite/full-shipr.mp4"},"assets/video/cases/shipr-logo.mp4":{"m":"assets/video/lite/cases-shipr-logo.mp4","s":"assets/video/lite/cases-shipr-logo.webp"},"assets/video/full/shipr-friday.mp4":{"m":"assets/video/lite/full-shipr-friday.mp4"},"assets/video/cases/shipr-bentos.mp4":{"m":"assets/video/lite/cases-shipr-bentos.mp4","s":"assets/video/lite/cases-shipr-bentos.webp"},"assets/video/cases/shipr-app.mp4":{"m":"assets/video/lite/cases-shipr-app.mp4","s":"assets/video/lite/cases-shipr-app.webp"},"assets/video/cases/shipr-maker.mp4":{"m":"assets/video/lite/cases-shipr-maker.mp4","s":"assets/video/lite/cases-shipr-maker.webp"},"assets/video/cases/shipr-home.mp4":{"m":"assets/video/lite/cases-shipr-home.mp4","s":"assets/video/lite/cases-shipr-home.webp"},"assets/video/cases/shipr-post-1.mp4":{"m":"assets/video/lite/cases-shipr-post-1.mp4","s":"assets/video/lite/cases-shipr-post-1.webp"},"assets/video/cases/shipr-post-2.mp4":{"m":"assets/video/lite/cases-shipr-post-2.mp4","s":"assets/video/lite/cases-shipr-post-2.webp"},"assets/video/cases/shipr-post-3.mp4":{"m":"assets/video/lite/cases-shipr-post-3.mp4","s":"assets/video/lite/cases-shipr-post-3.webp"},"assets/video/cases/shipr-post-4.mp4":{"m":"assets/video/lite/cases-shipr-post-4.mp4","s":"assets/video/lite/cases-shipr-post-4.webp"},"assets/video/krwq.mp4":{"m":"assets/video/lite/krwq.mp4","s":"assets/video/lite/krwq.webp"},"assets/video/full/krwq.mp4":{"m":"assets/video/lite/full-krwq.mp4"},"assets/video/kwikpik.mp4":{"m":"assets/video/lite/kwikpik.mp4","s":"assets/video/lite/kwikpik.webp"},"assets/video/full/kwikpik.mp4":{"m":"assets/video/lite/full-kwikpik.mp4"},"assets/video/full/kwikpik-portrait.mp4":{"m":"assets/video/lite/full-kwikpik-portrait.mp4"},"assets/video/moon.mp4":{"m":"assets/video/lite/moon.mp4","s":"assets/video/lite/moon.webp"},"assets/video/send.mp4":{"m":"assets/video/lite/send.mp4","s":"assets/video/lite/send.webp"},"assets/video/full/send.mp4":{"m":"assets/video/lite/full-send.mp4"},"assets/video/unifai.mp4":{"m":"assets/video/lite/unifai.mp4","s":"assets/video/lite/unifai.webp"},"assets/video/full/unifai.mp4":{"m":"assets/video/lite/full-unifai.mp4"},"assets/video/tradepal.mp4":{"m":"assets/video/lite/tradepal.mp4","s":"assets/video/lite/tradepal.webp"},"assets/video/full/tradepal-ai.mp4":{"m":"assets/video/lite/full-tradepal-ai.mp4"},"assets/video/hackrowd.mp4":{"m":"assets/video/lite/hackrowd.mp4","s":"assets/video/lite/hackrowd.webp"},"assets/video/full/hackrowd.mp4":{"m":"assets/video/lite/full-hackrowd.mp4"},"assets/video/glona.mp4":{"m":"assets/video/lite/glona.mp4","s":"assets/video/lite/glona.webp"},"assets/video/pryse.mp4":{"m":"assets/video/lite/pryse.mp4","s":"assets/video/lite/pryse.webp"},"assets/video/silverline.mp4":{"m":"assets/video/lite/silverline.mp4","s":"assets/video/lite/silverline.webp"},"assets/video/roost.mp4":{"m":"assets/video/lite/roost.mp4","s":"assets/video/lite/roost.webp"},"assets/video/aworan.mp4":{"m":"assets/video/lite/aworan.mp4","s":"assets/video/lite/aworan.webp"},"assets/video/full/aworan-ai.mp4":{"m":"assets/video/lite/full-aworan-ai.mp4"}};
 window.PLAYGROUND = {
  "title": "Playground",
  "intro": "Images, videos and experiments I make for myself.",
- "items": []
+ "items": [
+  {
+   "src": "assets/playground/close up 1.webp",
+   "video": false,
+   "caption": "",
+   "size": "wide"
+  },
+  {
+   "src": "assets/playground/cenqt.webp",
+   "video": false,
+   "caption": "",
+   "size": "tall"
+  },
+  {
+   "src": "assets/playground/sauvage.webp",
+   "video": false,
+   "caption": "",
+   "size": "small"
+  },
+  {
+   "src": "assets/playground/Comp 1 (0-00-00-00).webp",
+   "video": false,
+   "caption": "",
+   "size": "wide"
+  }
+ ]
 };
