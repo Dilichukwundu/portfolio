@@ -18,7 +18,7 @@
   "still_second": 3,
   "film_with_sound": "assets/video/full/shipr.mp4",
   "portrait_film": "",
-  "poster": "",
+  "poster": "assets/img/shipr/hero-still.webp",
   "role": "Creative direction",
   "deliverables": [
     "Strategy, words and voice",
@@ -29,12 +29,54 @@
     "Films, logo animation and moving bentos"
   ],
   "description": "SHIPR is an app where you buy, sell and swap crypto, and a card that lets you pay with it.\n\nThis is the fourth version. The first three were thrown out: one was bland, one looked like two different brands, and one was built on ships and cargo, which followed the name and not the product.",
+  "highlights_title": "Crypto that explains itself",
+  "highlights": [
+    {
+      "title": "A coffee machine explains crypto",
+      "text": "Bitcoin in, coffee out. One picture does the job that most crypto brands need a glossary for."
+    },
+    {
+      "title": "The logo works for a living",
+      "text": "Two halves and a gap: what leaves you and what you get. The same shape opens up into the sell screen, so the logo shows how the product works."
+    },
+    {
+      "title": "It makes its own posts",
+      "text": "The post maker holds 40 ready posts. Change the words, swap the object, pick a size and save it as a picture or a moving post, always on brand."
+    }
+  ],
+  "stats": [
+    {
+      "value": "170",
+      "label": "app screens"
+    },
+    {
+      "value": "559",
+      "label": "design boards"
+    },
+    {
+      "value": "55",
+      "label": "3D scenes"
+    },
+    {
+      "value": "40",
+      "label": "ready posts in the post maker"
+    },
+    {
+      "value": "18",
+      "label": "web pages"
+    },
+    {
+      "value": "20",
+      "label": "mockups"
+    }
+  ],
   "sections": [
     {
       "nav": "The problem",
       "heading": "Easy to buy, hard to use",
       "text": "People own coins they never touch. Selling takes a few apps, the fee shows up at the end, and the shop won't take it.\n\nMost crypto brands answer with long coin lists and reward levels. SHIPR only talks about what you can do with what you already have: buy, sell, swap, pay.",
       "swatches": [],
+      "groups": [],
       "media": [
         {
           "type": "image",
@@ -50,6 +92,7 @@
       "heading": "Bitcoin in. Coffee out.",
       "text": "It works like a coffee machine. A coin goes in the top, the app sells just enough of it, and a coffee comes out.\n\nThat picture did the explaining, so the words could stay plain. No fiat, no gas, no slippage and no \"to the moon\". Every ad also says that coins go up and down and you can lose money.",
       "swatches": [],
+      "groups": [],
       "media": [
         {
           "type": "image",
@@ -108,6 +151,7 @@
           "hex": "#BFE0FB"
         }
       ],
+      "groups": [],
       "media": [
         {
           "type": "video",
@@ -151,6 +195,7 @@
       "heading": "Our metal, their marks",
       "text": "The coins are the main picture. There are ten: six crypto coins, three currencies and a points coin. Each has 72 ridges so the light catches when it turns, and a stepped rim like real money. The crypto coins carry their real logos, because anyone who knows crypto would spot a made-up one.\n\nEvery other object explains one thing. A toaster is for buying, a slice cut from a coin is for selling, and a card in ice means it's frozen.",
       "swatches": [],
+      "groups": [],
       "media": [
         {
           "type": "image",
@@ -194,6 +239,7 @@
       "heading": "Five moves",
       "text": "Turn, run, drop, close and warm. Each one means something. A coin turns once every three seconds. Points land with one small bounce. When a sale is done, the two halves of the icon close.\n\nOne Friday follows a day of paying, cut from licensed stock clips. The brand film at the top of this page puts the whole system together in 48 seconds.",
       "swatches": [],
+      "groups": [],
       "media": [
         {
           "type": "image",
@@ -223,6 +269,7 @@
       "heading": "You see the fee first",
       "text": "The sell screen is the logo at full size: what you sell on top, what you get below. The amount and the fee show before anything happens.\n\nThe app runs to 170 screens, including a lost card, a failed payment and a dropped signal. Points come from paying and never from trading, so nobody is pushed to trade more.",
       "swatches": [],
+      "groups": [],
       "media": [
         {
           "type": "image",
@@ -276,10 +323,118 @@
       ]
     },
     {
+      "nav": "The tools",
+      "heading": "A brand that makes its own posts",
+      "text": "Most brands hand over templates. SHIPR has a post maker. Pick one of 40 ready posts, change the words, swap the object, choose a post, square, story or wide size, and save it still or moving.\n\nThe home page is built too. The coins move as you scroll, and a slider shows what you'd get before you sell.",
+      "swatches": [],
+      "groups": [],
+      "media": [
+        {
+          "type": "video",
+          "file": "assets/video/cases/shipr-maker.mp4",
+          "caption": "Making posts in the SHIPR post maker",
+          "size": "full",
+          "poster": ""
+        },
+        {
+          "type": "video",
+          "file": "assets/video/cases/shipr-home.mp4",
+          "caption": "Scrolling the SHIPR home page",
+          "size": "full",
+          "poster": ""
+        },
+        {
+          "type": "video",
+          "file": "assets/video/cases/shipr-post-1.mp4",
+          "caption": "Moving story: Bitcoin in, coffee out",
+          "size": "tall",
+          "poster": ""
+        },
+        {
+          "type": "video",
+          "file": "assets/video/cases/shipr-post-2.mp4",
+          "caption": "Moving story: sell a slice, keep the rest",
+          "size": "tall",
+          "poster": ""
+        },
+        {
+          "type": "video",
+          "file": "assets/video/cases/shipr-post-3.mp4",
+          "caption": "Moving story: which coin buys your lunch?",
+          "size": "tall",
+          "poster": ""
+        },
+        {
+          "type": "video",
+          "file": "assets/video/cases/shipr-post-4.mp4",
+          "caption": "Moving story: front row, paid in Solana",
+          "size": "tall",
+          "poster": ""
+        }
+      ]
+    },
+    {
+      "nav": "Delivered",
+      "heading": "Everything that was made",
+      "text": "",
+      "swatches": [],
+      "groups": [
+        {
+          "title": "Brand",
+          "items": [
+            "Strategy, words and voice",
+            "Logo and icon set",
+            "One seven-colour light",
+            "Brand book",
+            "559 design boards"
+          ]
+        },
+        {
+          "title": "Product",
+          "items": [
+            "170 app screens",
+            "Clickable app",
+            "Android test app",
+            "18 web pages",
+            "Working home page"
+          ]
+        },
+        {
+          "title": "3D",
+          "items": [
+            "Ten coins",
+            "55 scenes in one Blender file",
+            "20 mockups"
+          ]
+        },
+        {
+          "title": "Motion",
+          "items": [
+            "Three films, wide and tall",
+            "Logo animation",
+            "Four moving bentos",
+            "13 moving posts",
+            "Three brand sounds"
+          ]
+        },
+        {
+          "title": "Launch",
+          "items": [
+            "Post maker with 40 posts",
+            "15 post ideas in four sizes",
+            "Store pages and emails",
+            "Pitch deck"
+          ]
+        }
+      ],
+      "media": []
+    },
+    {
       "nav": "Credits",
       "heading": "Who and how",
       "text": "Creative direction by Dili. Made in Affinity, Blender and After Effects.\n\nPhotos and clips are licensed stock. The people, prices and fees on screen are samples, and the posters and billboards are mockups. Coin logos belong to their own projects, which have no link to this work.",
       "swatches": [],
+      "groups": [],
       "media": []
     }
   ],

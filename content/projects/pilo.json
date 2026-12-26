@@ -18,7 +18,7 @@
   "still_second": 4,
   "film_with_sound": "assets/video/full/pilo.mp4",
   "portrait_film": "",
-  "poster": "",
+  "poster": "assets/img/pilo/hero-still.webp",
   "role": "Creative direction",
   "deliverables": [
     "Strategy, name and voice",
@@ -29,12 +29,54 @@
     "Brand, launch and app films"
   ],
   "description": "The brief I set was to build a whole brand from nothing: a savings app for people who get paid when a job clears and not on the 25th.\n\nEverything grew from one picture: something hard, pressed into something soft.",
+  "highlights_title": "A whole brand from one dent",
+  "highlights": [
+    {
+      "title": "One idea runs everything",
+      "text": "A coin presses into something soft. That single move is the logo, the 3D objects, the app and the films."
+    },
+    {
+      "title": "It counts days, not money",
+      "text": "Most savings apps show a balance. Pilo shows how long you're covered, because that's the question people paid in waves really ask."
+    },
+    {
+      "title": "The brand is a tool",
+      "text": "The guidelines became a working portal. You can take a logo, copy a colour, build a pattern or tap through the app in one place."
+    }
+  ],
+  "stats": [
+    {
+      "value": "58",
+      "label": "app pages mapped"
+    },
+    {
+      "value": "22",
+      "label": "films and moving pieces"
+    },
+    {
+      "value": "69",
+      "label": "pages of brand book"
+    },
+    {
+      "value": "33",
+      "label": "mockups"
+    },
+    {
+      "value": "11",
+      "label": "African currency coins"
+    },
+    {
+      "value": "1",
+      "label": "working brand portal"
+    }
+  ],
   "sections": [
     {
       "nav": "The problem",
       "heading": "Payday isn't a date",
       "text": "Most savings apps take a fixed amount every month. That works if you have a salary. In PiggyVest's 2025 savings report, 40% of Gen Z respondents in Nigeria had no monthly income, and only 31% had any emergency savings.\n\nSo the problem is timing as much as discipline. Pilo sets a share aside when money lands, and takes nothing in a quiet week.",
       "swatches": [],
+      "groups": [],
       "media": [
         {
           "type": "image",
@@ -50,6 +92,7 @@
       "heading": "A coin lands. The pad gives.",
       "text": "The name is pile plus pillow, and you say it like pillow. Small amounts pile up into something soft to land on.\n\nThat gave the brand its one rule. The coin is always hard and always a perfect circle. Only the soft thing changes shape.",
       "swatches": [],
+      "groups": [],
       "media": [
         {
           "type": "image",
@@ -100,6 +143,7 @@
           "hex": "#FF9EC4"
         }
       ],
+      "groups": [],
       "media": [
         {
           "type": "video",
@@ -143,6 +187,7 @@
       "heading": "Hard on soft",
       "text": "The 3D turns the logo into things you could pick up. Pads are matte clay and they dent. Coins never squash. Cards and phones sink in a little, so they look held.\n\nEvery scene uses the same setup in Blender: a long lens, one big soft light from the top left, and one brand colour for both floor and wall. There are 11 African currency coins, because the brand is for more than one country.",
       "swatches": [],
+      "groups": [],
       "media": [
         {
           "type": "image",
@@ -179,6 +224,7 @@
       "heading": "One move, always",
       "text": "Fall, press, settle, rest. The coin drops in eight frames, the pad gives, comes back once, and then nothing moves. The same move runs through the logo, the app and the films.\n\nThe launch film, He's always coming home, is told by a mother who keeps laying a plate for her son. Its cuts land on round things: a plate, a coin, a cake box. The app film follows one coin from payday to rent.",
       "swatches": [],
+      "groups": [],
       "media": [
         {
           "type": "image",
@@ -215,6 +261,7 @@
       "heading": "Not a balance. Days.",
       "text": "The app leads with how long you're covered. To someone between payments, 12 days says more than a balance does. The flow covers 58 pages, from sign-up to the error screens, with a clickable prototype for the main path.",
       "swatches": [],
+      "groups": [],
       "media": [
         {
           "type": "video",
@@ -250,21 +297,130 @@
           "caption": "Billboard: Friday can't find it here",
           "size": "half",
           "poster": ""
+        }
+      ]
+    },
+    {
+      "nav": "The portal",
+      "heading": "A brand book you can use",
+      "text": "A 69-page book is good for presenting. A portal is what a team opens every day. So Pilo has both.\n\nThe portal hands out logos in any size, copies colours with a click, makes new patterns, writes amounts the right way and plays every film. Even the home page works like the brand: pick up the coin and drop it.",
+      "swatches": [],
+      "groups": [],
+      "media": [
+        {
+          "type": "video",
+          "file": "assets/video/cases/pilo-portal.mp4",
+          "caption": "A tour of the Pilo brand portal",
+          "size": "full",
+          "poster": ""
         },
         {
           "type": "video",
-          "file": "assets/video/cases/pilo-posts.mp4",
-          "caption": "Social posts that move",
-          "size": "full",
+          "file": "assets/video/cases/pilo-pile-for.mp4",
+          "caption": "The logo as a system: Pilo for rent, for school, for Mum",
+          "size": "half",
+          "poster": ""
+        },
+        {
+          "type": "video",
+          "file": "assets/video/cases/pilo-poster-row.mp4",
+          "caption": "A moving row of Pilo posters",
+          "size": "half",
+          "poster": ""
+        },
+        {
+          "type": "video",
+          "file": "assets/video/cases/pilo-post-1.mp4",
+          "caption": "Moving post: money just landed",
+          "size": "post",
+          "poster": ""
+        },
+        {
+          "type": "video",
+          "file": "assets/video/cases/pilo-post-2.mp4",
+          "caption": "Moving post: Cape Town is a pile",
+          "size": "post",
+          "poster": ""
+        },
+        {
+          "type": "video",
+          "file": "assets/video/cases/pilo-post-3.mp4",
+          "caption": "Moving post: rent is ready",
+          "size": "post",
+          "poster": ""
+        },
+        {
+          "type": "video",
+          "file": "assets/video/cases/pilo-post-4.mp4",
+          "caption": "Moving badge",
+          "size": "post",
           "poster": ""
         }
       ]
+    },
+    {
+      "nav": "Delivered",
+      "heading": "Everything that was made",
+      "text": "",
+      "swatches": [],
+      "groups": [
+        {
+          "title": "Brand",
+          "items": [
+            "Strategy, name and voice",
+            "Logo in 24 files, app icon",
+            "Five colours, two typefaces",
+            "Eight patterns",
+            "69-page brand book",
+            "Working brand portal"
+          ]
+        },
+        {
+          "title": "Product",
+          "items": [
+            "58-page app map",
+            "Dark mode",
+            "Clickable app prototype",
+            "Five-page website, desktop and mobile"
+          ]
+        },
+        {
+          "title": "3D",
+          "items": [
+            "Objects and 12 app icons",
+            "11 currency coins",
+            "33 mockups, from cards to billboards"
+          ]
+        },
+        {
+          "title": "Motion",
+          "items": [
+            "Brand film, 45 s",
+            "Launch film, 50 s",
+            "App film, 45 s",
+            "Three 3D card and phone films",
+            "Logo animation in three colours",
+            "16 moving posts, bentos and shorts"
+          ]
+        },
+        {
+          "title": "Launch",
+          "items": [
+            "Social posts and flyers",
+            "Store pages and messages",
+            "Creator kit",
+            "12-slide pitch deck"
+          ]
+        }
+      ],
+      "media": []
     },
     {
       "nav": "Credits",
       "heading": "Who and how",
       "text": "Creative direction by Dili. Made in Affinity, Blender and After Effects.\n\nThe people in the photos and the launch film are generated, and so is the voice. Names and amounts on screen are samples.",
       "swatches": [],
+      "groups": [],
       "media": []
     }
   ],

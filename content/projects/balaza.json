@@ -18,7 +18,7 @@
   "still_second": 2,
   "film_with_sound": "assets/video/full/balaza.mp4",
   "portrait_film": "",
-  "poster": "",
+  "poster": "assets/img/balaza/hero-still.webp",
   "role": "Creative direction",
   "deliverables": [
     "Strategy, name and voice",
@@ -29,12 +29,54 @@
     "Seven films, wide and tall"
   ],
   "description": "Balaza started from scratch with one question: what would a marketplace look like if it cared more about who is shopping than how much is on sale?\n\nThe line is Everybody's shop. The promise is Exactly as ordered.",
+  "highlights_title": "A shop with a personality",
+  "highlights": [
+    {
+      "title": "The logo is the promise",
+      "text": "Three stacked rows leave one empty corner, and the thing you ordered fits it exactly. The promise is built into the shape."
+    },
+    {
+      "title": "People come before products",
+      "text": "Every headline starts with a person. She came for a toaster and left with a bear and a guitar, and that story runs from the app to the shipping containers."
+    },
+    {
+      "title": "You can shop in it",
+      "text": "The app and website are clickable, with 113 sample products across 15 departments. You can search, fill a bag, check out and follow the order."
+    }
+  ],
+  "stats": [
+    {
+      "value": "941",
+      "label": "finished boards"
+    },
+    {
+      "value": "67",
+      "label": "3D objects"
+    },
+    {
+      "value": "7",
+      "label": "brand films"
+    },
+    {
+      "value": "11",
+      "label": "vertical shorts"
+    },
+    {
+      "value": "30",
+      "label": "mockups"
+    },
+    {
+      "value": "1",
+      "label": "working brand portal"
+    }
+  ],
   "sections": [
     {
       "nav": "The problem",
       "heading": "The picture and the parcel",
       "text": "Shopping across borders is normal now. In DHL's 2026 survey of 29,000 online shoppers, 70% said they buy from sellers outside their own country.\n\nThe weak spot is the gap between the picture you tapped and the parcel you open. The big marketplaces talk about speed, choice and price. That left room for a shop that simply promises you'll get what you ordered.",
       "swatches": [],
+      "groups": [],
       "media": [
         {
           "type": "image",
@@ -50,6 +92,7 @@
       "heading": "For people who…",
       "text": "Every headline starts with a person. For people who talk to plants. For tough guys with soft spots. For people who only came for a toaster.\n\nEight words at most, always with a full stop, and never the words unbeatable or hurry.",
       "swatches": [],
+      "groups": [],
       "media": [
         {
           "type": "image",
@@ -116,6 +159,7 @@
           "hex": "#5A22D8"
         }
       ],
+      "groups": [],
       "media": [
         {
           "type": "video",
@@ -152,6 +196,7 @@
       "heading": "You should know how it feels",
       "text": "The first round of 3D was glossy and rounded, and it looked childish. It was thrown out. The second round is made of things you'd recognise with your eyes closed: leather, steel, wool, clay, wood and card.\n\nThree studio lights, very small bevels and true colour do the rest. The set covers 67 objects, 12 product sets and the logo rebuilt in 16 seasonal looks, all rendered in Blender.",
       "swatches": [],
+      "groups": [],
       "media": [
         {
           "type": "image",
@@ -202,6 +247,7 @@
       "heading": "Quick in, long hold",
       "text": "Words and people arrive in about a third of a second, then stay long enough to read twice. Something small always keeps moving: a blink, a wobble, some steam.\n\nThere are only six moves, and the logo is one of them. It stacks from the bottom row up and the block lands last. She came for a toaster tells the brand story in 32 seconds.",
       "swatches": [],
+      "groups": [],
       "media": [
         {
           "type": "image",
@@ -238,6 +284,7 @@
       "heading": "A shop you can walk around",
       "text": "The app and website are organised around people as well as departments. The designs cover the bad moments too: no internet, card refused, sold out, late. Both have clickable prototypes where you can search, fill a bag, check out and follow the order.",
       "swatches": [],
+      "groups": [],
       "media": [
         {
           "type": "image",
@@ -305,10 +352,110 @@
       ]
     },
     {
+      "nav": "The portal",
+      "heading": "The whole brand, ready to use",
+      "text": "The guideline is 124 pages. The portal turns it into something you can use in a minute: take the logo, tap a colour to copy it, test if text is readable on it, or write your own For people who post.\n\nThe same system then feeds eleven vertical shorts, one idea each.",
+      "swatches": [],
+      "groups": [],
+      "media": [
+        {
+          "type": "video",
+          "file": "assets/video/cases/balaza-portal.mp4",
+          "caption": "A tour of the Balaza brand portal",
+          "size": "full",
+          "poster": ""
+        },
+        {
+          "type": "video",
+          "file": "assets/video/cases/balaza-short-1.mp4",
+          "caption": "Vertical short: tech",
+          "size": "tall",
+          "poster": ""
+        },
+        {
+          "type": "video",
+          "file": "assets/video/cases/balaza-short-2.mp4",
+          "caption": "Vertical short: cook",
+          "size": "tall",
+          "poster": ""
+        },
+        {
+          "type": "video",
+          "file": "assets/video/cases/balaza-short-3.mp4",
+          "caption": "Vertical short: plants, playlists, a bear",
+          "size": "tall",
+          "poster": ""
+        },
+        {
+          "type": "video",
+          "file": "assets/video/cases/balaza-short-4.mp4",
+          "caption": "Vertical short: somebody made it",
+          "size": "tall",
+          "poster": ""
+        }
+      ]
+    },
+    {
+      "nav": "Delivered",
+      "heading": "Everything that was made",
+      "text": "",
+      "swatches": [],
+      "groups": [
+        {
+          "title": "Brand",
+          "items": [
+            "Strategy, name and voice",
+            "Logo and two app icons",
+            "Nine colours in three tones",
+            "124-page guideline",
+            "Working brand portal"
+          ]
+        },
+        {
+          "title": "Product",
+          "items": [
+            "100 app boards",
+            "29 website boards",
+            "Clickable app and website",
+            "113 sample products"
+          ]
+        },
+        {
+          "title": "3D",
+          "items": [
+            "67 objects",
+            "12 product sets",
+            "The logo in 16 looks",
+            "30 mockups"
+          ]
+        },
+        {
+          "title": "Motion",
+          "items": [
+            "Seven films, six in wide and tall",
+            "11 vertical shorts",
+            "Three moving bentos",
+            "16 GIFs"
+          ]
+        },
+        {
+          "title": "Launch",
+          "items": [
+            "100 social boards",
+            "106 offers, ads and banners",
+            "128 seasonal boards",
+            "16-slide pitch deck"
+          ]
+        }
+      ],
+      "media": []
+    },
+    {
       "nav": "Credits",
       "heading": "Who and how",
       "text": "Creative direction by Dili. Made in Affinity, Blender and After Effects.\n\nThe people are generated, and the products, prices and offers are samples.",
       "swatches": [],
+      "groups": [],
       "media": []
     }
   ],

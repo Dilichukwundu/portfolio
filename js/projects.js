@@ -112,6 +112,9 @@ window.PROJECTS = [
    }
   ],
   "mediaTitle": "Style frames",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
   "sections": [],
   "confirm": true
  },
@@ -131,7 +134,7 @@ window.PROJECTS = [
   "t": 4,
   "film": "assets/video/full/pilo.mp4",
   "portrait": "",
-  "poster": "",
+  "poster": "assets/img/pilo/hero-still.webp",
   "featured": false,
   "role": "Creative direction",
   "deliver": [
@@ -145,12 +148,54 @@ window.PROJECTS = [
   "description": "The brief I set was to build a whole brand from nothing: a savings app for people who get paid when a job clears and not on the 25th.\n\nEverything grew from one picture: something hard, pressed into something soft.",
   "media": [],
   "mediaTitle": "",
+  "hiTitle": "A whole brand from one dent",
+  "highlights": [
+   {
+    "title": "One idea runs everything",
+    "text": "A coin presses into something soft. That single move is the logo, the 3D objects, the app and the films."
+   },
+   {
+    "title": "It counts days, not money",
+    "text": "Most savings apps show a balance. Pilo shows how long you're covered, because that's the question people paid in waves really ask."
+   },
+   {
+    "title": "The brand is a tool",
+    "text": "The guidelines became a working portal. You can take a logo, copy a colour, build a pattern or tap through the app in one place."
+   }
+  ],
+  "stats": [
+   {
+    "value": "58",
+    "label": "app pages mapped"
+   },
+   {
+    "value": "22",
+    "label": "films and moving pieces"
+   },
+   {
+    "value": "69",
+    "label": "pages of brand book"
+   },
+   {
+    "value": "33",
+    "label": "mockups"
+   },
+   {
+    "value": "11",
+    "label": "African currency coins"
+   },
+   {
+    "value": "1",
+    "label": "working brand portal"
+   }
+  ],
   "sections": [
    {
     "nav": "The problem",
     "heading": "Payday isn't a date",
     "text": "Most savings apps take a fixed amount every month. That works if you have a salary. In PiggyVest's 2025 savings report, 40% of Gen Z respondents in Nigeria had no monthly income, and only 31% had any emergency savings.\n\nSo the problem is timing as much as discipline. Pilo sets a share aside when money lands, and takes nothing in a quiet week.",
     "swatches": [],
+    "groups": [],
     "media": [
      {
       "type": "image",
@@ -166,6 +211,7 @@ window.PROJECTS = [
     "heading": "A coin lands. The pad gives.",
     "text": "The name is pile plus pillow, and you say it like pillow. Small amounts pile up into something soft to land on.\n\nThat gave the brand its one rule. The coin is always hard and always a perfect circle. Only the soft thing changes shape.",
     "swatches": [],
+    "groups": [],
     "media": [
      {
       "type": "image",
@@ -216,6 +262,7 @@ window.PROJECTS = [
       "hex": "#FF9EC4"
      }
     ],
+    "groups": [],
     "media": [
      {
       "type": "video",
@@ -259,6 +306,7 @@ window.PROJECTS = [
     "heading": "Hard on soft",
     "text": "The 3D turns the logo into things you could pick up. Pads are matte clay and they dent. Coins never squash. Cards and phones sink in a little, so they look held.\n\nEvery scene uses the same setup in Blender: a long lens, one big soft light from the top left, and one brand colour for both floor and wall. There are 11 African currency coins, because the brand is for more than one country.",
     "swatches": [],
+    "groups": [],
     "media": [
      {
       "type": "image",
@@ -295,6 +343,7 @@ window.PROJECTS = [
     "heading": "One move, always",
     "text": "Fall, press, settle, rest. The coin drops in eight frames, the pad gives, comes back once, and then nothing moves. The same move runs through the logo, the app and the films.\n\nThe launch film, He's always coming home, is told by a mother who keeps laying a plate for her son. Its cuts land on round things: a plate, a coin, a cake box. The app film follows one coin from payday to rent.",
     "swatches": [],
+    "groups": [],
     "media": [
      {
       "type": "image",
@@ -331,6 +380,7 @@ window.PROJECTS = [
     "heading": "Not a balance. Days.",
     "text": "The app leads with how long you're covered. To someone between payments, 12 days says more than a balance does. The flow covers 58 pages, from sign-up to the error screens, with a clickable prototype for the main path.",
     "swatches": [],
+    "groups": [],
     "media": [
      {
       "type": "video",
@@ -366,21 +416,130 @@ window.PROJECTS = [
       "poster": "",
       "alt": "Billboard: Friday can't find it here",
       "size": "half"
+     }
+    ]
+   },
+   {
+    "nav": "The portal",
+    "heading": "A brand book you can use",
+    "text": "A 69-page book is good for presenting. A portal is what a team opens every day. So Pilo has both.\n\nThe portal hands out logos in any size, copies colours with a click, makes new patterns, writes amounts the right way and plays every film. Even the home page works like the brand: pick up the coin and drop it.",
+    "swatches": [],
+    "groups": [],
+    "media": [
+     {
+      "type": "video",
+      "src": "assets/video/cases/pilo-portal.mp4",
+      "poster": "",
+      "alt": "A tour of the Pilo brand portal",
+      "size": "full"
      },
      {
       "type": "video",
-      "src": "assets/video/cases/pilo-posts.mp4",
+      "src": "assets/video/cases/pilo-pile-for.mp4",
       "poster": "",
-      "alt": "Social posts that move",
-      "size": "full"
+      "alt": "The logo as a system: Pilo for rent, for school, for Mum",
+      "size": "half"
+     },
+     {
+      "type": "video",
+      "src": "assets/video/cases/pilo-poster-row.mp4",
+      "poster": "",
+      "alt": "A moving row of Pilo posters",
+      "size": "half"
+     },
+     {
+      "type": "video",
+      "src": "assets/video/cases/pilo-post-1.mp4",
+      "poster": "",
+      "alt": "Moving post: money just landed",
+      "size": "post"
+     },
+     {
+      "type": "video",
+      "src": "assets/video/cases/pilo-post-2.mp4",
+      "poster": "",
+      "alt": "Moving post: Cape Town is a pile",
+      "size": "post"
+     },
+     {
+      "type": "video",
+      "src": "assets/video/cases/pilo-post-3.mp4",
+      "poster": "",
+      "alt": "Moving post: rent is ready",
+      "size": "post"
+     },
+     {
+      "type": "video",
+      "src": "assets/video/cases/pilo-post-4.mp4",
+      "poster": "",
+      "alt": "Moving badge",
+      "size": "post"
      }
     ]
+   },
+   {
+    "nav": "Delivered",
+    "heading": "Everything that was made",
+    "text": "",
+    "swatches": [],
+    "groups": [
+     {
+      "title": "Brand",
+      "items": [
+       "Strategy, name and voice",
+       "Logo in 24 files, app icon",
+       "Five colours, two typefaces",
+       "Eight patterns",
+       "69-page brand book",
+       "Working brand portal"
+      ]
+     },
+     {
+      "title": "Product",
+      "items": [
+       "58-page app map",
+       "Dark mode",
+       "Clickable app prototype",
+       "Five-page website, desktop and mobile"
+      ]
+     },
+     {
+      "title": "3D",
+      "items": [
+       "Objects and 12 app icons",
+       "11 currency coins",
+       "33 mockups, from cards to billboards"
+      ]
+     },
+     {
+      "title": "Motion",
+      "items": [
+       "Brand film, 45 s",
+       "Launch film, 50 s",
+       "App film, 45 s",
+       "Three 3D card and phone films",
+       "Logo animation in three colours",
+       "16 moving posts, bentos and shorts"
+      ]
+     },
+     {
+      "title": "Launch",
+      "items": [
+       "Social posts and flyers",
+       "Store pages and messages",
+       "Creator kit",
+       "12-slide pitch deck"
+      ]
+     }
+    ],
+    "media": []
    },
    {
     "nav": "Credits",
     "heading": "Who and how",
     "text": "Creative direction by Dili. Made in Affinity, Blender and After Effects.\n\nThe people in the photos and the launch film are generated, and so is the voice. Names and amounts on screen are samples.",
     "swatches": [],
+    "groups": [],
     "media": []
    }
   ],
@@ -402,7 +561,7 @@ window.PROJECTS = [
   "t": 2,
   "film": "assets/video/full/balaza.mp4",
   "portrait": "",
-  "poster": "",
+  "poster": "assets/img/balaza/hero-still.webp",
   "featured": false,
   "role": "Creative direction",
   "deliver": [
@@ -416,12 +575,54 @@ window.PROJECTS = [
   "description": "Balaza started from scratch with one question: what would a marketplace look like if it cared more about who is shopping than how much is on sale?\n\nThe line is Everybody's shop. The promise is Exactly as ordered.",
   "media": [],
   "mediaTitle": "",
+  "hiTitle": "A shop with a personality",
+  "highlights": [
+   {
+    "title": "The logo is the promise",
+    "text": "Three stacked rows leave one empty corner, and the thing you ordered fits it exactly. The promise is built into the shape."
+   },
+   {
+    "title": "People come before products",
+    "text": "Every headline starts with a person. She came for a toaster and left with a bear and a guitar, and that story runs from the app to the shipping containers."
+   },
+   {
+    "title": "You can shop in it",
+    "text": "The app and website are clickable, with 113 sample products across 15 departments. You can search, fill a bag, check out and follow the order."
+   }
+  ],
+  "stats": [
+   {
+    "value": "941",
+    "label": "finished boards"
+   },
+   {
+    "value": "67",
+    "label": "3D objects"
+   },
+   {
+    "value": "7",
+    "label": "brand films"
+   },
+   {
+    "value": "11",
+    "label": "vertical shorts"
+   },
+   {
+    "value": "30",
+    "label": "mockups"
+   },
+   {
+    "value": "1",
+    "label": "working brand portal"
+   }
+  ],
   "sections": [
    {
     "nav": "The problem",
     "heading": "The picture and the parcel",
     "text": "Shopping across borders is normal now. In DHL's 2026 survey of 29,000 online shoppers, 70% said they buy from sellers outside their own country.\n\nThe weak spot is the gap between the picture you tapped and the parcel you open. The big marketplaces talk about speed, choice and price. That left room for a shop that simply promises you'll get what you ordered.",
     "swatches": [],
+    "groups": [],
     "media": [
      {
       "type": "image",
@@ -437,6 +638,7 @@ window.PROJECTS = [
     "heading": "For people who…",
     "text": "Every headline starts with a person. For people who talk to plants. For tough guys with soft spots. For people who only came for a toaster.\n\nEight words at most, always with a full stop, and never the words unbeatable or hurry.",
     "swatches": [],
+    "groups": [],
     "media": [
      {
       "type": "image",
@@ -503,6 +705,7 @@ window.PROJECTS = [
       "hex": "#5A22D8"
      }
     ],
+    "groups": [],
     "media": [
      {
       "type": "video",
@@ -539,6 +742,7 @@ window.PROJECTS = [
     "heading": "You should know how it feels",
     "text": "The first round of 3D was glossy and rounded, and it looked childish. It was thrown out. The second round is made of things you'd recognise with your eyes closed: leather, steel, wool, clay, wood and card.\n\nThree studio lights, very small bevels and true colour do the rest. The set covers 67 objects, 12 product sets and the logo rebuilt in 16 seasonal looks, all rendered in Blender.",
     "swatches": [],
+    "groups": [],
     "media": [
      {
       "type": "image",
@@ -589,6 +793,7 @@ window.PROJECTS = [
     "heading": "Quick in, long hold",
     "text": "Words and people arrive in about a third of a second, then stay long enough to read twice. Something small always keeps moving: a blink, a wobble, some steam.\n\nThere are only six moves, and the logo is one of them. It stacks from the bottom row up and the block lands last. She came for a toaster tells the brand story in 32 seconds.",
     "swatches": [],
+    "groups": [],
     "media": [
      {
       "type": "image",
@@ -625,6 +830,7 @@ window.PROJECTS = [
     "heading": "A shop you can walk around",
     "text": "The app and website are organised around people as well as departments. The designs cover the bad moments too: no internet, card refused, sold out, late. Both have clickable prototypes where you can search, fill a bag, check out and follow the order.",
     "swatches": [],
+    "groups": [],
     "media": [
      {
       "type": "image",
@@ -692,10 +898,110 @@ window.PROJECTS = [
     ]
    },
    {
+    "nav": "The portal",
+    "heading": "The whole brand, ready to use",
+    "text": "The guideline is 124 pages. The portal turns it into something you can use in a minute: take the logo, tap a colour to copy it, test if text is readable on it, or write your own For people who post.\n\nThe same system then feeds eleven vertical shorts, one idea each.",
+    "swatches": [],
+    "groups": [],
+    "media": [
+     {
+      "type": "video",
+      "src": "assets/video/cases/balaza-portal.mp4",
+      "poster": "",
+      "alt": "A tour of the Balaza brand portal",
+      "size": "full"
+     },
+     {
+      "type": "video",
+      "src": "assets/video/cases/balaza-short-1.mp4",
+      "poster": "",
+      "alt": "Vertical short: tech",
+      "size": "tall"
+     },
+     {
+      "type": "video",
+      "src": "assets/video/cases/balaza-short-2.mp4",
+      "poster": "",
+      "alt": "Vertical short: cook",
+      "size": "tall"
+     },
+     {
+      "type": "video",
+      "src": "assets/video/cases/balaza-short-3.mp4",
+      "poster": "",
+      "alt": "Vertical short: plants, playlists, a bear",
+      "size": "tall"
+     },
+     {
+      "type": "video",
+      "src": "assets/video/cases/balaza-short-4.mp4",
+      "poster": "",
+      "alt": "Vertical short: somebody made it",
+      "size": "tall"
+     }
+    ]
+   },
+   {
+    "nav": "Delivered",
+    "heading": "Everything that was made",
+    "text": "",
+    "swatches": [],
+    "groups": [
+     {
+      "title": "Brand",
+      "items": [
+       "Strategy, name and voice",
+       "Logo and two app icons",
+       "Nine colours in three tones",
+       "124-page guideline",
+       "Working brand portal"
+      ]
+     },
+     {
+      "title": "Product",
+      "items": [
+       "100 app boards",
+       "29 website boards",
+       "Clickable app and website",
+       "113 sample products"
+      ]
+     },
+     {
+      "title": "3D",
+      "items": [
+       "67 objects",
+       "12 product sets",
+       "The logo in 16 looks",
+       "30 mockups"
+      ]
+     },
+     {
+      "title": "Motion",
+      "items": [
+       "Seven films, six in wide and tall",
+       "11 vertical shorts",
+       "Three moving bentos",
+       "16 GIFs"
+      ]
+     },
+     {
+      "title": "Launch",
+      "items": [
+       "100 social boards",
+       "106 offers, ads and banners",
+       "128 seasonal boards",
+       "16-slide pitch deck"
+      ]
+     }
+    ],
+    "media": []
+   },
+   {
     "nav": "Credits",
     "heading": "Who and how",
     "text": "Creative direction by Dili. Made in Affinity, Blender and After Effects.\n\nThe people are generated, and the products, prices and offers are samples.",
     "swatches": [],
+    "groups": [],
     "media": []
    }
   ],
@@ -717,7 +1023,7 @@ window.PROJECTS = [
   "t": 3,
   "film": "assets/video/full/shipr.mp4",
   "portrait": "",
-  "poster": "",
+  "poster": "assets/img/shipr/hero-still.webp",
   "featured": false,
   "role": "Creative direction",
   "deliver": [
@@ -731,12 +1037,54 @@ window.PROJECTS = [
   "description": "SHIPR is an app where you buy, sell and swap crypto, and a card that lets you pay with it.\n\nThis is the fourth version. The first three were thrown out: one was bland, one looked like two different brands, and one was built on ships and cargo, which followed the name and not the product.",
   "media": [],
   "mediaTitle": "",
+  "hiTitle": "Crypto that explains itself",
+  "highlights": [
+   {
+    "title": "A coffee machine explains crypto",
+    "text": "Bitcoin in, coffee out. One picture does the job that most crypto brands need a glossary for."
+   },
+   {
+    "title": "The logo works for a living",
+    "text": "Two halves and a gap: what leaves you and what you get. The same shape opens up into the sell screen, so the logo shows how the product works."
+   },
+   {
+    "title": "It makes its own posts",
+    "text": "The post maker holds 40 ready posts. Change the words, swap the object, pick a size and save it as a picture or a moving post, always on brand."
+   }
+  ],
+  "stats": [
+   {
+    "value": "170",
+    "label": "app screens"
+   },
+   {
+    "value": "559",
+    "label": "design boards"
+   },
+   {
+    "value": "55",
+    "label": "3D scenes"
+   },
+   {
+    "value": "40",
+    "label": "ready posts in the post maker"
+   },
+   {
+    "value": "18",
+    "label": "web pages"
+   },
+   {
+    "value": "20",
+    "label": "mockups"
+   }
+  ],
   "sections": [
    {
     "nav": "The problem",
     "heading": "Easy to buy, hard to use",
     "text": "People own coins they never touch. Selling takes a few apps, the fee shows up at the end, and the shop won't take it.\n\nMost crypto brands answer with long coin lists and reward levels. SHIPR only talks about what you can do with what you already have: buy, sell, swap, pay.",
     "swatches": [],
+    "groups": [],
     "media": [
      {
       "type": "image",
@@ -752,6 +1100,7 @@ window.PROJECTS = [
     "heading": "Bitcoin in. Coffee out.",
     "text": "It works like a coffee machine. A coin goes in the top, the app sells just enough of it, and a coffee comes out.\n\nThat picture did the explaining, so the words could stay plain. No fiat, no gas, no slippage and no \"to the moon\". Every ad also says that coins go up and down and you can lose money.",
     "swatches": [],
+    "groups": [],
     "media": [
      {
       "type": "image",
@@ -810,6 +1159,7 @@ window.PROJECTS = [
       "hex": "#BFE0FB"
      }
     ],
+    "groups": [],
     "media": [
      {
       "type": "video",
@@ -853,6 +1203,7 @@ window.PROJECTS = [
     "heading": "Our metal, their marks",
     "text": "The coins are the main picture. There are ten: six crypto coins, three currencies and a points coin. Each has 72 ridges so the light catches when it turns, and a stepped rim like real money. The crypto coins carry their real logos, because anyone who knows crypto would spot a made-up one.\n\nEvery other object explains one thing. A toaster is for buying, a slice cut from a coin is for selling, and a card in ice means it's frozen.",
     "swatches": [],
+    "groups": [],
     "media": [
      {
       "type": "image",
@@ -896,6 +1247,7 @@ window.PROJECTS = [
     "heading": "Five moves",
     "text": "Turn, run, drop, close and warm. Each one means something. A coin turns once every three seconds. Points land with one small bounce. When a sale is done, the two halves of the icon close.\n\nOne Friday follows a day of paying, cut from licensed stock clips. The brand film at the top of this page puts the whole system together in 48 seconds.",
     "swatches": [],
+    "groups": [],
     "media": [
      {
       "type": "image",
@@ -925,6 +1277,7 @@ window.PROJECTS = [
     "heading": "You see the fee first",
     "text": "The sell screen is the logo at full size: what you sell on top, what you get below. The amount and the fee show before anything happens.\n\nThe app runs to 170 screens, including a lost card, a failed payment and a dropped signal. Points come from paying and never from trading, so nobody is pushed to trade more.",
     "swatches": [],
+    "groups": [],
     "media": [
      {
       "type": "image",
@@ -978,10 +1331,118 @@ window.PROJECTS = [
     ]
    },
    {
+    "nav": "The tools",
+    "heading": "A brand that makes its own posts",
+    "text": "Most brands hand over templates. SHIPR has a post maker. Pick one of 40 ready posts, change the words, swap the object, choose a post, square, story or wide size, and save it still or moving.\n\nThe home page is built too. The coins move as you scroll, and a slider shows what you'd get before you sell.",
+    "swatches": [],
+    "groups": [],
+    "media": [
+     {
+      "type": "video",
+      "src": "assets/video/cases/shipr-maker.mp4",
+      "poster": "",
+      "alt": "Making posts in the SHIPR post maker",
+      "size": "full"
+     },
+     {
+      "type": "video",
+      "src": "assets/video/cases/shipr-home.mp4",
+      "poster": "",
+      "alt": "Scrolling the SHIPR home page",
+      "size": "full"
+     },
+     {
+      "type": "video",
+      "src": "assets/video/cases/shipr-post-1.mp4",
+      "poster": "",
+      "alt": "Moving story: Bitcoin in, coffee out",
+      "size": "tall"
+     },
+     {
+      "type": "video",
+      "src": "assets/video/cases/shipr-post-2.mp4",
+      "poster": "",
+      "alt": "Moving story: sell a slice, keep the rest",
+      "size": "tall"
+     },
+     {
+      "type": "video",
+      "src": "assets/video/cases/shipr-post-3.mp4",
+      "poster": "",
+      "alt": "Moving story: which coin buys your lunch?",
+      "size": "tall"
+     },
+     {
+      "type": "video",
+      "src": "assets/video/cases/shipr-post-4.mp4",
+      "poster": "",
+      "alt": "Moving story: front row, paid in Solana",
+      "size": "tall"
+     }
+    ]
+   },
+   {
+    "nav": "Delivered",
+    "heading": "Everything that was made",
+    "text": "",
+    "swatches": [],
+    "groups": [
+     {
+      "title": "Brand",
+      "items": [
+       "Strategy, words and voice",
+       "Logo and icon set",
+       "One seven-colour light",
+       "Brand book",
+       "559 design boards"
+      ]
+     },
+     {
+      "title": "Product",
+      "items": [
+       "170 app screens",
+       "Clickable app",
+       "Android test app",
+       "18 web pages",
+       "Working home page"
+      ]
+     },
+     {
+      "title": "3D",
+      "items": [
+       "Ten coins",
+       "55 scenes in one Blender file",
+       "20 mockups"
+      ]
+     },
+     {
+      "title": "Motion",
+      "items": [
+       "Three films, wide and tall",
+       "Logo animation",
+       "Four moving bentos",
+       "13 moving posts",
+       "Three brand sounds"
+      ]
+     },
+     {
+      "title": "Launch",
+      "items": [
+       "Post maker with 40 posts",
+       "15 post ideas in four sizes",
+       "Store pages and emails",
+       "Pitch deck"
+      ]
+     }
+    ],
+    "media": []
+   },
+   {
     "nav": "Credits",
     "heading": "Who and how",
     "text": "Creative direction by Dili. Made in Affinity, Blender and After Effects.\n\nPhotos and clips are licensed stock. The people, prices and fees on screen are samples, and the posters and billboards are mockups. Coin logos belong to their own projects, which have no link to this work.",
     "swatches": [],
+    "groups": [],
     "media": []
    }
   ],
@@ -1014,6 +1475,9 @@ window.PROJECTS = [
   "description": "",
   "media": [],
   "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
   "sections": [],
   "confirm": true
  },
@@ -1044,6 +1508,9 @@ window.PROJECTS = [
   "description": "",
   "media": [],
   "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
   "sections": [],
   "confirm": true
  },
@@ -1071,6 +1538,9 @@ window.PROJECTS = [
   "description": "",
   "media": [],
   "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
   "sections": [],
   "confirm": true
  },
@@ -1099,6 +1569,9 @@ window.PROJECTS = [
   "description": "",
   "media": [],
   "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
   "sections": [],
   "confirm": true
  },
@@ -1126,6 +1599,9 @@ window.PROJECTS = [
   "description": "",
   "media": [],
   "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
   "sections": [],
   "confirm": true
  },
@@ -1153,6 +1629,9 @@ window.PROJECTS = [
   "description": "",
   "media": [],
   "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
   "sections": [],
   "confirm": true
  },
@@ -1182,6 +1661,9 @@ window.PROJECTS = [
   "description": "",
   "media": [],
   "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
   "sections": [],
   "confirm": true
  },
@@ -1209,6 +1691,9 @@ window.PROJECTS = [
   "description": "",
   "media": [],
   "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
   "sections": [],
   "confirm": true
  },
@@ -1237,6 +1722,9 @@ window.PROJECTS = [
   "description": "",
   "media": [],
   "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
   "sections": [],
   "confirm": true
  },
@@ -1266,6 +1754,9 @@ window.PROJECTS = [
   "description": "",
   "media": [],
   "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
   "sections": [],
   "confirm": true
  },
@@ -1293,6 +1784,9 @@ window.PROJECTS = [
   "description": "",
   "media": [],
   "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
   "sections": [],
   "confirm": true
  },
@@ -1321,6 +1815,9 @@ window.PROJECTS = [
   "description": "",
   "media": [],
   "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
   "sections": [],
   "confirm": true
  },
@@ -1347,6 +1844,9 @@ window.PROJECTS = [
   "description": "",
   "media": [],
   "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
   "sections": [],
   "confirm": true
  }

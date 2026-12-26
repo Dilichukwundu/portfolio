@@ -34,9 +34,13 @@ let projects=files.map(f=>{
       const o={alt:g.caption||'',full:!!g.full_width,tall:!!g.tall};return isVid?{video:file,...o}:{src:file,...o};
     }),
     mediaTitle:j.gallery_title||'',
+    hiTitle:j.highlights_title||'',
+    highlights:(j.highlights||[]).filter(h=>h&&h.title).map(h=>({title:h.title,text:h.text||''})),
+    stats:(j.stats||[]).filter(s=>s&&s.value).map(s=>({value:String(s.value),label:s.label||''})),
     sections:(j.sections||[]).filter(s=>s&&s.heading).map(s=>({
       nav:s.nav||s.heading, heading:s.heading, text:s.text||'',
       swatches:(s.swatches||[]).filter(c=>c&&/^#[0-9a-f]{6}$/i.test(c.hex||'')).map(c=>({name:c.name||'',hex:c.hex})),
+      groups:(s.groups||[]).filter(g=>g&&g.title).map(g=>({title:g.title,items:list(g.items)})),
       media:(s.media||[]).filter(m=>m&&clean(m.file)).map(m=>({type:m.type||'image',src:clean(m.file),poster:clean(m.poster),alt:m.caption||'',size:m.size||'half'}))
     })),
     confirm:!!j.needs_check

@@ -69,6 +69,27 @@ collections:
       - {name: role, label: My role, widget: string}
       - {name: deliverables, label: Deliverables, widget: list, hint: "One per line, e.g. Logo, Launch film"}
       - {name: description, label: Longer description (optional), widget: text, required: false, hint: "Leave a blank line between paragraphs. Only real facts, no made-up results or quotes."}
+      - {name: highlights_title, label: Heading for Why it stands out (optional), widget: string, required: false}
+      - name: highlights
+        label: Why it stands out (optional)
+        widget: list
+        required: false
+        max: 3
+        summary: "{{fields.title}}"
+        hint: "Up to three reasons. Real things about the work, no made-up results."
+        fields:
+          - {name: title, label: Reason, widget: string}
+          - {name: text, label: One or two sentences, widget: text}
+      - name: stats
+        label: Big numbers (optional)
+        widget: list
+        required: false
+        max: 6
+        summary: "{{fields.value}} {{fields.label}}"
+        hint: "Real counts of what was made. Six looks best."
+        fields:
+          - {name: value, label: Number, widget: string}
+          - {name: label, label: What it counts, widget: string}
       - name: sections
         label: Case study chapters (optional)
         label_singular: Chapter
@@ -87,6 +108,14 @@ collections:
             fields:
               - {name: name, label: Colour name, widget: string}
               - {name: hex, label: Code, widget: string, pattern: ['^#[0-9A-Fa-f]{6}$', 'Use a code like #FFC91F']}
+          - name: groups
+            label: Lists of what was made (optional)
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            fields:
+              - {name: title, label: Title, widget: string}
+              - {name: items, label: Items, widget: list}
           - name: media
             label: Images, loops and films
             widget: list
@@ -96,7 +125,7 @@ collections:
               - {name: type, label: Type, widget: select, options: [image, video, film], default: image, hint: "video is a silent loop. film has a Play with sound button and a caption."}
               - {name: file, label: File, widget: file, hint: "16:9. Images: WebP or JPG, 1600 wide. Loops under about 2 MB, films under about 10 MB."}
               - {name: caption, label: Caption, widget: string, required: false}
-              - {name: size, label: Size, widget: select, options: [full, half, third], default: half}
+              - {name: size, label: Size, widget: select, options: [full, half, third, post, tall], default: half, hint: "post is 4:5 and tall is 9:16, both four across, for video loops."}
               - {name: poster, label: Still image for a film, widget: image, required: false}
       - {name: gallery_title, label: Heading above the images (optional), widget: string, required: false, hint: "e.g. Style frames"}
       - name: gallery

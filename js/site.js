@@ -96,9 +96,15 @@
       ?`<video class="${m.size}" src="${url(m.src)}" ${still?'controls':''} muted loop playsinline preload="none" aria-label="${esc(m.alt)}"></video>`
       :`<button type="button" class="zoom ${m.size}" aria-label="View larger: ${esc(m.alt||'image')}"><img src="${url(m.src)}" alt="${esc(m.alt)}" loading="lazy"></button>`;
     const chapters=secs.length?`<nav class="chapters" aria-label="Case study chapters">${secs.map(s=>`<a href="#${chId(s)}">${esc(s.nav)}</a>`).join('')}</nav>
-      ${secs.map(s=>`<section class="chapter" id="${chId(s)}" aria-labelledby="${chId(s)}-h"><div class="ch-head"><div><p class="kick">${esc(s.nav)}</p><h2 id="${chId(s)}-h">${esc(s.heading)}</h2></div><div class="ch-text">${paras(s.text)}</div></div>
+      ${secs.map(s=>`<section class="chapter" id="${chId(s)}" aria-labelledby="${chId(s)}-h"><div class="ch-head"><div><p class="kick">${esc(s.nav)}</p><h2 id="${chId(s)}-h">${esc(s.heading)}</h2></div>${s.text?`<div class="ch-text">${paras(s.text)}</div>`:''}</div>
         ${s.swatches.length?`<ul class="swatches">${s.swatches.map(c=>`<li style="background:${c.hex};color:${dark(c.hex)?'#fff':'#000'}"><b>${esc(c.name)}</b><span>${esc(c.hex)}</span></li>`).join('')}</ul>`:''}
+        ${s.groups.length?`<div class="made">${s.groups.map(g=>`<div><h3>${esc(g.title)}</h3><ul>${g.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`:''}
         ${s.media.length?`<div class="gallery case">${s.media.map(chMedia).join('')}</div>`:''}</section>`).join('')}`:'';
+    // "Why it stands out": three reasons and the size of the work, straight after the film
+    const his=p.highlights||[],stats=p.stats||[];
+    const standout=his.length||stats.length?`<section class="band standout" aria-labelledby="standout-h"><div class="wrap"><p class="kick">Why it stands out</p><h2 id="standout-h">${esc(p.hiTitle||p.name)}</h2>
+      ${his.length?`<div class="reasons">${his.map((h,i)=>`<div><span aria-hidden="true">${i+1}</span><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join('')}</div>`:''}
+      ${stats.length?`<dl class="stats">${stats.map(s=>`<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('')}</dl>`:''}</div></section>`:'';
     const lightbox=`<dialog class="lightbox" id="lightbox"><img alt=""><button class="btn" type="button">Close</button></dialog>`;
     $('#main').innerHTML=`
       <section class="band proj" style="padding-bottom:40px"><div class="wrap">
@@ -108,11 +114,12 @@
         <p class="line">${esc(p.line)}</p>
         <div class="tags">${p.tags.map(t=>`<a href="${url(PAGE_OF[t])}">${esc(t)}</a>`).join('')}</div>
       </div></section>
-      <div class="reelbox"><div class="reel" id="film"><video src="${url(p.video)}${still?'#t='+(p.t||.5):''}" ${still?'preload="metadata"':'autoplay loop playsinline preload="auto"'} muted aria-label="${esc(p.name)} loop"></video>
+      <div class="reelbox"><div class="reel" id="film"><video src="${url(p.video)}${still?'#t='+(p.t||.5):''}" ${still?'preload="metadata"':'autoplay loop playsinline preload="auto"'} muted${p.poster?` poster="${url(p.poster)}"`:''} aria-label="${esc(p.name)} loop"></video>
         ${p.film?`<button class="btn" type="button" aria-pressed="false">Play with sound</button>`:''}</div></div>
       ${p.portrait?`<section class="band portrait"><div class="wrap"><div class="phone" id="pfilm"><video src="${url(p.portrait)}${still?'#t='+(p.t||.5):''}" ${still?'preload="metadata"':'autoplay loop playsinline preload="auto"'} muted aria-label="${esc(p.name)} portrait film"></video><button class="btn" type="button" aria-pressed="false">Play with sound</button></div>
         <div><p class="kick">Portrait cut, 9:16</p><h2>Made for <em>the phone</em></h2><p>The same film, rebuilt for Reels, TikTok and Status, so nothing important gets cropped.</p></div></div></section>`:''}
-      <section class="band"><div class="wrap">
+      ${standout}
+      <section class="band${standout?' tight':''}"><div class="wrap">
         <div class="facts">
           <div><h2>Role</h2><p>${esc(p.role)}</p></div>
           <div><h2>Deliverables</h2><ul>${p.deliver.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
