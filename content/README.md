@@ -8,8 +8,8 @@ All words, links and project entries live in this folder. Do not edit `js/projec
 Dili can also edit everything without code at `/admin` on the live site (Sveltia CMS, settings in `admin/config.yml`).
 
 ## Add a project
-1. Put the short silent loop in `assets/video/<name>.mp4` (a few seconds, no audio, H.264, under about 2 MB).
-   Optional: a full film with sound in `assets/video/full/<slug>.mp4` (1280 wide, H.264 + AAC, under about 20 MB).
+1. Put the short silent loop in `assets/video/<name>.mp4` (a few seconds, no audio, H.264, 1920 wide, under about 8 MB).
+   Optional: a full film with sound in `assets/video/full/<slug>.mp4` (1920 wide, H.264 + AAC, under about 30 MB).
 2. Copy any file in `projects/`, rename it to `<slug>.json` (lowercase, dashes) and change the fields:
 
 | field | what it is |
