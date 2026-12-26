@@ -66,6 +66,7 @@ collections:
         public_folder: /assets/video/full
         hint: "Shows in a phone-shaped frame on the project page. MP4, 1080x1920, under about 20 MB."
       - {name: poster, label: Poster image (optional), widget: image, required: false}
+      - {name: share_image, label: Link card image (optional), widget: image, required: false, hint: "The picture people see when you send this project's link on WhatsApp, LinkedIn or X. JPG, 1200x630, under 500 KB. Leave empty to keep the ready-made card."}
       - {name: role, label: My role, widget: string}
       - {name: deliverables, label: Deliverables, widget: list, hint: "One per line, e.g. Logo, Launch film"}
       - {name: description, label: Longer description (optional), widget: text, required: false, hint: "Leave a blank line between paragraphs. Only real facts, no made-up results or quotes."}
@@ -161,6 +162,7 @@ collections:
               - {name: instagram, label: Instagram, widget: string, required: false}
               - {name: x, label: X, widget: string, required: false}
           - {name: photo, label: My photo, widget: image, required: false}
+          - {name: share_image, label: Main link card image (optional), widget: image, required: false, hint: "The picture people see when you send your main site link. JPG, 1200x630, under 500 KB. Leave empty to keep the ready-made card."}
           - name: clients
             label: Brands I've worked with (sliding row)
             widget: list

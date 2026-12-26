@@ -18,6 +18,7 @@ Dili can also edit everything without code at `/admin` on the live site (Sveltia
 | `slug` | same as the file name |
 | `order` | lower shows first (existing projects use 10, 20, 30...) |
 | `draft` | `true` hides it from the site |
+| `share_image` | optional link card for WhatsApp, LinkedIn and X: JPG, 1200x630. Empty uses `assets/img/share/<slug>.jpg`, then the poster, then the main card (`share_image` in `content/site.json`) |
 | `needs_check` | `true` shows a "Dili to confirm" badge on the local preview only |
 | `one_liner` | one-line description at the top of the page |
 | `client`, `year` | optional |
