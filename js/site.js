@@ -135,7 +135,7 @@
       </div></section>
       <section class="band tight"><div class="wrap">
         <a class="next" href="${url('work/'+n.slug+'.html')}"><span><small>Next project</small><strong>${esc(n.name)} &rarr;</strong></span>
-          <span class="vid"><video src="${vsrc(n)}" muted loop playsinline preload="metadata" aria-hidden="true"></video></span></a>
+          <span class="vid"><video src="${vsrc(n)}" muted loop playsinline preload="none" aria-hidden="true"></video></span></a>
       </div></section>
       <section class="band tight" data-section="cta">${SECTIONS.cta()}</section>`;
     // Films start as silent loops. "Play with sound" (swaps in the full film if there is one) restarts with audio and controls.
@@ -178,7 +178,7 @@
     const only=grid.dataset.grid==='All'?CATS:grid.dataset.grid.split('|');
     const list=P.filter(p=>p.tags.some(t=>only.includes(t)));
     grid.innerHTML=list.map((p,i)=>`<a class="card${p.featured&&i===0?' feature':''}" href="${url('work/'+p.slug+'.html')}" data-t="${esc(p.tags.join('|'))}">
-      <div class="vid"><video src="${vsrc(p)}" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="go">View project &rarr;</span></div>
+      <div class="vid"><video src="${vsrc(p)}" muted loop playsinline preload="none" aria-hidden="true"></video><span class="go">View project &rarr;</span></div>
       <div class="meta"><h3>${esc(p.name)}</h3><span>${esc(p.kind)}</span></div>
       <div class="tags">${p.tags.map(t=>`<b>${esc(t)}</b>`).join('')}</div></a>`).join('');
     const strip=$(`[data-strip-for="${grid.id}"]`);
@@ -231,14 +231,15 @@
   const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!still)v.play().catch(()=>{});else v.pause()}),{threshold:.2});
   $$('.card video,.next video,.gallery video[loop]').forEach(v=>io.observe(v));
 
-  // Case study loops only start loading when they are close, so long pages stay light
-  const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.preload='metadata';near.unobserve(e.target)}}),{rootMargin:'800px'});
-  $$('.case>video').forEach(v=>near.observe(v));
+  // Loops only start loading when they are close, so the film at the top gets the connection first
+  const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.preload='metadata';near.unobserve(e.target)}}),{rootMargin:'500px'});
+  $$('.case>video,.card video,.next video').forEach(v=>near.observe(v));
 
   /* Homepage reel */
   const reel=$('#reel'),snd=$('#snd');
   if(reel){
     if(still){reel.removeAttribute('autoplay');reel.pause()}
+    else{const go=()=>reel.play().catch(()=>{});reel.addEventListener('canplay',go,{once:true});go()}
     // Silent play skips the reel's own title card and end card
     const IN=3.6,OUT=115;
     const skip=()=>{if(reel.muted&&!still&&!reel.seeking&&(reel.currentTime<IN-.1||reel.currentTime>OUT)&&reel.seekable.length&&reel.seekable.end(0)>IN)reel.currentTime=IN};
