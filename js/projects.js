@@ -1867,3 +1867,8 @@ window.SITE = {
   ]
  }
 };
+window.PLAYGROUND = {
+ "title": "Playground",
+ "intro": "Images, videos and experiments I make for myself.",
+ "items": []
+};

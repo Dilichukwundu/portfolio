@@ -19,6 +19,9 @@
 
   /* Header */
   const NAV=[['Home','index.html','home'],['Work','work.html','work'],['Brand Design','brand.html','brand'],['Motion','motion.html','motion'],['3D','3d.html','3d'],['About','about.html','about']];
+  // The playground joins the menu once it has something in it
+  const PLAY=window.PLAYGROUND||{},ITEMS=PLAY.items||[];
+  if(ITEMS.length)NAV.splice(5,0,['Playground','playground.html','playground']);
   const cur=page==='project'?'work':page;
   const head=$('#site-head');
   if(head){
@@ -172,6 +175,26 @@
     if(p.portrait)soundify($('#pfilm'),'',`${p.name} portrait film with sound`);
   }
 
+  /* Playground: personal images and videos in a bento grid, from content/playground.json */
+  const bento=$('#bento');
+  if(bento){
+    if(PLAY.title)$('[data-play-title]').textContent=PLAY.title;
+    const intro=$('[data-play-intro]');intro.textContent=PLAY.intro||'';intro.hidden=!PLAY.intro;
+    bento.innerHTML=ITEMS.length?ITEMS.map((m,i)=>`<button class="tile ${m.size}" type="button" data-i="${i}" aria-label="Open ${m.video?'video':'image'}: ${esc(m.caption||`${i+1} of ${ITEMS.length}`)}">
+      ${m.video?`<video src="${url(m.src)}#t=0.1" muted loop playsinline preload="none" aria-hidden="true"></video>`:`<img src="${url(m.src)}" alt="" loading="${i<6?'eager':'lazy'}" decoding="async">`}${m.caption?`<span>${esc(m.caption)}</span>`:''}</button>`).join('')
+      :'<p class="empty">Nothing here yet. Come back soon.</p>';
+    const dlg=$('#playbox'),stage=$('.pstage',dlg);let at=0;
+    const show=i=>{
+      at=(i+ITEMS.length)%ITEMS.length;const m=ITEMS[at];
+      stage.innerHTML=(m.video?`<video src="${url(m.src)}" controls loop playsinline ${still?'':'autoplay'} aria-label="${esc(m.caption||'Video')}"></video>`:`<img src="${url(m.src)}" alt="${esc(m.caption||'')}">`)+(m.caption?`<p>${esc(m.caption)}</p>`:'');
+    };
+    bento.addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;$$('video',bento).forEach(v=>v.pause());show(+b.dataset.i);dlg.showModal()});
+    dlg.addEventListener('click',e=>{const s=e.target.closest('[data-step]');if(s)show(at+ +s.dataset.step);else if(e.target.closest('[data-close]')||!e.target.closest('video,img,p,button'))dlg.close()});
+    dlg.addEventListener('keydown',e=>{if(e.target.tagName!=='VIDEO'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();show(at+(e.key==='ArrowRight'?1:-1))}});
+    dlg.addEventListener('close',()=>{stage.innerHTML='';if(!still)$$('video',bento).forEach(v=>{const r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)v.play().catch(()=>{})})});
+    $$('[data-step]',dlg).forEach(b=>b.hidden=ITEMS.length<2);
+  }
+
   /* Work grids: <div data-grid="All" | "Motion" | "Brand Identity|Graphic Design" data-limit="n"></div>
      with an optional strip: <div data-strip-for="gridId"></div> */
   $$('[data-grid]').forEach(grid=>{
@@ -229,11 +252,11 @@
 
   /* Loops play only while on screen, never under reduced motion */
   const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!still)v.play().catch(()=>{});else v.pause()}),{threshold:.2});
-  $$('.card video,.next video,.gallery video[loop]').forEach(v=>io.observe(v));
+  $$('.card video,.next video,.gallery video[loop],.tile video').forEach(v=>io.observe(v));
 
   // Loops only start loading when they are close, so the film at the top gets the connection first
   const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.preload='metadata';near.unobserve(e.target)}}),{rootMargin:'500px'});
-  $$('.case>video,.card video,.next video').forEach(v=>near.observe(v));
+  $$('.case>video,.card video,.next video,.tile video').forEach(v=>near.observe(v));
 
   /* Homepage reel */
   const reel=$('#reel'),snd=$('#snd');

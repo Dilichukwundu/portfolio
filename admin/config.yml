@@ -144,6 +144,48 @@ collections:
   - name: settings
     label: Site settings
     files:
+      - name: playground
+        label: Playground (personal images and videos)
+        file: content/playground.json
+        format: json
+        fields:
+          - {name: title, label: Page title, widget: string, default: Playground}
+          - {name: intro, label: Short line under the title, widget: text, required: false}
+          - name: items
+            label: Images and videos
+            label_singular: Image or video
+            widget: list
+            required: false
+            add_to_top: true
+            collapsed: true
+            summary: "{{fields.caption}} {{fields.file}}"
+            hint: "The page joins your menu once there is at least one item. Drag to change the order; the first one shows first."
+            fields:
+              - name: file
+                label: Image or video
+                widget: file
+                media_folder: /assets/playground
+                public_folder: /assets/playground
+                hint: "Images: JPG, PNG or WebP, any size; big photos are made web-ready for you. Videos: MP4 (H.264), under about 20 MB."
+                media_libraries:
+                  default:
+                    config:
+                      max_file_size: 31457280
+                      transformations:
+                        raster_image: {format: webp, quality: 90, width: 2400, height: 2400}
+              - {name: caption, label: Caption (optional), widget: string, required: false}
+              - name: size
+                label: Tile size
+                widget: select
+                default: auto
+                options:
+                  - {label: Fit the picture, value: auto}
+                  - {label: Small square, value: small}
+                  - {label: Wide, value: wide}
+                  - {label: Tall, value: tall}
+                  - {label: Big square, value: big}
+              - {name: hidden, label: Hide this one, widget: boolean, default: false, required: false}
+
       - name: site
         label: Links, brands and about
         file: content/site.json
