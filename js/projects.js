@@ -2,123 +2,6 @@
    edit content/projects/<slug>.json and content/site.json instead (or use /admin). */
 window.PROJECTS = [
  {
-  "slug": "kwikpik",
-  "name": "Kwikpik",
-  "kind": "Concept, fintech app",
-  "client": "Kwikpik (unsolicited concept)",
-  "year": "2026",
-  "line": "A 40-second concept launch film for Kwikpik, the wallet that pays your bills on autopilot, in landscape and portrait.",
-  "tags": [
-   "Motion"
-  ],
-  "video": "assets/video/kwikpik.mp4",
-  "t": 3.2,
-  "film": "assets/video/full/kwikpik.mp4",
-  "portrait": "assets/video/full/kwikpik-portrait.mp4",
-  "poster": "",
-  "featured": true,
-  "role": "Concept, script, style frames and motion design",
-  "deliver": [
-   "40s launch film, 16:9",
-   "40s launch film, 9:16 for Reels, TikTok and Status",
-   "Style frames",
-   "Voiceover and sound mix"
-  ],
-  "description": "An unsolicited concept piece, not commissioned by Kwikpik. The idea is bills on autopilot: open on the stress of Nigerian bills piling up, freeze the chaos with one purple swipe, then show Kwikpik catching every bill calmly and automatically.",
-  "media": [
-   {
-    "src": "assets/img/kwikpik/landscape-01.jpg",
-    "alt": "16:9 style frame 1, Hook",
-    "full": false,
-    "tall": false
-   },
-   {
-    "src": "assets/img/kwikpik/landscape-02.jpg",
-    "alt": "16:9 style frame 2, Turn",
-    "full": false,
-    "tall": false
-   },
-   {
-    "src": "assets/img/kwikpik/landscape-03.jpg",
-    "alt": "16:9 style frame 3, Bills",
-    "full": false,
-    "tall": false
-   },
-   {
-    "src": "assets/img/kwikpik/landscape-04.jpg",
-    "alt": "16:9 style frame 4, Transfer",
-    "full": false,
-    "tall": false
-   },
-   {
-    "src": "assets/img/kwikpik/landscape-05.jpg",
-    "alt": "16:9 style frame 5, Stablecoins",
-    "full": false,
-    "tall": false
-   },
-   {
-    "src": "assets/img/kwikpik/landscape-06.jpg",
-    "alt": "16:9 style frame 6, Rewards",
-    "full": false,
-    "tall": false
-   },
-   {
-    "src": "assets/img/kwikpik/landscape-07.jpg",
-    "alt": "16:9 style frame 7, End card",
-    "full": true,
-    "tall": false
-   },
-   {
-    "src": "assets/img/kwikpik/portrait-01.jpg",
-    "alt": "9:16 style frame 1, Hook",
-    "full": false,
-    "tall": true
-   },
-   {
-    "src": "assets/img/kwikpik/portrait-02.jpg",
-    "alt": "9:16 style frame 2, Turn",
-    "full": false,
-    "tall": true
-   },
-   {
-    "src": "assets/img/kwikpik/portrait-03.jpg",
-    "alt": "9:16 style frame 3, Bills",
-    "full": false,
-    "tall": true
-   },
-   {
-    "src": "assets/img/kwikpik/portrait-04.jpg",
-    "alt": "9:16 style frame 4, Transfer",
-    "full": false,
-    "tall": true
-   },
-   {
-    "src": "assets/img/kwikpik/portrait-05.jpg",
-    "alt": "9:16 style frame 5, Stablecoins",
-    "full": false,
-    "tall": true
-   },
-   {
-    "src": "assets/img/kwikpik/portrait-06.jpg",
-    "alt": "9:16 style frame 6, Rewards",
-    "full": false,
-    "tall": true
-   },
-   {
-    "src": "assets/img/kwikpik/portrait-07.jpg",
-    "alt": "9:16 style frame 7, End card",
-    "full": false,
-    "tall": true
-   }
-  ],
-  "mediaTitle": "Style frames",
-  "hiTitle": "",
-  "highlights": [],
-  "stats": [],
-  "sections": [],
-  "confirm": true
- },
- {
   "slug": "pilo",
   "name": "Pilo",
   "kind": "Savings app",
@@ -1449,32 +1332,146 @@ window.PROJECTS = [
   "confirm": true
  },
  {
-  "slug": "vent",
-  "name": "Vent",
-  "kind": "Crypto app",
-  "client": "Vent",
+  "slug": "krwq",
+  "name": "KRWQ",
+  "kind": "Stablecoin",
+  "client": "KRWQ",
   "year": "",
-  "line": "Launch motion and 3D visuals for a crypto app.",
+  "line": "A brand film introducing a Korean won stablecoin.",
   "tags": [
-   "Graphic Design",
-   "Motion",
-   "3D"
+   "Motion"
   ],
-  "video": "assets/video/vent.mp4",
+  "video": "assets/video/krwq.mp4",
   "t": 6,
-  "film": "assets/video/full/vent.mp4",
+  "film": "assets/video/full/krwq.mp4",
   "portrait": "",
   "poster": "",
   "featured": false,
-  "role": "Motion and 3D designer",
+  "role": "Motion designer",
   "deliver": [
-   "Launch film",
-   "3D app and coin renders",
-   "Social graphics"
+   "Brand film",
+   "Social cutdowns"
   ],
   "description": "",
   "media": [],
   "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "confirm": true
+ },
+ {
+  "slug": "kwikpik",
+  "name": "Kwikpik",
+  "kind": "Concept, fintech app",
+  "client": "Kwikpik (unsolicited concept)",
+  "year": "2026",
+  "line": "A 40-second concept launch film for Kwikpik, the wallet that pays your bills on autopilot, in landscape and portrait.",
+  "tags": [
+   "Motion"
+  ],
+  "video": "assets/video/kwikpik.mp4",
+  "t": 3.2,
+  "film": "assets/video/full/kwikpik.mp4",
+  "portrait": "assets/video/full/kwikpik-portrait.mp4",
+  "poster": "",
+  "featured": true,
+  "role": "Concept, script, style frames and motion design",
+  "deliver": [
+   "40s launch film, 16:9",
+   "40s launch film, 9:16 for Reels, TikTok and Status",
+   "Style frames",
+   "Voiceover and sound mix"
+  ],
+  "description": "An unsolicited concept piece, not commissioned by Kwikpik. The idea is bills on autopilot: open on the stress of Nigerian bills piling up, freeze the chaos with one purple swipe, then show Kwikpik catching every bill calmly and automatically.",
+  "media": [
+   {
+    "src": "assets/img/kwikpik/landscape-01.jpg",
+    "alt": "16:9 style frame 1, Hook",
+    "full": false,
+    "tall": false
+   },
+   {
+    "src": "assets/img/kwikpik/landscape-02.jpg",
+    "alt": "16:9 style frame 2, Turn",
+    "full": false,
+    "tall": false
+   },
+   {
+    "src": "assets/img/kwikpik/landscape-03.jpg",
+    "alt": "16:9 style frame 3, Bills",
+    "full": false,
+    "tall": false
+   },
+   {
+    "src": "assets/img/kwikpik/landscape-04.jpg",
+    "alt": "16:9 style frame 4, Transfer",
+    "full": false,
+    "tall": false
+   },
+   {
+    "src": "assets/img/kwikpik/landscape-05.jpg",
+    "alt": "16:9 style frame 5, Stablecoins",
+    "full": false,
+    "tall": false
+   },
+   {
+    "src": "assets/img/kwikpik/landscape-06.jpg",
+    "alt": "16:9 style frame 6, Rewards",
+    "full": false,
+    "tall": false
+   },
+   {
+    "src": "assets/img/kwikpik/landscape-07.jpg",
+    "alt": "16:9 style frame 7, End card",
+    "full": true,
+    "tall": false
+   },
+   {
+    "src": "assets/img/kwikpik/portrait-01.jpg",
+    "alt": "9:16 style frame 1, Hook",
+    "full": false,
+    "tall": true
+   },
+   {
+    "src": "assets/img/kwikpik/portrait-02.jpg",
+    "alt": "9:16 style frame 2, Turn",
+    "full": false,
+    "tall": true
+   },
+   {
+    "src": "assets/img/kwikpik/portrait-03.jpg",
+    "alt": "9:16 style frame 3, Bills",
+    "full": false,
+    "tall": true
+   },
+   {
+    "src": "assets/img/kwikpik/portrait-04.jpg",
+    "alt": "9:16 style frame 4, Transfer",
+    "full": false,
+    "tall": true
+   },
+   {
+    "src": "assets/img/kwikpik/portrait-05.jpg",
+    "alt": "9:16 style frame 5, Stablecoins",
+    "full": false,
+    "tall": true
+   },
+   {
+    "src": "assets/img/kwikpik/portrait-06.jpg",
+    "alt": "9:16 style frame 6, Rewards",
+    "full": false,
+    "tall": true
+   },
+   {
+    "src": "assets/img/kwikpik/portrait-07.jpg",
+    "alt": "9:16 style frame 7, End card",
+    "full": false,
+    "tall": true
+   }
+  ],
+  "mediaTitle": "Style frames",
   "hiTitle": "",
   "highlights": [],
   "stats": [],
@@ -1504,36 +1501,6 @@ window.PROJECTS = [
    "Brand identity",
    "3D card renders",
    "Launch film"
-  ],
-  "description": "",
-  "media": [],
-  "mediaTitle": "",
-  "hiTitle": "",
-  "highlights": [],
-  "stats": [],
-  "sections": [],
-  "confirm": true
- },
- {
-  "slug": "krwq",
-  "name": "KRWQ",
-  "kind": "Stablecoin",
-  "client": "KRWQ",
-  "year": "",
-  "line": "A brand film introducing a Korean won stablecoin.",
-  "tags": [
-   "Motion"
-  ],
-  "video": "assets/video/krwq.mp4",
-  "t": 6,
-  "film": "assets/video/full/krwq.mp4",
-  "portrait": "",
-  "poster": "",
-  "featured": false,
-  "role": "Motion designer",
-  "deliver": [
-   "Brand film",
-   "Social cutdowns"
   ],
   "description": "",
   "media": [],
@@ -1594,36 +1561,6 @@ window.PROJECTS = [
   "role": "Motion designer",
   "deliver": [
    "Product film",
-   "UI motion"
-  ],
-  "description": "",
-  "media": [],
-  "mediaTitle": "",
-  "hiTitle": "",
-  "highlights": [],
-  "stats": [],
-  "sections": [],
-  "confirm": true
- },
- {
-  "slug": "salypay-ai",
-  "name": "Salypay AI",
-  "kind": "Fintech app",
-  "client": "Salypay AI",
-  "year": "",
-  "line": "App launch motion for an AI-powered fintech app.",
-  "tags": [
-   "Motion"
-  ],
-  "video": "assets/video/salypay.mp4",
-  "t": 6,
-  "film": "assets/video/full/salypay-ai.mp4",
-  "portrait": "",
-  "poster": "",
-  "featured": false,
-  "role": "Motion designer",
-  "deliver": [
-   "App launch film",
    "UI motion"
   ],
   "description": "",

@@ -75,6 +75,16 @@ fs.writeFileSync(rel('js/projects.js'),out);
 
 // One small page per project. js/site.js fills it from the data.
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+// Link card shown when a page is shared (WhatsApp, LinkedIn, X...). Image: assets/img/share/<slug>.jpg, 1200x630,
+// else the project's poster, else the homepage card.
+const SITE_URL='https://dinduportfolio.netlify.app/';
+const share=p=>{
+  const own=`assets/img/share/${p.slug}.jpg`,has=fs.existsSync(rel(own)),img=has?own:p.poster||'assets/img/share/home.jpg';
+  const sized=has||!p.poster;
+  return [['og:type','article'],['og:site_name','Dili'],['og:title',`${p.name}, ${p.kind}`],['og:description',p.line],['og:url',`${SITE_URL}work/${p.slug}.html`],
+    ['og:image',SITE_URL+encodeURI(img)],...(sized?[['og:image:width','1200'],['og:image:height','630']]:[]),['og:image:alt',`${p.name} by Dili`]]
+    .map(([k,v])=>`<meta property="${k}" content="${esc(v)}">`).join('\n')+'\n<meta name="twitter:card" content="summary_large_image">';
+};
 const page=p=>`<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -82,6 +92,7 @@ const page=p=>`<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(p.name)}, Dili</title>
 <meta name="description" content="${esc(p.name)}: ${esc(p.line)}">
+${share(p)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
