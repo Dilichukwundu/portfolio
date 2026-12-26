@@ -30,6 +30,7 @@ Dili can also edit everything without code at `/admin` on the live site (Sveltia
 | `role` | Dili's role |
 | `deliverables` | list of strings |
 | `description` | optional; blank line between paragraphs |
+| `sections` | optional case study chapters (see `pilo.json`): `nav`, `heading`, `text`, `swatches` (`name`, `hex`) and `media` (`type` image, video or film; `file`; `caption`; `size` full, half or third; `poster` for films). Media is 16:9 |
 | `gallery` | list of `{ "type": "image" or "video", "file": "path", "caption": "", "full_width": false }` |
 
 3. Run `node tools/make-project-pages.js`. It rebuilds `js/projects.js` and `work/*.html` and lists any missing files.

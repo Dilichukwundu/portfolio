@@ -86,6 +86,20 @@
     const i=Math.max(0,P.findIndex(p=>p.slug===slug)),p=P[i],n=P[(i+1)%P.length];
     document.title=`${p.name}, Dili`;
     const md=$('meta[name=description]');if(md)md.content=`${p.name}: ${p.line}`;
+    // Case study chapters (optional "sections" in the project file): text, colours and media, with a chapter index
+    const secs=p.sections||[],chId=s=>'ch-'+s.nav.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    const paras=t=>t.split(/\n\s*\n/).map(x=>`<p>${esc(x.trim())}</p>`).join('');
+    const dark=h=>{const [r,g,b]=[1,3,5].map(i=>{const c=parseInt(h.slice(i,i+2),16)/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b<.179};
+    const chMedia=m=>m.type==='film'
+      ?`<figure class="film ${m.size}"><div class="reel"><video src="${url(m.src)}"${m.poster?` poster="${url(m.poster)}"`:''} preload="none" playsinline aria-label="${esc(m.alt)}"></video><button class="btn" type="button" aria-pressed="false" aria-label="Play with sound: ${esc(m.alt)}">Play with sound</button></div><figcaption>${esc(m.alt)}</figcaption></figure>`
+      :m.type==='video'
+      ?`<video class="${m.size}" src="${url(m.src)}" ${still?'controls':''} muted loop playsinline preload="none" aria-label="${esc(m.alt)}"></video>`
+      :`<button type="button" class="zoom ${m.size}" aria-label="View larger: ${esc(m.alt||'image')}"><img src="${url(m.src)}" alt="${esc(m.alt)}" loading="lazy"></button>`;
+    const chapters=secs.length?`<nav class="chapters" aria-label="Case study chapters">${secs.map(s=>`<a href="#${chId(s)}">${esc(s.nav)}</a>`).join('')}</nav>
+      ${secs.map(s=>`<section class="chapter" id="${chId(s)}" aria-labelledby="${chId(s)}-h"><div class="ch-head"><div><p class="kick">${esc(s.nav)}</p><h2 id="${chId(s)}-h">${esc(s.heading)}</h2></div><div class="ch-text">${paras(s.text)}</div></div>
+        ${s.swatches.length?`<ul class="swatches">${s.swatches.map(c=>`<li style="background:${c.hex};color:${dark(c.hex)?'#fff':'#000'}"><b>${esc(c.name)}</b><span>${esc(c.hex)}</span></li>`).join('')}</ul>`:''}
+        ${s.media.length?`<div class="gallery case">${s.media.map(chMedia).join('')}</div>`:''}</section>`).join('')}`:'';
+    const lightbox=`<dialog class="lightbox" id="lightbox"><img alt=""><button class="btn" type="button">Close</button></dialog>`;
     $('#main').innerHTML=`
       <section class="band proj" style="padding-bottom:40px"><div class="wrap">
         <a class="back" href="${url('work.html')}">&larr; All work</a>
@@ -108,7 +122,9 @@
         ${p.media&&p.media.length?`${p.mediaTitle?`<h2 class="gal-title">${esc(p.mediaTitle)}</h2>`:''}<div class="gallery" style="margin-top:${p.mediaTitle?24:56}px">${p.media.map(m=>{const c=m.full?'full':m.tall?'tall':'';return m.video
           ?`<video class="${c}" src="${url(m.video)}" ${still?'controls':'autoplay'} muted loop playsinline preload="metadata" aria-label="${esc(m.alt||'')}"></video>`
           :`<button type="button" class="zoom ${c}" aria-label="View larger: ${esc(m.alt||'image')}"><img src="${url(m.src)}" alt="${esc(m.alt||'')}" loading="lazy"></button>`}).join('')}</div>
-        <dialog class="lightbox" id="lightbox"><img alt=""><button class="btn" type="button">Close</button></dialog>`:''}
+        `:''}
+        ${chapters}
+        ${secs.length||(p.media&&p.media.length)?lightbox:''}
       </div></section>
       <section class="band tight"><div class="wrap">
         <a class="next" href="${url('work/'+n.slug+'.html')}"><span><small>Next project</small><strong>${esc(n.name)} &rarr;</strong></span>
@@ -145,6 +161,7 @@
       lb.addEventListener('click',()=>lb.close());
     }
     soundify($('#film'),p.film&&url(p.film),`${p.name} film with sound`);
+    $$('.film .reel').forEach(r=>soundify(r,'',$('video',r).getAttribute('aria-label')));
     if(p.portrait)soundify($('#pfilm'),'',`${p.name} portrait film with sound`);
   }
 
@@ -205,7 +222,11 @@
 
   /* Loops play only while on screen, never under reduced motion */
   const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!still)v.play().catch(()=>{});else v.pause()}),{threshold:.2});
-  $$('.card video,.next video,.gallery video').forEach(v=>io.observe(v));
+  $$('.card video,.next video,.gallery video[loop]').forEach(v=>io.observe(v));
+
+  // Case study loops only start loading when they are close, so long pages stay light
+  const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.preload='metadata';near.unobserve(e.target)}}),{rootMargin:'800px'});
+  $$('.case>video').forEach(v=>near.observe(v));
 
   /* Homepage reel */
   const reel=$('#reel'),snd=$('#snd');

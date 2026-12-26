@@ -176,6 +176,7 @@ img,video{max-width:100%}
 .gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
 .gallery>*{grid-column:span 6;width:100%;border-radius:18px;background:var(--bg2);display:block}
 .gallery .full{grid-column:1/-1}
+@media(min-width:721px){.gallery .third{grid-column:span 4}}
 .gallery .tall{grid-column:span 3;border-radius:22px}
 .gallery .zoom{padding:0;border:0;cursor:zoom-in;overflow:hidden}
 .gallery .zoom img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.22,1,.36,1)}
@@ -192,6 +193,22 @@ img,video{max-width:100%}
 .reel.on-sound video{object-fit:contain}
 .reel.on-sound .btn{top:18px;bottom:auto}
 .story{display:grid;gap:18px;max-width:64ch;margin-top:48px;font-size:19px;color:var(--ink2)}
+/* Case study chapters (projects with "sections") */
+.chapters{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:56px;padding:14px 0;border-block:1px solid var(--line)}
+.chapters a{padding:8px 0;color:var(--soft);text-decoration:none;font-weight:500}
+.chapters a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--acc-text);text-decoration-thickness:2px}
+.chapter{padding-top:clamp(64px,8vw,112px)}
+.ch-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:start;margin-bottom:36px}
+.ch-head .kick{margin-bottom:10px}
+.ch-text{display:grid;gap:16px;max-width:60ch;font-size:18px;color:var(--ink2)}
+.swatches{display:flex;gap:0;margin:0 0 20px;padding:0;list-style:none;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.swatches li{flex:1;min-height:150px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;line-height:1.35}
+.swatches b{font-weight:600}
+.case>.zoom,.case>video{aspect-ratio:16/9;object-fit:cover}
+.case .zoom img{height:100%;object-fit:cover}
+.case .film{margin:0;background:none;border-radius:0}
+.case .film .reel{border-radius:18px}
+.case figcaption{margin-top:10px;color:var(--soft);font-size:15px}
 /* Featured first tile, full width */
 .card.feature{grid-column:1/-1}
 .card.feature .vid{aspect-ratio:21/9}
@@ -239,6 +256,9 @@ img,video{max-width:100%}
   .gallery .tall{grid-column:span 6}
   .about{grid-template-columns:minmax(0,1fr)}
   .facts{grid-template-columns:minmax(0,1fr)}
+  .ch-head{grid-template-columns:minmax(0,1fr)}
+  .swatches{flex-wrap:wrap}
+  .swatches li{flex:1 0 33.33%;min-height:104px}
 }
 @media(max-width:560px){
   .grid{grid-template-columns:minmax(0,1fr)}

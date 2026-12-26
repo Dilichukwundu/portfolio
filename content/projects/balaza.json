@@ -1,0 +1,317 @@
+{
+  "title": "Balaza",
+  "slug": "balaza",
+  "order": 3,
+  "featured": false,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "A global online shop that puts people before products. A stacked logo, nine loud colours, real-looking 3D and seven films.",
+  "client": "",
+  "year": "2026",
+  "industry": "Online shop",
+  "tags": [
+    "Brand Identity",
+    "Motion",
+    "3D"
+  ],
+  "loop_video": "assets/video/balaza.mp4",
+  "still_second": 2,
+  "film_with_sound": "assets/video/full/balaza.mp4",
+  "portrait_film": "",
+  "poster": "",
+  "role": "Creative direction",
+  "deliverables": [
+    "Strategy, name and voice",
+    "Logo, colour and type",
+    "124-page brand guideline",
+    "67 3D objects and 12 product sets",
+    "App and website design",
+    "Seven films, wide and tall"
+  ],
+  "description": "Balaza started from scratch with one question: what would a marketplace look like if it cared more about who is shopping than how much is on sale?\n\nThe line is Everybody's shop. The promise is Exactly as ordered.",
+  "sections": [
+    {
+      "nav": "The problem",
+      "heading": "The picture and the parcel",
+      "text": "Shopping across borders is normal now. In DHL's 2026 survey of 29,000 online shoppers, 70% said they buy from sellers outside their own country.\n\nThe weak spot is the gap between the picture you tapped and the parcel you open. The big marketplaces talk about speed, choice and price. That left room for a shop that simply promises you'll get what you ordered.",
+      "swatches": [],
+      "media": [
+        {
+          "type": "image",
+          "file": "assets/img/balaza/right.webp",
+          "caption": "And it was right: a man in a bathrobe jumps with his new toaster",
+          "size": "full",
+          "poster": ""
+        }
+      ]
+    },
+    {
+      "nav": "The idea",
+      "heading": "For people who…",
+      "text": "Every headline starts with a person. For people who talk to plants. For tough guys with soft spots. For people who only came for a toaster.\n\nEight words at most, always with a full stop, and never the words unbeatable or hurry.",
+      "swatches": [],
+      "media": [
+        {
+          "type": "image",
+          "file": "assets/img/balaza/toaster.webp",
+          "caption": "For people who only came for a toaster",
+          "size": "full",
+          "poster": ""
+        },
+        {
+          "type": "image",
+          "file": "assets/img/balaza/people.webp",
+          "caption": "The cast of Balaza shoppers on loud colours",
+          "size": "half",
+          "poster": ""
+        },
+        {
+          "type": "image",
+          "file": "assets/img/balaza/cover.webp",
+          "caption": "Everybody's shop: the cast in a row",
+          "size": "half",
+          "poster": ""
+        }
+      ]
+    },
+    {
+      "nav": "Identity",
+      "heading": "One box, one thing in it",
+      "text": "BA, LA and ZA stack into a box of six equal cells. The L leaves a corner empty, and a small block sits in it. That block is the thing you ordered, fitting exactly. There is one build of the logo, used at every size.\n\nA shop that sells everything should look like it, so there are nine loud colours. The rule that keeps them calm is one loud colour in a frame, then ink and white. Unbounded says it and Plus Jakarta Sans explains it.",
+      "swatches": [
+        {
+          "name": "Bubblegum",
+          "hex": "#FF8FD2"
+        },
+        {
+          "name": "Cherry",
+          "hex": "#F8404A"
+        },
+        {
+          "name": "Tangerine",
+          "hex": "#FF6A1F"
+        },
+        {
+          "name": "Lemon",
+          "hex": "#FFE14A"
+        },
+        {
+          "name": "Lime",
+          "hex": "#C5E01E"
+        },
+        {
+          "name": "Leaf",
+          "hex": "#12A150"
+        },
+        {
+          "name": "Lagoon",
+          "hex": "#2CC9D6"
+        },
+        {
+          "name": "Cobalt",
+          "hex": "#2348E8"
+        },
+        {
+          "name": "Grape",
+          "hex": "#5A22D8"
+        }
+      ],
+      "media": [
+        {
+          "type": "video",
+          "file": "assets/video/cases/balaza-logo.mp4",
+          "caption": "The Balaza logo stacks from the bottom row up",
+          "size": "full",
+          "poster": ""
+        },
+        {
+          "type": "image",
+          "file": "assets/img/balaza/logo-built.webp",
+          "caption": "The logo grid: six cells, one gap, one block",
+          "size": "half",
+          "poster": ""
+        },
+        {
+          "type": "image",
+          "file": "assets/img/balaza/app-icon.webp",
+          "caption": "The Balaza app icon as an object",
+          "size": "half",
+          "poster": ""
+        },
+        {
+          "type": "image",
+          "file": "assets/img/balaza/type.webp",
+          "caption": "Unbounded says it, Jakarta explains it",
+          "size": "full",
+          "poster": ""
+        }
+      ]
+    },
+    {
+      "nav": "3D",
+      "heading": "You should know how it feels",
+      "text": "The first round of 3D was glossy and rounded, and it looked childish. It was thrown out. The second round is made of things you'd recognise with your eyes closed: leather, steel, wool, clay, wood and card.\n\nThree studio lights, very small bevels and true colour do the rest. The set covers 67 objects, 12 product sets and the logo rebuilt in 16 seasonal looks, all rendered in Blender.",
+      "swatches": [],
+      "media": [
+        {
+          "type": "image",
+          "file": "assets/img/balaza/kids.webp",
+          "caption": "Product set for kids: a bear, a globe, a duck and a football",
+          "size": "full",
+          "poster": ""
+        },
+        {
+          "type": "image",
+          "file": "assets/img/balaza/music.webp",
+          "caption": "Product set for music",
+          "size": "half",
+          "poster": ""
+        },
+        {
+          "type": "image",
+          "file": "assets/img/balaza/fashion.webp",
+          "caption": "Product set for fashion",
+          "size": "half",
+          "poster": ""
+        },
+        {
+          "type": "image",
+          "file": "assets/img/balaza/kitchen.webp",
+          "caption": "Product set for the kitchen",
+          "size": "half",
+          "poster": ""
+        },
+        {
+          "type": "image",
+          "file": "assets/img/balaza/delivery.webp",
+          "caption": "Product set for delivery: a van, a house and a parcel",
+          "size": "half",
+          "poster": ""
+        },
+        {
+          "type": "image",
+          "file": "assets/img/balaza/seasons.webp",
+          "caption": "The logo rebuilt for different seasons",
+          "size": "full",
+          "poster": ""
+        }
+      ]
+    },
+    {
+      "nav": "Motion",
+      "heading": "Quick in, long hold",
+      "text": "Words and people arrive in about a third of a second, then stay long enough to read twice. Something small always keeps moving: a blink, a wobble, some steam.\n\nThere are only six moves, and the logo is one of them. It stacks from the bottom row up and the block lands last. She came for a toaster tells the brand story in 32 seconds.",
+      "swatches": [],
+      "media": [
+        {
+          "type": "image",
+          "file": "assets/img/balaza/rules.webp",
+          "caption": "Three motion rules: quick in, long hold, never dead",
+          "size": "half",
+          "poster": ""
+        },
+        {
+          "type": "image",
+          "file": "assets/img/balaza/moves.webp",
+          "caption": "The six Balaza moves and their timing",
+          "size": "half",
+          "poster": ""
+        },
+        {
+          "type": "film",
+          "file": "assets/video/full/balaza-toaster.mp4",
+          "caption": "She came for a toaster, 32 seconds",
+          "size": "full",
+          "poster": "assets/img/balaza/film-toaster.webp"
+        },
+        {
+          "type": "film",
+          "file": "assets/video/full/balaza-moods.mp4",
+          "caption": "Sixteen moods, the logo and the people through the seasons, 33 seconds",
+          "size": "full",
+          "poster": "assets/img/balaza/film-moods.webp"
+        }
+      ]
+    },
+    {
+      "nav": "In use",
+      "heading": "A shop you can walk around",
+      "text": "The app and website are organised around people as well as departments. The designs cover the bad moments too: no internet, card refused, sold out, late. Both have clickable prototypes where you can search, fill a bag, check out and follow the order.",
+      "swatches": [],
+      "media": [
+        {
+          "type": "image",
+          "file": "assets/img/balaza/phones.webp",
+          "caption": "Three app screens on phones",
+          "size": "full",
+          "poster": ""
+        },
+        {
+          "type": "image",
+          "file": "assets/img/balaza/departments.webp",
+          "caption": "Five department pages in the app",
+          "size": "half",
+          "poster": ""
+        },
+        {
+          "type": "image",
+          "file": "assets/img/balaza/laptop.webp",
+          "caption": "The website home page on a laptop",
+          "size": "half",
+          "poster": ""
+        },
+        {
+          "type": "image",
+          "file": "assets/img/balaza/phones-order.webp",
+          "caption": "Following an order on three phones",
+          "size": "half",
+          "poster": ""
+        },
+        {
+          "type": "image",
+          "file": "assets/img/balaza/laptop-people.webp",
+          "caption": "The For people who page on a laptop",
+          "size": "half",
+          "poster": ""
+        },
+        {
+          "type": "image",
+          "file": "assets/img/balaza/containers.webp",
+          "caption": "Shipping containers with Balaza headlines",
+          "size": "full",
+          "poster": ""
+        },
+        {
+          "type": "image",
+          "file": "assets/img/balaza/bags.webp",
+          "caption": "Two shopping bags",
+          "size": "half",
+          "poster": ""
+        },
+        {
+          "type": "image",
+          "file": "assets/img/balaza/lockers.webp",
+          "caption": "Pick-up lockers",
+          "size": "half",
+          "poster": ""
+        },
+        {
+          "type": "image",
+          "file": "assets/img/balaza/billboard.webp",
+          "caption": "Everybody's shop billboard",
+          "size": "full",
+          "poster": ""
+        }
+      ]
+    },
+    {
+      "nav": "Credits",
+      "heading": "Who and how",
+      "text": "Creative direction by Dili. Made in Affinity, Blender and After Effects.\n\nThe people are generated, and the products, prices and offers are samples.",
+      "swatches": [],
+      "media": []
+    }
+  ],
+  "gallery_title": "",
+  "gallery": []
+}

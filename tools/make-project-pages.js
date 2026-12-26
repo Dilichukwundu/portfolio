@@ -34,12 +34,17 @@ let projects=files.map(f=>{
       const o={alt:g.caption||'',full:!!g.full_width,tall:!!g.tall};return isVid?{video:file,...o}:{src:file,...o};
     }),
     mediaTitle:j.gallery_title||'',
+    sections:(j.sections||[]).filter(s=>s&&s.heading).map(s=>({
+      nav:s.nav||s.heading, heading:s.heading, text:s.text||'',
+      swatches:(s.swatches||[]).filter(c=>c&&/^#[0-9a-f]{6}$/i.test(c.hex||'')).map(c=>({name:c.name||'',hex:c.hex})),
+      media:(s.media||[]).filter(m=>m&&clean(m.file)).map(m=>({type:m.type||'image',src:clean(m.file),poster:clean(m.poster),alt:m.caption||'',size:m.size||'half'}))
+    })),
     confirm:!!j.needs_check
   };
 }).filter(p=>p&&!p.draft).sort((a,b)=>a.order-b.order||a.name.localeCompare(b.name));
 
 // Missing files are a warning, not a failure, so one bad upload never takes the site down
-for(const p of projects)for(const f of [p.video,p.film,p.portrait,p.poster,...p.media.map(m=>m.src||m.video)])
+for(const p of projects)for(const f of [p.video,p.film,p.portrait,p.poster,...p.media.map(m=>m.src||m.video),...p.sections.flatMap(s=>s.media.flatMap(m=>[m.src,m.poster]))])
   if(f&&!/^https?:/.test(f)&&!fs.existsSync(rel(f)))problems.push(`${p.slug}: file not found: ${f}`);
 
 const L=site.links||{};

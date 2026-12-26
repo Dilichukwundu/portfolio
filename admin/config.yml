@@ -69,6 +69,35 @@ collections:
       - {name: role, label: My role, widget: string}
       - {name: deliverables, label: Deliverables, widget: list, hint: "One per line, e.g. Logo, Launch film"}
       - {name: description, label: Longer description (optional), widget: text, required: false, hint: "Leave a blank line between paragraphs. Only real facts, no made-up results or quotes."}
+      - name: sections
+        label: Case study chapters (optional)
+        label_singular: Chapter
+        widget: list
+        required: false
+        summary: "{{fields.nav}}: {{fields.heading}}"
+        fields:
+          - {name: nav, label: Short name in the chapter list, widget: string, hint: "e.g. The problem, Identity, 3D, Motion"}
+          - {name: heading, label: Heading, widget: string}
+          - {name: text, label: Text, widget: text, required: false, hint: "Leave a blank line between paragraphs."}
+          - name: swatches
+            label: Colours (optional)
+            widget: list
+            required: false
+            summary: "{{fields.name}} {{fields.hex}}"
+            fields:
+              - {name: name, label: Colour name, widget: string}
+              - {name: hex, label: Code, widget: string, pattern: ['^#[0-9A-Fa-f]{6}$', 'Use a code like #FFC91F']}
+          - name: media
+            label: Images, loops and films
+            widget: list
+            required: false
+            summary: "{{fields.caption}}"
+            fields:
+              - {name: type, label: Type, widget: select, options: [image, video, film], default: image, hint: "video is a silent loop. film has a Play with sound button and a caption."}
+              - {name: file, label: File, widget: file, hint: "16:9. Images: WebP or JPG, 1600 wide. Loops under about 2 MB, films under about 10 MB."}
+              - {name: caption, label: Caption, widget: string, required: false}
+              - {name: size, label: Size, widget: select, options: [full, half, third], default: half}
+              - {name: poster, label: Still image for a film, widget: image, required: false}
       - {name: gallery_title, label: Heading above the images (optional), widget: string, required: false, hint: "e.g. Style frames"}
       - name: gallery
         label: More images and videos
