@@ -34,7 +34,7 @@
 <div class="reelbox">
   <div class="reel">
     <video id="reel" data-clip="assets/video/reel-1080.mp4" data-t="" autoplay muted loop playsinline preload="auto" aria-label="Dili 2026 showreel"><source src="assets/video/reel-720.mp4" type="video/mp4" media="(max-width:720px)"><source src="assets/video/reel-1080.mp4" type="video/mp4"></video>
-    <script>(function(v){var n=navigator.connection||{},t=n.effectiveType||'';v.poster='assets/video/reel-poster'+(innerWidth<=720?'-800':'')+'.webp';if(n.saveData||/2g/.test(t)){v.autoplay=false;v.preload='none'}if(n.saveData||/2g|3g/.test(t)||(n.downlink&&n.downlink<1.5))v.src='assets/video/lite/reel-1080.mp4'})(document.getElementById('reel'))</script>
+    <script>(function(v){var n=navigator.connection||{},t=n.effectiveType||'';v.poster='assets/video/reel-poster'+(innerWidth<=720?'-800':'')+'.webp';if(n.saveData||/2g/.test(t)){v.autoplay=false;v.preload='none'}if(n.saveData||/2g|3g/.test(t)||(n.downlink&&n.downlink<.6))v.src='assets/video/lite/reel-1080.mp4'})(document.getElementById('reel'))</script>
     <button class="btn" id="snd" type="button" aria-pressed="false">Play reel with sound</button>
   </div>
 </div>

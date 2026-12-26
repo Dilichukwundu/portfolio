@@ -19,10 +19,12 @@
   /* Slow connections. Every clip can have a light version and a still (assets/video/lite, listed in window.LITE).
      The light one is used when the browser reports a slow network, or as soon as a clip struggles to play. */
   const LITE=window.LITE||{},net=navigator.connection||{};
-  let slow=!!(net.saveData||/2g|3g/.test(net.effectiveType||'')||(net.downlink&&net.downlink<1.5));
-  // Safari does not report network speed, so look at how long the site's own small files took
+  let slow=!!(net.saveData||/2g|3g/.test(net.effectiveType||'')||(net.downlink&&net.downlink<.6));
+  // Safari does not report network speed, so look at how long the page and its small files took to answer.
+  // All of them must be slow: a single pause on the server is not a slow connection.
   const took=(performance.getEntriesByType?performance.getEntriesByType('resource'):[]).filter(r=>r.name.startsWith(ROOT)&&/\/(site\.css|projects\.js)/.test(r.name)).map(r=>r.duration);
-  if(took.length>1&&Math.min(...took)>450)slow=true;
+  const nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  if(!net.effectiveType&&took.length>1&&nav&&nav.responseEnd-nav.requestStart>350&&Math.min(...took)>450)slow=true;
   try{slow=slow||sessionStorage.slow==='1'}catch(e){}
   const lean=!!(net.saveData||/2g/.test(net.effectiveType||'')); // data saver: stills, no autoplay
   const quiet=still||lean;
