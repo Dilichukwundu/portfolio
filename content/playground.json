@@ -1,5 +1,12 @@
 {
   "title": "Playground",
   "intro": "Images, videos and experiments I make for myself.",
-  "items": []
+  "items": [
+    {
+      "file": "/assets/playground/Comp 1 (0-00-00-00).webp",
+      "caption": "",
+      "size": "auto",
+      "hidden": false
+    }
+  ]
 }
