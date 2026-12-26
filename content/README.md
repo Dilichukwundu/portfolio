@@ -12,6 +12,8 @@ Dili can also edit everything without code at `/admin` on the live site (Sveltia
    Optional: a full film with sound in `assets/video/full/<slug>.mp4` (1920 wide, H.264 + AAC, under about 30 MB).
 2. Copy any file in `projects/`, rename it to `<slug>.json` (lowercase, dashes) and change the fields:
 
+The Playground page comes from `content/playground.json`: `title`, `intro` and `items` (`file`, `caption`, `size`: auto, small, wide, tall or big, `hidden`). Files go in `assets/playground`.
+
 | field | what it is |
 |---|---|
 | `title` | project name |
