@@ -1,6 +1,11 @@
 {
+  "small_line": "Personal stuff",
   "title": "Playground",
   "intro": "Images, videos and experiments I make for myself.",
+  "seo": {
+    "title": "Playground, Dili",
+    "description": "Personal images, videos and experiments by Dili."
+  },
   "items": [
     {
       "file": "/assets/playground/close up 1.webp",

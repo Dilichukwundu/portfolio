@@ -4,7 +4,10 @@ All words, links and project entries live in this folder. Do not edit `js/projec
 
 - `projects/<slug>.json`: one file per project. The file name is the page address (`work/<slug>.html`).
 - `home.json`: every word on the homepage (services, process, questions and the contact block also show on other pages). `*stars*` make words slanted.
-- `site.json`: links (email, booking, WhatsApp, socials), the photo, the sliding "Brands I've worked with" row, kind words, and the About page text.
+- `pages/<page>.json`: the words on Work, Brand design, Motion, 3D and About. `pages/shared.json`: menu names, footer line and the labels on every project page.
+- `site.json`: links (email, booking, WhatsApp, socials), the photo, the sliding "Brands I've worked with" row and kind words.
+
+In the HTML, a tag with `data-text="field"` is filled from that page's file by `tools/make-project-pages.js`, so change the JSON and not the HTML.
 
 Dili can also edit everything without code at `/admin` on the live site (Sveltia CMS, settings in `admin/config.yml`).
 

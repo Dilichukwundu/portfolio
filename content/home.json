@@ -11,7 +11,8 @@
   },
   "work": {
     "title": "Selected *work*",
-    "text": "Every project is tagged with the skills it used. Pick a discipline to filter, or open a project."
+    "text": "Every project is tagged with the skills it used. Pick a discipline to filter, or open a project.",
+    "all_button": "See all work"
   },
   "services": {
     "title": "Ways to work *together*",
@@ -76,7 +77,9 @@
   },
   "about": {
     "title": "I'm Dili. I design brands, then make them move in 2D and 3D.",
-    "text": "Based in Lagos, working with fintech, crypto and AI teams anywhere. Open to freelance projects and full-time roles."
+    "text": "Based in Lagos, working with fintech, crypto and AI teams anywhere. Open to freelance projects and full-time roles.",
+    "small_line": "About",
+    "button": "More about me"
   },
   "faq": {
     "title": "Before you *ask*",
@@ -106,5 +109,9 @@
   "contact": {
     "title": "Got a launch *coming up?*",
     "text": "Tell me what you're building and when it ships. I reply within one working day."
+  },
+  "seo": {
+    "title": "Dili, brand, motion and 3D designer",
+    "description": "Dili is a brand, motion and 3D designer in Lagos, working with fintech, crypto and AI startups."
   }
 }
