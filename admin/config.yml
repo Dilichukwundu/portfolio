@@ -143,11 +143,11 @@ collections:
           - {name: full_width, label: Full width, widget: boolean, default: false, required: false}
           - {name: tall, label: Portrait 9:16 (shown smaller, four across), widget: boolean, default: false, required: false}
 
-  - name: settings
-    label: Home and settings
+  - name: pages
+    label: Pages
     files:
       - name: home
-        label: Home page text
+        label: Home
         file: content/home.json
         format: json
         fields:
@@ -164,7 +164,7 @@ collections:
             label: Sliding row of brands
             widget: object
             collapsed: true
-            hint: "The brand names are under Links, brands and about."
+            hint: "The brand names are under Settings."
             fields:
               - {name: title, label: Heading, widget: string, hint: "Type a * before and after words to make them slanted."}
           - name: work
@@ -174,6 +174,7 @@ collections:
             fields:
               - {name: title, label: Heading, widget: string, hint: "Type a * before and after words to make them slanted."}
               - {name: text, label: Text, widget: text, required: false}
+              - {name: all_button, label: Button under the projects, widget: string}
           - name: services
             label: Ways to work together (also on About)
             widget: object
@@ -215,8 +216,10 @@ collections:
             widget: object
             collapsed: true
             fields:
+              - {name: small_line, label: Small line, widget: string, required: false}
               - {name: title, label: Heading, widget: string, hint: "Type a * before and after words to make them slanted."}
               - {name: text, label: Text, widget: text, required: false}
+              - {name: button, label: Button, widget: string}
           - name: faq
             label: Questions and answers (also on About)
             widget: object
@@ -240,12 +243,86 @@ collections:
             fields:
               - {name: title, label: Heading, widget: string, hint: "Type a * before and after words to make them slanted."}
               - {name: text, label: Text, widget: text, required: false}
+          - name: seo
+            label: Google and link preview
+            widget: object
+            collapsed: true
+            fields:
+              - {name: title, label: Title in the browser tab and on Google, widget: string}
+              - {name: description, label: Short description, widget: text}
+
+      - name: work
+        label: Work
+        file: content/pages/work.json
+        format: json
+        fields:
+          - {name: small_line, label: Small line above the headline, widget: string, required: false}
+          - {name: headline, label: Big headline, widget: string, hint: "Type a * before and after words to make them slanted."}
+          - {name: text, label: Text under the headline, widget: text, required: false}
+          - name: seo
+            label: Google and link preview
+            widget: object
+            collapsed: true
+            fields:
+              - {name: title, label: Title in the browser tab and on Google, widget: string}
+              - {name: description, label: Short description, widget: text}
+
+      - name: brand
+        label: Brand design
+        file: content/pages/brand.json
+        format: json
+        fields:
+          - {name: small_line, label: Small line above the headline, widget: string, required: false}
+          - {name: headline, label: Big headline, widget: string, hint: "Type a * before and after words to make them slanted."}
+          - {name: text, label: Text under the headline, widget: text, required: false}
+          - name: seo
+            label: Google and link preview
+            widget: object
+            collapsed: true
+            fields:
+              - {name: title, label: Title in the browser tab and on Google, widget: string}
+              - {name: description, label: Short description, widget: text}
+
+      - name: motion
+        label: Motion
+        file: content/pages/motion.json
+        format: json
+        fields:
+          - {name: small_line, label: Small line above the headline, widget: string, required: false}
+          - {name: headline, label: Big headline, widget: string, hint: "Type a * before and after words to make them slanted."}
+          - {name: text, label: Text under the headline, widget: text, required: false}
+          - name: seo
+            label: Google and link preview
+            widget: object
+            collapsed: true
+            fields:
+              - {name: title, label: Title in the browser tab and on Google, widget: string}
+              - {name: description, label: Short description, widget: text}
+
+      - name: three_d
+        label: 3D
+        file: content/pages/3d.json
+        format: json
+        fields:
+          - {name: small_line, label: Small line above the headline, widget: string, required: false}
+          - {name: headline, label: Big headline, widget: string, hint: "Type a * before and after words to make them slanted."}
+          - {name: text, label: Text under the headline, widget: text, required: false}
+          - {name: scene_note, label: Note under the 3D object, widget: string, required: false}
+          - {name: projects_title, label: Heading above the 3D projects, widget: string, hint: "Type a * before and after words to make them slanted."}
+          - name: seo
+            label: Google and link preview
+            widget: object
+            collapsed: true
+            fields:
+              - {name: title, label: Title in the browser tab and on Google, widget: string}
+              - {name: description, label: Short description, widget: text}
 
       - name: playground
-        label: Playground (personal images and videos)
+        label: Playground
         file: content/playground.json
         format: json
         fields:
+          - {name: small_line, label: Small line above the title, widget: string, required: false}
           - {name: title, label: Page title, widget: string, default: Playground}
           - {name: intro, label: Short line under the title, widget: text, required: false}
           - name: items
@@ -282,9 +359,72 @@ collections:
                   - {label: Tall, value: tall}
                   - {label: Big square, value: big}
               - {name: hidden, label: Hide this one, widget: boolean, default: false, required: false}
+          - name: seo
+            label: Google and link preview
+            widget: object
+            collapsed: true
+            fields:
+              - {name: title, label: Title in the browser tab and on Google, widget: string}
+              - {name: description, label: Short description, widget: text}
 
+      - name: about
+        label: About
+        file: content/pages/about.json
+        format: json
+        fields:
+          - {name: title_line, label: Small line above the headline, widget: string}
+          - {name: open_to_work, label: Show "Open to work" (also on Home), widget: boolean, default: true}
+          - {name: headline, label: Big headline, widget: string, hint: "Type a * before and after words to make them slanted."}
+          - {name: paragraphs, label: Paragraphs, widget: list, field: {name: paragraph, label: Paragraph, widget: text}}
+          - {name: work_button, label: Second button (goes to Work), widget: string}
+          - {name: projects_title, label: Heading above the project list, widget: string, hint: "Type a * before and after words to make them slanted."}
+          - {name: projects_text, label: Text above the project list, widget: text, required: false}
+          - name: seo
+            label: Google and link preview
+            widget: object
+            collapsed: true
+            fields:
+              - {name: title, label: Title in the browser tab and on Google, widget: string}
+              - {name: description, label: Short description, widget: text}
+
+      - name: shared
+        label: Menu, footer and project page labels
+        file: content/pages/shared.json
+        format: json
+        fields:
+          - name: menu
+            label: Menu names
+            widget: object
+            fields:
+              - {name: home, label: Home, widget: string}
+              - {name: work, label: Work, widget: string}
+              - {name: brand, label: Brand design, widget: string}
+              - {name: motion, label: Motion, widget: string}
+              - {name: three_d, label: 3D, widget: string}
+              - {name: playground, label: Playground, widget: string}
+              - {name: about, label: About, widget: string}
+          - {name: call_button, label: Book a call button (top of every page and About), widget: string}
+          - {name: open_to_work, label: Words in the "Open to work" label, widget: string}
+          - {name: footer, label: Footer line (the year is added for you), widget: string}
+          - name: project
+            label: Labels on every project page
+            widget: object
+            hint: "The project's own words are under Projects."
+            fields:
+              - {name: back, label: Link back to all work, widget: string}
+              - {name: role, label: Role heading, widget: string}
+              - {name: deliverables, label: Deliverables heading, widget: string}
+              - {name: disciplines, label: Disciplines heading, widget: string}
+              - {name: portrait_small, label: Phone film small line, widget: string, required: false}
+              - {name: portrait_title, label: Phone film heading, widget: string, hint: "Type a * before and after words to make them slanted."}
+              - {name: portrait_text, label: Phone film text, widget: text, required: false}
+              - {name: next, label: Next project label, widget: string}
+
+  - name: settings
+    label: Settings
+    files:
       - name: site
-        label: Links, brands and about
+        label: Links, photo, brands and kind words
         file: content/site.json
         format: json
         fields:
@@ -319,11 +459,3 @@ collections:
               - {name: name, label: Name, widget: string}
               - {name: role, label: Role, widget: string}
               - {name: company, label: Company, widget: string, required: false}
-          - name: about
-            label: About page
-            widget: object
-            fields:
-              - {name: title_line, label: Line above the headline, widget: string}
-              - {name: open_to_work, label: Show "Open to work", widget: boolean, default: true}
-              - {name: headline, label: Headline, widget: string}
-              - {name: paragraphs, label: Paragraphs, widget: list, field: {name: paragraph, label: Paragraph, widget: text}}

@@ -52,11 +52,15 @@
   };
   const vsrc=p=>vid(p.video,{t:`#t=${p.t||.5}`});
 
+  // Words from content/home.json and content/pages/shared.json (edit in /admin). *Stars* around words make them slanted.
+  const HOME=window.HOME||{},SHARED=window.SHARED||{},MENU=SHARED.menu||{},LABEL=SHARED.project||{},CALL=SHARED.call_button||'Book a call';
+  const em=s=>esc(s||'').replace(/\*([^*]+)\*/g,'<em>$1</em>');
+
   /* Header */
-  const NAV=[['Home','index.html','home'],['Work','work.html','work'],['Brand Design','brand.html','brand'],['Motion','motion.html','motion'],['3D','3d.html','3d'],['About','about.html','about']];
+  const NAV=[[MENU.home||'Home','index.html','home'],[MENU.work||'Work','work.html','work'],[MENU.brand||'Brand Design','brand.html','brand'],[MENU.motion||'Motion','motion.html','motion'],[MENU.three_d||'3D','3d.html','3d'],[MENU.about||'About','about.html','about']];
   // The playground joins the menu once it has something in it
   const PLAY=window.PLAYGROUND||{},ITEMS=PLAY.items||[];
-  if(ITEMS.length)NAV.splice(5,0,['Playground','playground.html','playground']);
+  if(ITEMS.length)NAV.splice(5,0,[MENU.playground||'Playground','playground.html','playground']);
   const cur=page==='project'?'work':page;
   const head=$('#site-head');
   if(head){
@@ -64,8 +68,8 @@
     head.innerHTML=`<a class="skip" href="#main">Skip to content</a><div class="nav-in">
       <a class="logo" href="${url('index.html')}" aria-label="Dili, home">dili</a>
       <button class="btn ghost menu" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
-      <nav id="mainnav" aria-label="Main">${NAV.map(([t,h,k])=>`<a href="${url(h)}"${k===cur?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
-      <a class="btn" data-link="call">Book a call</a></div>`;
+      <nav id="mainnav" aria-label="Main">${NAV.map(([t,h,k])=>`<a href="${url(h)}"${k===cur?' aria-current="page"':''}>${esc(t)}</a>`).join('')}</nav>
+      <a class="btn" data-link="call">${esc(CALL)}</a></div>`;
     const menu=$('.menu',head);
     const setMenu=o=>{head.classList.toggle('open',o);menu.setAttribute('aria-expanded',String(o));menu.textContent=o?'Close':'Menu'};
     menu.addEventListener('click',()=>setMenu(!head.classList.contains('open')));
@@ -76,8 +80,6 @@
   }
 
   /* Shared sections: <div data-section="services|process|clients|about-line|faq|cta"></div> */
-  // Their words come from content/home.json (edit in /admin). *Stars* around words make them slanted.
-  const HOME=window.HOME||{},em=s=>esc(s||'').replace(/\*([^*]+)\*/g,'<em>$1</em>');
   const top=s=>`<div class="head"><h2>${em(s.title)}</h2>${s.text?`<p>${esc(s.text)}</p>`:''}</div>`;
   const SECTIONS={
     services:()=>{const s=HOME.services||{},I=s.items||[];return !I.length?'':`${top(s)}
@@ -100,15 +102,15 @@
       ${KW.length?`<div class="quotes">${KW.map(q=>`<figure><blockquote>${esc(q.quote)}</blockquote><figcaption>${esc(q.name)}, ${esc(q.role)}${q.company?', '+esc(q.company):''}</figcaption></figure>`).join('')}</div>`:''}`,
     'about-line':()=>`<div class="about">
         <div class="face" aria-hidden="true">${PHOTO?`<img src="${url(PHOTO)}" alt="">`:'D'}</div>
-        <div><p class="kick" style="margin:0 0 8px">About <span class="avail">Open to work</span></p><h2>${em((HOME.about||{}).title)}</h2><p>${esc((HOME.about||{}).text||'')}</p></div>
-        <a class="btn ghost" href="${url('about.html')}">More about me</a>
+        <div><p class="kick" style="margin:0 0 8px">${esc((HOME.about||{}).small_line||'')} <span class="avail"${SITE.open_to_work===false?' hidden':''}>${esc(SHARED.open_to_work||'Open to work')}</span></p><h2>${em((HOME.about||{}).title)}</h2><p>${esc((HOME.about||{}).text||'')}</p></div>
+        <a class="btn ghost" href="${url('about.html')}">${esc((HOME.about||{}).button||'More about me')}</a>
       </div>`,
     faq:()=>{const s=HOME.faq||{},I=s.items||[];return !I.length?'':`<div class="faq"><h2>${em(s.title)}</h2><div>${I.map((q,i)=>`
         <details${i?'':' open'}><summary>${esc(q.question)}</summary><p>${esc(q.answer)}</p></details>`).join('')}
       </div></div>`},
     cta:()=>`<div class="cta"><h2>${em((HOME.contact||{}).title)}</h2>
         <p>${esc((HOME.contact||{}).text||'')}</p>
-        <div class="pill"><a class="btn" data-link="call">Book a call</a><a class="btn ghost" data-link="whatsapp">WhatsApp</a><a class="btn ghost" data-link="email">Email</a></div></div>`
+        <div class="pill"><a class="btn" data-link="call">${esc(CALL)}</a><a class="btn ghost" data-link="whatsapp">WhatsApp</a><a class="btn ghost" data-link="email">Email</a></div></div>`
   };
   $$('[data-section]').forEach(el=>{const f=SECTIONS[el.dataset.section];if(f)el.innerHTML=f();if(!el.innerHTML&&el.closest('section'))el.closest('section').hidden=true});
 
@@ -140,7 +142,7 @@
     const lightbox=`<dialog class="lightbox" id="lightbox"><img alt=""><button class="btn" type="button">Close</button></dialog>`;
     $('#main').innerHTML=`
       <section class="band proj" style="padding-bottom:40px"><div class="wrap">
-        <a class="back" href="${url('work.html')}">&larr; All work</a>
+        <a class="back" href="${url('work.html')}">&larr; ${esc(LABEL.back||'All work')}</a>
         <p class="kick" style="margin-top:20px">${esc([p.kind,p.year].filter(Boolean).join(', '))}${p.confirm&&local?'<span class="check">Dili to confirm</span>':''}</p>
         <h1>${esc(p.name)}</h1>
         <p class="line">${esc(p.line)}</p>
@@ -149,13 +151,13 @@
       <div class="reelbox"><div class="reel" id="film"><video ${vid(p.video,{t:still?'#t='+(p.t||.5):'',poster:p.poster,now:true})} ${quiet?'preload="none" playsinline':'autoplay loop playsinline preload="auto"'} muted aria-label="${esc(p.name)} loop"></video>
         ${p.film?`<button class="btn" type="button" aria-pressed="false">Play with sound</button>`:''}</div></div>
       ${p.portrait?`<section class="band portrait"><div class="wrap"><div class="phone" id="pfilm"><video ${vid(p.portrait,{t:still?'#t='+(p.t||.5):''})} ${still?'preload="metadata"':'loop playsinline preload="none"'} muted aria-label="${esc(p.name)} portrait film"></video><button class="btn" type="button" aria-pressed="false">Play with sound</button></div>
-        <div><p class="kick">Portrait cut, 9:16</p><h2>Made for <em>the phone</em></h2><p>The same film, rebuilt for Reels, TikTok and Status, so nothing important gets cropped.</p></div></div></section>`:''}
+        <div><p class="kick">${esc(LABEL.portrait_small||'')}</p><h2>${em(LABEL.portrait_title)}</h2><p>${esc(LABEL.portrait_text||'')}</p></div></div></section>`:''}
       ${standout}
       <section class="band${standout?' tight':''}"><div class="wrap">
         <div class="facts">
-          <div><h2>Role</h2><p>${esc(p.role)}</p></div>
-          <div><h2>Deliverables</h2><ul>${p.deliver.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
-          <div><h2>Disciplines</h2><ul>${p.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+          <div><h2>${esc(LABEL.role||'Role')}</h2><p>${esc(p.role)}</p></div>
+          <div><h2>${esc(LABEL.deliverables||'Deliverables')}</h2><ul>${p.deliver.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
+          <div><h2>${esc(LABEL.disciplines||'Disciplines')}</h2><ul>${p.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
         </div>
         ${p.description?`<div class="story">${p.description.split(/\n\s*\n/).map(t=>`<p>${esc(t.trim())}</p>`).join('')}</div>`:''}
         ${p.media&&p.media.length?`${p.mediaTitle?`<h2 class="gal-title">${esc(p.mediaTitle)}</h2>`:''}<div class="gallery" style="margin-top:${p.mediaTitle?24:56}px">${p.media.map(m=>{const c=m.full?'full':m.tall?'tall':'';return m.video
@@ -166,7 +168,7 @@
         ${secs.length||(p.media&&p.media.length)?lightbox:''}
       </div></section>
       <section class="band tight"><div class="wrap">
-        <a class="next" href="${url('work/'+n.slug+'.html')}"><span><small>Next project</small><strong>${esc(n.name)} &rarr;</strong></span>
+        <a class="next" href="${url('work/'+n.slug+'.html')}"><span><small>${esc(LABEL.next||'Next project')}</small><strong>${esc(n.name)} &rarr;</strong></span>
           <span class="vid"><video ${vsrc(n)} muted loop playsinline preload="none" aria-hidden="true"></video></span></a>
       </div></section>
       <section class="band tight" data-section="cta">${SECTIONS.cta()}</section>`;
@@ -207,8 +209,6 @@
   /* Playground: personal images and videos in a bento grid, from content/playground.json */
   const bento=$('#bento');
   if(bento){
-    if(PLAY.title)$('[data-play-title]').textContent=PLAY.title;
-    const intro=$('[data-play-intro]');intro.textContent=PLAY.intro||'';intro.hidden=!PLAY.intro;
     bento.innerHTML=ITEMS.length?ITEMS.map((m,i)=>`<button class="tile ${m.size}" type="button" data-i="${i}" aria-label="Open ${m.video?'video':'image'}: ${esc(m.caption||`${i+1} of ${ITEMS.length}`)}">
       ${m.video?`<video ${vid(m.src,{t:'#t=0.1'})} muted loop playsinline preload="none" aria-hidden="true"></video>`:pic(m.src,/wide|big/.test(m.size)?'(max-width:860px) 94vw, 50vw':'(max-width:860px) 47vw, 25vw',`alt="" loading="${i<3?'eager':'lazy'}" decoding="async"`)}${m.caption?`<span>${esc(m.caption)}</span>`:''}</button>`).join('')
       :'<p class="empty">Nothing here yet. Come back soon.</p>';
@@ -251,13 +251,8 @@
   /* About page: one line per project */
   const wl=$('[data-worklist]');
   if(wl)wl.innerHTML=P.map(p=>`<a href="${url('work/'+p.slug+'.html')}"><strong>${esc(p.name)}</strong><span>${esc(p.line)}</span><i>${esc(p.tags.join(', '))}</i></a>`).join('');
-  const ab=$('[data-about]'),A=SITE.about||{};
-  if(ab&&A.paragraphs&&A.paragraphs.length){
-    const h1=$('[data-about-headline]');if(h1&&A.headline)h1.innerHTML=esc(A.headline).replace(/move\.?$/,m=>`<em>${m.replace('.','')}</em>${m.endsWith('.')?'.':''}`);
-    const tl=$('[data-about-title]');if(tl&&A.title_line)tl.firstChild.textContent=A.title_line+' ';
-    const av=$('.avail');if(av&&A.open_to_work===false)av.hidden=true;
-    ab.innerHTML=A.paragraphs.map(t=>`<p>${esc(t)}</p>`).join('');
-  }
+  if(page==='about')$$('.avail').forEach(a=>{a.hidden=SITE.open_to_work===false;a.textContent=SHARED.open_to_work||a.textContent});
+  if(page==='about'&&SHARED.call_button)$$('.bio [data-link=call]').forEach(a=>a.textContent=CALL);
   if(PHOTO)$$('[data-photo]').forEach(f=>f.innerHTML=`<img src="${url(PHOTO)}" alt="Dili">`);
   if(local)document.documentElement.classList.add('local');
 
@@ -267,8 +262,8 @@
     foot.className='foot';
     foot.innerHTML=`<div class="foot-in">
       <div class="foot-top"><a class="logo" href="${url('index.html')}">dili</a>
-        <nav aria-label="Footer">${NAV.map(([t,h])=>`<a href="${url(h)}">${t}</a>`).join('')}</nav></div>
-      <div class="foot-bot"><span>&copy; ${new Date().getFullYear()} Dili. Brand, motion and 3D, Lagos.</span>
+        <nav aria-label="Footer">${NAV.map(([t,h])=>`<a href="${url(h)}">${esc(t)}</a>`).join('')}</nav></div>
+      <div class="foot-bot"><span>&copy; ${new Date().getFullYear()} ${esc(SHARED.footer||'Dili')}</span>
         <nav aria-label="Social"><a data-link="email">Email</a><a data-link="linkedin">LinkedIn</a><a data-link="behance">Behance</a><a data-link="instagram">Instagram</a><a data-link="x">X</a><a data-link="resume">Resume</a></nav></div>
     </div>`;
   }
