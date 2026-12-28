@@ -76,47 +76,41 @@
   }
 
   /* Shared sections: <div data-section="services|process|clients|about-line|faq|cta"></div> */
+  // Their words come from content/home.json (edit in /admin). *Stars* around words make them slanted.
+  const HOME=window.HOME||{},em=s=>esc(s||'').replace(/\*([^*]+)\*/g,'<em>$1</em>');
+  const top=s=>`<div class="head"><h2>${em(s.title)}</h2>${s.text?`<p>${esc(s.text)}</p>`:''}</div>`;
   const SECTIONS={
-    services:()=>`<div class="head"><h2>Ways to work <em>together</em></h2><p>Three clear offers. Each has a fixed scope, timeline and price, agreed before we start.</p></div>
-      <div class="svc">
-        <article><h3>Brand sprint</h3><p>A new or refreshed identity, built to move from day one.</p><h4>What you get</h4><ul><li>Strategy and positioning</li><li>Logo, colour and type</li><li>Motion principles for the brand</li><li>Brand guidelines</li></ul><p class="t">About 3 to 4 weeks</p></article>
-        <article><h3>Launch motion pack</h3><p>Everything you need to launch a product or a feature.</p><h4>What you get</h4><ul><li>Launch or explainer film</li><li>Logo animation</li><li>3D product and card shots</li><li>Social cutdowns and ads</li></ul><p class="t">About 2 to 3 weeks</p></article>
-        <article><h3>Design retainer</h3><p>A monthly design partner for teams that ship every week.</p><h4>What you get</h4><ul><li>Campaign and social graphics</li><li>Motion for content and ads</li><li>Ongoing brand care</li><li>Priority turnaround</li></ul><p class="t">Monthly, cancel anytime</p></article>
-      </div>`,
-    process:()=>`<div class="head"><h2>How a project <em>runs</em></h2><p>The same four stages every time, with two rounds of feedback in each.</p></div>
-      <div class="steps">
-        <div><span>1</span><h3>Discover</h3><p>A call and a short brief to agree goals, audience, scope and dates.</p></div>
-        <div><span>2</span><h3>Direct</h3><p>Moodboards and style frames, so we agree the look before anything moves.</p></div>
-        <div><span>3</span><h3>Design</h3><p>Identity, layouts, animation and 3D, shared in previews as it grows.</p></div>
-        <div><span>4</span><h3>Deliver</h3><p>Final files in every format and size, plus a handover guide.</p></div>
-      </div>`,
+    services:()=>{const s=HOME.services||{},I=s.items||[];return !I.length?'':`${top(s)}
+      <div class="svc">${I.map(o=>`
+        <article><h3>${esc(o.name)}</h3><p>${esc(o.text||'')}</p>${(o.list||[]).length?`<h4>What you get</h4><ul>${o.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${o.time?`<p class="t">${esc(o.time)}</p>`:''}</article>`).join('')}
+      </div>`},
+    process:()=>{const s=HOME.process||{},I=s.items||[];return !I.length?'':`${top(s)}
+      <div class="steps">${I.map((o,i)=>`
+        <div><span>${i+1}</span><h3>${esc(o.name)}</h3><p>${esc(o.text||'')}</p></div>`).join('')}
+      </div>`},
     clients:()=>{
       // One line that slides across the screen. The set is drawn twice so the loop is seamless.
       const C=(SITE.clients&&SITE.clients.length?SITE.clients:P.map(p=>({name:p.name})));
       const item=c=>{const pr=P.find(p=>p.name===c.name),inner=c.logo?`<img src="${url(c.logo)}" alt="${esc(c.name)}" loading="lazy">`:esc(c.name);
         return `<li>${pr?`<a href="${url('work/'+pr.slug+'.html')}">${inner}</a>`:`<span>${inner}</span>`}</li>`};
       const set=C.map(item).join('');
-      return `<div class="head"><h2>Brands I've <em>worked with</em></h2></div>
+      return `<div class="head"><h2>${em((HOME.clients||{}).title)}</h2></div>
       <div class="marquee"><ul class="clients" aria-label="Clients">${set}</ul><ul class="clients" aria-hidden="true">${set.replace(/<a /g,'<a tabindex="-1" ')}</ul></div>${SECTIONS._quotes()}`},
     _quotes:()=>`
       ${KW.length?`<div class="quotes">${KW.map(q=>`<figure><blockquote>${esc(q.quote)}</blockquote><figcaption>${esc(q.name)}, ${esc(q.role)}${q.company?', '+esc(q.company):''}</figcaption></figure>`).join('')}</div>`:''}`,
     'about-line':()=>`<div class="about">
         <div class="face" aria-hidden="true">${PHOTO?`<img src="${url(PHOTO)}" alt="">`:'D'}</div>
-        <div><p class="kick" style="margin:0 0 8px">About <span class="avail">Open to work</span></p><h2>I'm Dili. I design brands, then make them move in 2D and 3D.</h2><p>Based in Lagos, working with fintech, crypto and AI teams anywhere. Open to freelance projects and full-time roles.</p></div>
+        <div><p class="kick" style="margin:0 0 8px">About <span class="avail">Open to work</span></p><h2>${em((HOME.about||{}).title)}</h2><p>${esc((HOME.about||{}).text||'')}</p></div>
         <a class="btn ghost" href="${url('about.html')}">More about me</a>
       </div>`,
-    faq:()=>`<div class="faq"><h2>Before you <em>ask</em></h2><div>
-        <details open><summary>How long does a project take?</summary><p>A launch motion pack takes 2 to 3 weeks and a brand sprint 3 to 4 weeks. The retainer runs month to month.</p></details>
-        <details><summary>How many revisions do I get?</summary><p>Two rounds at every stage. We agree the look in style frames before anything moves, so there are few surprises later.</p></details>
-        <details><summary>How does pricing work?</summary><p>Each project has a clear scope and a fixed price, agreed before we start. The design retainer is monthly.</p></details>
-        <details><summary>What do I get at the end?</summary><p>Final files in every format and size you need, plus a handover guide.</p></details>
-        <details><summary>Are you open to full-time roles?</summary><p>Yes, both freelance projects and full-time roles. I'm based in Lagos and work with teams anywhere.</p></details>
-      </div></div>`,
-    cta:()=>`<div class="cta"><h2>Got a launch <em>coming up?</em></h2>
-        <p>Tell me what you're building and when it ships. I reply within one working day.</p>
+    faq:()=>{const s=HOME.faq||{},I=s.items||[];return !I.length?'':`<div class="faq"><h2>${em(s.title)}</h2><div>${I.map((q,i)=>`
+        <details${i?'':' open'}><summary>${esc(q.question)}</summary><p>${esc(q.answer)}</p></details>`).join('')}
+      </div></div>`},
+    cta:()=>`<div class="cta"><h2>${em((HOME.contact||{}).title)}</h2>
+        <p>${esc((HOME.contact||{}).text||'')}</p>
         <div class="pill"><a class="btn" data-link="call">Book a call</a><a class="btn ghost" data-link="whatsapp">WhatsApp</a><a class="btn ghost" data-link="email">Email</a></div></div>`
   };
-  $$('[data-section]').forEach(el=>{const f=SECTIONS[el.dataset.section];if(f)el.innerHTML=f()});
+  $$('[data-section]').forEach(el=>{const f=SECTIONS[el.dataset.section];if(f)el.innerHTML=f();if(!el.innerHTML&&el.closest('section'))el.closest('section').hidden=true});
 
   /* Project page: work/<slug>.html */
   if(page==='project'){

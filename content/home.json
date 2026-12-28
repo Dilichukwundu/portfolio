@@ -1,0 +1,110 @@
+{
+  "hero": {
+    "small_line": "A one-person studio for brand, motion and 3D",
+    "headline": "Brand, motion and 3D for fintech, AI and crypto startups",
+    "text": "I help ambitious tech teams look trustworthy, launch loud and stand out, with identities that move from the logo to the launch film.",
+    "call_button": "Book a call",
+    "work_button": "See work"
+  },
+  "clients": {
+    "title": "Brands I've *worked with*"
+  },
+  "work": {
+    "title": "Selected *work*",
+    "text": "Every project is tagged with the skills it used. Pick a discipline to filter, or open a project."
+  },
+  "services": {
+    "title": "Ways to work *together*",
+    "text": "Three clear offers. Each has a fixed scope, timeline and price, agreed before we start.",
+    "items": [
+      {
+        "name": "Brand sprint",
+        "text": "A new or refreshed identity, built to move from day one.",
+        "list": [
+          "Strategy and positioning",
+          "Logo, colour and type",
+          "Motion principles for the brand",
+          "Brand guidelines"
+        ],
+        "time": "About 3 to 4 weeks"
+      },
+      {
+        "name": "Launch motion pack",
+        "text": "Everything you need to launch a product or a feature.",
+        "list": [
+          "Launch or explainer film",
+          "Logo animation",
+          "3D product and card shots",
+          "Social cutdowns and ads"
+        ],
+        "time": "About 2 to 3 weeks"
+      },
+      {
+        "name": "Design retainer",
+        "text": "A monthly design partner for teams that ship every week.",
+        "list": [
+          "Campaign and social graphics",
+          "Motion for content and ads",
+          "Ongoing brand care",
+          "Priority turnaround"
+        ],
+        "time": "Monthly, cancel anytime"
+      }
+    ]
+  },
+  "process": {
+    "title": "How a project *runs*",
+    "text": "The same four stages every time, with two rounds of feedback in each.",
+    "items": [
+      {
+        "name": "Discover",
+        "text": "A call and a short brief to agree goals, audience, scope and dates."
+      },
+      {
+        "name": "Direct",
+        "text": "Moodboards and style frames, so we agree the look before anything moves."
+      },
+      {
+        "name": "Design",
+        "text": "Identity, layouts, animation and 3D, shared in previews as it grows."
+      },
+      {
+        "name": "Deliver",
+        "text": "Final files in every format and size, plus a handover guide."
+      }
+    ]
+  },
+  "about": {
+    "title": "I'm Dili. I design brands, then make them move in 2D and 3D.",
+    "text": "Based in Lagos, working with fintech, crypto and AI teams anywhere. Open to freelance projects and full-time roles."
+  },
+  "faq": {
+    "title": "Before you *ask*",
+    "items": [
+      {
+        "question": "How long does a project take?",
+        "answer": "A launch motion pack takes 2 to 3 weeks and a brand sprint 3 to 4 weeks. The retainer runs month to month."
+      },
+      {
+        "question": "How many revisions do I get?",
+        "answer": "Two rounds at every stage. We agree the look in style frames before anything moves, so there are few surprises later."
+      },
+      {
+        "question": "How does pricing work?",
+        "answer": "Each project has a clear scope and a fixed price, agreed before we start. The design retainer is monthly."
+      },
+      {
+        "question": "What do I get at the end?",
+        "answer": "Final files in every format and size you need, plus a handover guide."
+      },
+      {
+        "question": "Are you open to full-time roles?",
+        "answer": "Yes, both freelance projects and full-time roles. I'm based in Lagos and work with teams anywhere."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Got a launch *coming up?*",
+    "text": "Tell me what you're building and when it ships. I reply within one working day."
+  }
+}

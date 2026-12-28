@@ -144,8 +144,103 @@ collections:
           - {name: tall, label: Portrait 9:16 (shown smaller, four across), widget: boolean, default: false, required: false}
 
   - name: settings
-    label: Site settings
+    label: Home and settings
     files:
+      - name: home
+        label: Home page text
+        file: content/home.json
+        format: json
+        fields:
+          - name: hero
+            label: Top of the page
+            widget: object
+            fields:
+              - {name: small_line, label: Small line above the headline, widget: string, required: false}
+              - {name: headline, label: Big headline, widget: string, hint: "Type a * before and after words to make them slanted."}
+              - {name: text, label: Text under the headline, widget: text, required: false}
+              - {name: call_button, label: First button, widget: string}
+              - {name: work_button, label: Second button (goes to your work), widget: string}
+          - name: clients
+            label: Sliding row of brands
+            widget: object
+            collapsed: true
+            hint: "The brand names are under Links, brands and about."
+            fields:
+              - {name: title, label: Heading, widget: string, hint: "Type a * before and after words to make them slanted."}
+          - name: work
+            label: Selected work
+            widget: object
+            collapsed: true
+            fields:
+              - {name: title, label: Heading, widget: string, hint: "Type a * before and after words to make them slanted."}
+              - {name: text, label: Text, widget: text, required: false}
+          - name: services
+            label: Ways to work together (also on About)
+            widget: object
+            collapsed: true
+            fields:
+              - {name: title, label: Heading, widget: string, hint: "Type a * before and after words to make them slanted."}
+              - {name: text, label: Text, widget: text, required: false}
+              - name: items
+                label: Offers
+                label_singular: Offer
+                widget: list
+                required: false
+                collapsed: true
+                summary: "{{fields.name}}"
+                fields:
+                  - {name: name, label: Name, widget: string}
+                  - {name: text, label: Short text, widget: text, required: false}
+                  - {name: list, label: What you get, widget: list, required: false, field: {name: line, label: Line, widget: string}}
+                  - {name: time, label: How long it takes, widget: string, required: false}
+          - name: process
+            label: How a project runs (also on About)
+            widget: object
+            collapsed: true
+            fields:
+              - {name: title, label: Heading, widget: string, hint: "Type a * before and after words to make them slanted."}
+              - {name: text, label: Text, widget: text, required: false}
+              - name: items
+                label: Stages
+                label_singular: Stage
+                widget: list
+                required: false
+                collapsed: true
+                summary: "{{fields.name}}"
+                fields:
+                  - {name: name, label: Name, widget: string}
+                  - {name: text, label: Text, widget: text, required: false}
+          - name: about
+            label: Short about line
+            widget: object
+            collapsed: true
+            fields:
+              - {name: title, label: Heading, widget: string, hint: "Type a * before and after words to make them slanted."}
+              - {name: text, label: Text, widget: text, required: false}
+          - name: faq
+            label: Questions and answers (also on About)
+            widget: object
+            collapsed: true
+            fields:
+              - {name: title, label: Heading, widget: string, hint: "Type a * before and after words to make them slanted."}
+              - name: items
+                label: Questions
+                label_singular: Question
+                widget: list
+                required: false
+                collapsed: true
+                summary: "{{fields.question}}"
+                fields:
+                  - {name: question, label: Question, widget: string}
+                  - {name: answer, label: Answer, widget: text}
+          - name: contact
+            label: Contact block (bottom of every page)
+            widget: object
+            collapsed: true
+            fields:
+              - {name: title, label: Heading, widget: string, hint: "Type a * before and after words to make them slanted."}
+              - {name: text, label: Text, widget: text, required: false}
+
       - name: playground
         label: Playground (personal images and videos)
         file: content/playground.json

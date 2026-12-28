@@ -1,5 +1,6 @@
 // Builds the site data and project pages from the content/ folder.
 //   content/projects/<slug>.json  one file per project (edited in /admin or by hand)
+//   content/home.json             homepage text, services, process, questions
 //   content/site.json             links, client names, kind words, about text
 // Writes js/projects.js (the data every page reads) and work/<slug>.html (one page per project).
 // Cloudflare (tools/build-cloudflare.js) and Netlify (netlify.toml) run this on every deploy. Run it locally with:  node tools/make-project-pages.js
@@ -13,6 +14,7 @@ const list=v=>Array.isArray(v)?v.map(x=>typeof x==='string'?x:(x&&(x.item||x.nam
 const problems=[];
 
 const site=JSON.parse(fs.readFileSync(rel('content/site.json'),'utf8'));
+const home=JSON.parse(fs.readFileSync(rel('content/home.json'),'utf8')); // homepage words
 const files=fs.readdirSync(rel('content/projects')).filter(f=>f.endsWith('.json'));
 let projects=files.map(f=>{
   let j;
@@ -123,6 +125,7 @@ window.PROJECTS = ${JSON.stringify(projects.map(({order,draft,share,...p})=>p),n
 window.KIND_WORDS = ${JSON.stringify(site.kind_words||[])};
 window.SITE = ${JSON.stringify(SITE,null,1)};
 window.LITE = ${JSON.stringify(lite)};${process.env.SIZED?`\nwindow.SIZED = ${fs.readFileSync(process.env.SIZED,'utf8')};`:''}
+window.HOME = ${JSON.stringify(home,null,1)};
 window.PLAYGROUND = ${JSON.stringify(PLAY,null,1)};
 `;
 fs.writeFileSync(rel('js/projects.js'),out);
@@ -167,7 +170,10 @@ ${share(p)}
 for(const f of ['index','work','brand','motion','3d','playground','about'].map(n=>rel(n+'.html'))){
   const was=fs.readFileSync(f,'utf8');
   const nl=was.includes('\r\n')?'\r\n':'\n',size=homeCard===HOME_MADE?`${nl}<meta property="og:image:width" content="1200">${nl}<meta property="og:image:height" content="630">`:'';
-  const now=was.replace(/<meta property="og:image" content="[^"]*">(\s*<meta property="og:image:(width|height)" content="\d+">)*/,()=>`<meta property="og:image" content="${esc(SITE_URL+encodeURI(homeCard))}">${size}`)
+  // Homepage words: every tag marked data-home="part.field" gets its text from content/home.json
+  const words=t=>esc(t||'').replace(/\*([^*]+)\*/g,'<em>$1</em>');
+  const now=was.replace(/(<(\w+)[^>]* data-home="(\w+)\.(\w+)"[^>]*>)[\s\S]*?(<\/\2>)/g,(m,open,tag,a,b,close)=>open+words((home[a]||{})[b])+close)
+    .replace(/<meta property="og:image" content="[^"]*">(\s*<meta property="og:image:(width|height)" content="\d+">)*/,()=>`<meta property="og:image" content="${esc(SITE_URL+encodeURI(homeCard))}">${size}`)
     .replace(/(<meta property="og:url" content=")https?:\/\/[^\/"]+\//,(m,a)=>a+SITE_URL);
   if(now!==was)fs.writeFileSync(f,now);
 }
