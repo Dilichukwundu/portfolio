@@ -1,14 +1,14 @@
-// Cloudflare Pages build. Cloudflare runs "npm run build" on every push to main and publishes the dist folder.
+// Cloudflare build. Cloudflare runs "npm run build" on every push to main and publishes the dist folder (wrangler.jsonc).
 // 1. makes the pages from content/ (tools/make-project-pages.js), with this site's own address in the link cards
 // 2. copies the site to dist
 // 3. makes smaller copies of every picture, so phones do not download the full size
 const fs = require('fs'), path = require('path'), {execFileSync} = require('child_process');
 const root = path.join(__dirname, '..'), dist = path.join(root, 'dist');
-const LIMIT = 25 * 1024 * 1024; // Cloudflare Pages refuses larger files
+const LIMIT = 25 * 1024 * 1024; // Cloudflare refuses larger files
 const WIDTHS = [480, 828, 1280, 1920];
 
-// https://<hash>.<project>.pages.dev becomes https://<project>.pages.dev/ ; set SITE_URL in Cloudflare when there is a custom domain
-const site = (process.env.SITE_URL || (process.env.CF_PAGES_URL || 'https://dinduportfolio.pages.dev').replace(/^https:\/\/[^.]+\.([^.]+\.pages\.dev)/, 'https://$1')).replace(/\/*$/, '/');
+// The address people see. Change it here, or set SITE_URL in Cloudflare, when the address changes
+const site = (process.env.SITE_URL || 'https://dinduportfolio.dilichukwuvictory.workers.dev').replace(/\/*$/, '/');
 
 const walk = d => fs.readdirSync(d, {withFileTypes: true}).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 const rel = f => path.relative(root, f).replace(/\\/g, '/');
@@ -53,7 +53,7 @@ const rel = f => path.relative(root, f).replace(/\\/g, '/');
     fs.unlinkSync(f);
   }
 
-  // The editor: this address, sign in with a GitHub token, and every save publishes (500 a month are free)
+  // The editor: this address, sign in with a GitHub token, and every save publishes (3,000 build minutes a month are free)
   const cfg = path.join(dist, 'admin/config.yml');
   fs.writeFileSync(cfg, fs.readFileSync(cfg, 'utf8')
     .replace(/https:\/\/dinduportfolio\.netlify\.app/g, site.replace(/\/$/, ''))
