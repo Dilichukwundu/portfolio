@@ -1,0 +1,13 @@
+{
+  "name": "dili-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build-cloudflare.js"
+  },
+  "dependencies": {
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}

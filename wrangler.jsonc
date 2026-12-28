@@ -1,0 +1,6 @@
+{
+  // Cloudflare settings. The name must match the project name in the Cloudflare dashboard.
+  "name": "dinduportfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" }
+}

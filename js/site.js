@@ -29,13 +29,20 @@
   const lean=!!(net.saveData||/2g/.test(net.effectiveType||'')); // data saver: stills, no autoplay
   const quiet=still||lean;
   const clip=(f,t='')=>url((slow&&LITE[f]&&LITE[f].m)||f)+t;
-  // Pictures come through Netlify's image service at the size the screen needs; the original opens in the larger view
+  // Pictures load at the size the screen needs; the original opens in the larger view.
+  // Cloudflare: copies made by tools/build-cloudflare.js (window.SIZED = {file:[own width, copy widths...]}). Netlify: its image service.
+  const SIZED=window.SIZED,netlify=/\.netlify\.app$/.test(location.hostname);
   const web=f=>/^https?:/.test(f);
   const own=f=>web(f)?f:url(f);
-  const cdn=(f,w)=>local||web(f)||/\.(svg|gif)$/i.test(f)?own(f):`/.netlify/images?url=${encodeURIComponent('/'+f)}&w=${w}&q=85`;
+  const cdn=(f,w)=>{
+    if(SIZED&&SIZED[f]){const s=SIZED[f].slice(1).find(x=>x>=w);return s?url(`assets/sized/${s}/${encodeURI(f.replace('assets/',''))}.webp`):own(f)}
+    return !netlify||web(f)||/\.(svg|gif)$/i.test(f)?own(f):`/.netlify/images?url=${encodeURIComponent('/'+f)}&w=${w}&q=85`;
+  };
   const pic=(f,sizes,extra='')=>{
-    const c=cdn(f,1280),full=esc(own(f));
-    return c.startsWith('/.netlify')?`<img src="${esc(c)}" srcset="${[480,828,1280,1920,2560].map(w=>esc(cdn(f,w))+` ${w}w`).join(', ')}" sizes="${sizes}" data-full="${full}" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full" ${extra}>`:`<img src="${full}" data-full="${full}" ${extra}>`;
+    const c=cdn(f,1280),full=esc(own(f)),S=SIZED&&SIZED[f];
+    // commas split a srcset and spaces end an address, so both are encoded
+    const set=S?[...S.slice(1),S[0]].map(w=>`${esc((w===S[0]?own(f):cdn(f,w)).replace(/ /g,'%20').replace(/,/g,'%2C'))} ${w}w`).join(', '):[480,828,1280,1920,2560].map(w=>esc(cdn(f,w))+` ${w}w`).join(', ');
+    return S||c.startsWith('/.netlify')?`<img src="${esc(c)}" srcset="${set}" sizes="${sizes}" data-full="${full}" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.full" ${extra}>`:`<img src="${full}" data-full="${full}" ${extra}>`;
   };
   // Attributes for a clip: source, and a still that only loads when the clip is close (now=true loads it straight away)
   const vid=(f,{t='',poster='',now=false}={})=>{
