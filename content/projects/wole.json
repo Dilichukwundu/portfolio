@@ -1,0 +1,34 @@
+{
+  "title": "Wole",
+  "slug": "wole",
+  "order": 7,
+  "featured": false,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "A launch film for one card that works on every bus and train.",
+  "client": "",
+  "year": "2026",
+  "industry": "Transport card",
+  "tags": [
+    "Motion"
+  ],
+  "loop_video": "assets/video/wole.mp4",
+  "still_second": 10.3,
+  "film_with_sound": "assets/video/full/wole.mp4",
+  "portrait_film": "",
+  "poster": "",
+  "role": "Creative direction, script and motion design",
+  "deliverables": [
+    "28-second launch film, 16:9",
+    "Script and style frames",
+    "Screens and logo animation",
+    "Music and sound design"
+  ],
+  "description": "Black, white and danfo yellow. Short lines, spinning tokens and hard cuts keep it moving like the city does.\n\nIt makes one small promise at a time, until the last line: one tap for the whole city.",
+  "highlights_title": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "gallery_title": "",
+  "gallery": []
+}

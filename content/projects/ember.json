@@ -1,0 +1,34 @@
+{
+  "title": "Ember",
+  "slug": "ember",
+  "order": 11,
+  "featured": false,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "A launch film for a crypto app that tells you when to take profit.",
+  "client": "",
+  "year": "2026",
+  "industry": "Crypto app",
+  "tags": [
+    "Motion"
+  ],
+  "loop_video": "assets/video/ember.mp4",
+  "still_second": 10.3,
+  "film_with_sound": "assets/video/full/ember.mp4",
+  "portrait_film": "",
+  "poster": "",
+  "role": "Creative direction, script and motion design",
+  "deliverables": [
+    "25-second launch film, 16:9",
+    "Script and style frames",
+    "3D coins and logo",
+    "Music and sound design"
+  ],
+  "description": "It opens on one coin, pulls back to a wall of them, then comes back to one.\n\nThe mark spins in 3D, flashes and settles into the name, and the price line runs straight through it.",
+  "highlights_title": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "gallery_title": "",
+  "gallery": []
+}

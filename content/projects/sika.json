@@ -1,0 +1,34 @@
+{
+  "title": "Sika",
+  "slug": "sika",
+  "order": 10,
+  "featured": false,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "A launch film for an account that pays you back when you spend.",
+  "client": "",
+  "year": "2026",
+  "industry": "Money app",
+  "tags": [
+    "Motion"
+  ],
+  "loop_video": "assets/video/sika.mp4",
+  "still_second": 7.5,
+  "film_with_sound": "assets/video/full/sika.mp4",
+  "portrait_film": "",
+  "poster": "",
+  "role": "Creative direction, script and motion design",
+  "deliverables": [
+    "41-second launch film, 16:9",
+    "Script and style frames",
+    "3D coins and card",
+    "Music and sound design"
+  ],
+  "description": "Calm where most money films shout. Twelve coins open like a flower, a green sky slides past, and the card turns over once.\n\nTwo typefaces share every line, one steady and one growing.",
+  "highlights_title": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "gallery_title": "",
+  "gallery": []
+}

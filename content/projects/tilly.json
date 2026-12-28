@@ -1,0 +1,34 @@
+{
+  "title": "Tilly",
+  "slug": "tilly",
+  "order": 8,
+  "featured": false,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "A launch film for a card reader made for market stalls.",
+  "client": "",
+  "year": "2026",
+  "industry": "Card reader",
+  "tags": [
+    "Motion"
+  ],
+  "loop_video": "assets/video/tilly.mp4",
+  "still_second": 1.6,
+  "film_with_sound": "assets/video/full/tilly.mp4",
+  "portrait_film": "",
+  "poster": "",
+  "role": "Creative direction, script and motion design",
+  "deliverables": [
+    "41-second launch film, 16:9",
+    "Script and style frames",
+    "Screens and logo animation",
+    "Music and sound design"
+  ],
+  "description": "Big plain words do the selling. Letters stretch, arrows unroll into a line, and that line leads you from the stall to the sale.\n\nPhotos sit on blocks of colour so the sellers stay the heroes, not the gadget.",
+  "highlights_title": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "gallery_title": "",
+  "gallery": []
+}

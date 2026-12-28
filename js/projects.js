@@ -1332,6 +1332,353 @@ window.PROJECTS = [
   "confirm": true
  },
  {
+  "slug": "potluck",
+  "name": "Potluck",
+  "kind": "Social planning app",
+  "client": "",
+  "year": "2026",
+  "line": "A launch film for an app that plans the get-together, so all you do is show up.",
+  "tags": [
+   "Motion"
+  ],
+  "video": "assets/video/potluck.mp4",
+  "t": 9.5,
+  "film": "assets/video/full/potluck.mp4",
+  "portrait": "",
+  "poster": "",
+  "featured": false,
+  "role": "Creative direction, script and motion design",
+  "deliver": [
+   "67-second launch film, 16:9",
+   "Script and style frames",
+   "Screens and logo animation",
+   "Music and sound design"
+  ],
+  "description": "The best nights need planning, and nobody wants to do it. The film runs on that joke.\n\nWords climb a staircase of blocks, plates turn into windows on real nights, and the app builds itself on the beat, from the first invite to the last seat.",
+  "media": [],
+  "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "confirm": true
+ },
+ {
+  "slug": "addo",
+  "name": "Addo",
+  "kind": "Payments app",
+  "client": "",
+  "year": "2026",
+  "line": "A launch film for paying people by name. Put a plus in front of it, tap it, send it.",
+  "tags": [
+   "Motion"
+  ],
+  "video": "assets/video/addo.mp4",
+  "t": 0.6,
+  "film": "assets/video/full/addo.mp4",
+  "portrait": "",
+  "poster": "",
+  "featured": false,
+  "role": "Creative direction, script and motion design",
+  "deliver": [
+   "29-second launch film, 16:9",
+   "Script and style frames",
+   "3D phone animation",
+   "Music and sound design"
+  ],
+  "description": "One small sign carries the whole film. The plus gathers a ring of names, the names become a globe, and the globe turns into light.\n\nThe colour climbs from night to white and drops back again, so the app always lands in the dark.",
+  "media": [],
+  "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "confirm": true
+ },
+ {
+  "slug": "oya",
+  "name": "Oya",
+  "kind": "Language app",
+  "client": "",
+  "year": "2026",
+  "line": "A launch film for learning African languages by speaking them.",
+  "tags": [
+   "Motion"
+  ],
+  "video": "assets/video/oya.mp4",
+  "t": 7.5,
+  "film": "assets/video/full/oya.mp4",
+  "portrait": "",
+  "poster": "",
+  "featured": false,
+  "role": "Creative direction, script and motion design",
+  "deliver": [
+   "24-second launch film, 16:9",
+   "Script and style frames",
+   "Screens and logo animation",
+   "Music and sound design"
+  ],
+  "description": "Loud curved type, flat colour and rolling shapes, with quiet serif lines in between so the big words hit harder.\n\nIt ends where the idea started: speak like home.",
+  "media": [],
+  "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "confirm": true
+ },
+ {
+  "slug": "wole",
+  "name": "Wole",
+  "kind": "Transport card",
+  "client": "",
+  "year": "2026",
+  "line": "A launch film for one card that works on every bus and train.",
+  "tags": [
+   "Motion"
+  ],
+  "video": "assets/video/wole.mp4",
+  "t": 10.3,
+  "film": "assets/video/full/wole.mp4",
+  "portrait": "",
+  "poster": "",
+  "featured": false,
+  "role": "Creative direction, script and motion design",
+  "deliver": [
+   "28-second launch film, 16:9",
+   "Script and style frames",
+   "Screens and logo animation",
+   "Music and sound design"
+  ],
+  "description": "Black, white and danfo yellow. Short lines, spinning tokens and hard cuts keep it moving like the city does.\n\nIt makes one small promise at a time, until the last line: one tap for the whole city.",
+  "media": [],
+  "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "confirm": true
+ },
+ {
+  "slug": "tilly",
+  "name": "Tilly",
+  "kind": "Card reader",
+  "client": "",
+  "year": "2026",
+  "line": "A launch film for a card reader made for market stalls.",
+  "tags": [
+   "Motion"
+  ],
+  "video": "assets/video/tilly.mp4",
+  "t": 1.6,
+  "film": "assets/video/full/tilly.mp4",
+  "portrait": "",
+  "poster": "",
+  "featured": false,
+  "role": "Creative direction, script and motion design",
+  "deliver": [
+   "41-second launch film, 16:9",
+   "Script and style frames",
+   "Screens and logo animation",
+   "Music and sound design"
+  ],
+  "description": "Big plain words do the selling. Letters stretch, arrows unroll into a line, and that line leads you from the stall to the sale.\n\nPhotos sit on blocks of colour so the sellers stay the heroes, not the gadget.",
+  "media": [],
+  "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "confirm": true
+ },
+ {
+  "slug": "baton",
+  "name": "Baton",
+  "kind": "Work software",
+  "client": "",
+  "year": "2026",
+  "line": "A launch film for a work tool that passes each job to the next person.",
+  "tags": [
+   "Motion"
+  ],
+  "video": "assets/video/baton.mp4",
+  "t": 7.5,
+  "film": "assets/video/full/baton.mp4",
+  "portrait": "",
+  "poster": "",
+  "featured": false,
+  "role": "Creative direction, script and motion design",
+  "deliver": [
+   "30-second launch film, 16:9",
+   "Script and style frames",
+   "Screens and logo animation",
+   "Music and sound design"
+  ],
+  "description": "Most work gets lost between tools, so the film never drops anything. One blue pill is passed from word to word, then from window to window.\n\nThe camera follows it all the way into the button.",
+  "media": [],
+  "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "confirm": true
+ },
+ {
+  "slug": "sika",
+  "name": "Sika",
+  "kind": "Money app",
+  "client": "",
+  "year": "2026",
+  "line": "A launch film for an account that pays you back when you spend.",
+  "tags": [
+   "Motion"
+  ],
+  "video": "assets/video/sika.mp4",
+  "t": 7.5,
+  "film": "assets/video/full/sika.mp4",
+  "portrait": "",
+  "poster": "",
+  "featured": false,
+  "role": "Creative direction, script and motion design",
+  "deliver": [
+   "41-second launch film, 16:9",
+   "Script and style frames",
+   "3D coins and card",
+   "Music and sound design"
+  ],
+  "description": "Calm where most money films shout. Twelve coins open like a flower, a green sky slides past, and the card turns over once.\n\nTwo typefaces share every line, one steady and one growing.",
+  "media": [],
+  "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "confirm": true
+ },
+ {
+  "slug": "ember",
+  "name": "Ember",
+  "kind": "Crypto app",
+  "client": "",
+  "year": "2026",
+  "line": "A launch film for a crypto app that tells you when to take profit.",
+  "tags": [
+   "Motion"
+  ],
+  "video": "assets/video/ember.mp4",
+  "t": 10.3,
+  "film": "assets/video/full/ember.mp4",
+  "portrait": "",
+  "poster": "",
+  "featured": false,
+  "role": "Creative direction, script and motion design",
+  "deliver": [
+   "25-second launch film, 16:9",
+   "Script and style frames",
+   "3D coins and logo",
+   "Music and sound design"
+  ],
+  "description": "It opens on one coin, pulls back to a wall of them, then comes back to one.\n\nThe mark spins in 3D, flashes and settles into the name, and the price line runs straight through it.",
+  "media": [],
+  "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "confirm": true
+ },
+ {
+  "slug": "moda",
+  "name": "Moda",
+  "kind": "Spec film, design tool",
+  "client": "",
+  "year": "2026",
+  "line": "A self-set product film about making slides and designs without leaving Slack.",
+  "tags": [
+   "Motion"
+  ],
+  "video": "assets/video/moda.mp4",
+  "t": 7.5,
+  "film": "assets/video/full/moda.mp4",
+  "portrait": "",
+  "poster": "",
+  "featured": false,
+  "role": "Motion design",
+  "deliver": [
+   "39-second launch film, 16:9",
+   "Product screens and cursor animation",
+   "Music and sound design"
+  ],
+  "description": "A self-set piece, not commissioned by Moda. It follows one request through a chat thread, from the first message to the finished deck.",
+  "media": [],
+  "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "confirm": true
+ },
+ {
+  "slug": "kora",
+  "name": "Kora",
+  "kind": "Spec film, money card",
+  "client": "",
+  "year": "2026",
+  "line": "A self-set product film for a card that holds and spends many currencies.",
+  "tags": [
+   "Motion"
+  ],
+  "video": "assets/video/kora.mp4",
+  "t": 9.5,
+  "film": "",
+  "portrait": "",
+  "poster": "",
+  "featured": false,
+  "role": "Motion design",
+  "deliver": [
+   "16-second launch film, 16:9",
+   "Card and coin animation",
+   "Type and logo animation"
+  ],
+  "description": "A self-set piece, not commissioned by Kora. Coins, currencies and one metal card, moving from soft light into the dark and back out again.",
+  "media": [],
+  "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "confirm": true
+ },
+ {
+  "slug": "showreel-earlier",
+  "name": "Earlier showreel",
+  "kind": "Showreel",
+  "client": "",
+  "year": "2026",
+  "line": "Two minutes of brand, product and motion work from before the new reel.",
+  "tags": [
+   "Motion"
+  ],
+  "video": "assets/video/showreel-earlier.mp4",
+  "t": 1.5,
+  "film": "assets/video/reel-1080.mp4",
+  "portrait": "",
+  "poster": "",
+  "featured": false,
+  "role": "Brand and motion design",
+  "deliver": [
+   "2-minute showreel"
+  ],
+  "description": "",
+  "media": [],
+  "mediaTitle": "",
+  "hiTitle": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "confirm": true
+ },
+ {
   "slug": "krwq",
   "name": "KRWQ",
   "kind": "Stablecoin",
@@ -1867,7 +2214,7 @@ window.SITE = {
   ]
  }
 };
-window.LITE = {"assets/video/reel-1080.mp4":{"m":"assets/video/lite/reel-1080.mp4"},"assets/video/pilo.mp4":{"m":"assets/video/lite/pilo.mp4","s":"assets/video/lite/pilo.webp"},"assets/video/full/pilo.mp4":{"m":"assets/video/lite/full-pilo.mp4"},"assets/video/cases/pilo-lands.mp4":{"m":"assets/video/lite/cases-pilo-lands.mp4","s":"assets/video/lite/cases-pilo-lands.webp"},"assets/video/cases/pilo-construction.mp4":{"m":"assets/video/lite/cases-pilo-construction.mp4","s":"assets/video/lite/cases-pilo-construction.webp"},"assets/video/cases/pilo-colours.mp4":{"m":"assets/video/lite/cases-pilo-colours.mp4","s":"assets/video/lite/cases-pilo-colours.webp"},"assets/video/cases/pilo-type.mp4":{"m":"assets/video/lite/cases-pilo-type.mp4","s":"assets/video/lite/cases-pilo-type.webp"},"assets/video/full/pilo-launch.mp4":{"m":"assets/video/lite/full-pilo-launch.mp4"},"assets/video/full/pilo-app.mp4":{"m":"assets/video/lite/full-pilo-app.mp4"},"assets/video/cases/pilo-days.mp4":{"m":"assets/video/lite/cases-pilo-days.mp4","s":"assets/video/lite/cases-pilo-days.webp"},"assets/video/cases/pilo-portal.mp4":{"m":"assets/video/lite/cases-pilo-portal.mp4","s":"assets/video/lite/cases-pilo-portal.webp"},"assets/video/cases/pilo-pile-for.mp4":{"m":"assets/video/lite/cases-pilo-pile-for.mp4","s":"assets/video/lite/cases-pilo-pile-for.webp"},"assets/video/cases/pilo-poster-row.mp4":{"m":"assets/video/lite/cases-pilo-poster-row.mp4","s":"assets/video/lite/cases-pilo-poster-row.webp"},"assets/video/cases/pilo-post-1.mp4":{"m":"assets/video/lite/cases-pilo-post-1.mp4","s":"assets/video/lite/cases-pilo-post-1.webp"},"assets/video/cases/pilo-post-2.mp4":{"m":"assets/video/lite/cases-pilo-post-2.mp4","s":"assets/video/lite/cases-pilo-post-2.webp"},"assets/video/cases/pilo-post-3.mp4":{"m":"assets/video/lite/cases-pilo-post-3.mp4","s":"assets/video/lite/cases-pilo-post-3.webp"},"assets/video/cases/pilo-post-4.mp4":{"m":"assets/video/lite/cases-pilo-post-4.mp4","s":"assets/video/lite/cases-pilo-post-4.webp"},"assets/video/balaza.mp4":{"m":"assets/video/lite/balaza.mp4","s":"assets/video/lite/balaza.webp"},"assets/video/full/balaza.mp4":{"m":"assets/video/lite/full-balaza.mp4"},"assets/video/cases/balaza-logo.mp4":{"m":"assets/video/lite/cases-balaza-logo.mp4","s":"assets/video/lite/cases-balaza-logo.webp"},"assets/video/full/balaza-toaster.mp4":{"m":"assets/video/lite/full-balaza-toaster.mp4"},"assets/video/full/balaza-moods.mp4":{"m":"assets/video/lite/full-balaza-moods.mp4"},"assets/video/cases/balaza-portal.mp4":{"m":"assets/video/lite/cases-balaza-portal.mp4","s":"assets/video/lite/cases-balaza-portal.webp"},"assets/video/cases/balaza-short-1.mp4":{"m":"assets/video/lite/cases-balaza-short-1.mp4","s":"assets/video/lite/cases-balaza-short-1.webp"},"assets/video/cases/balaza-short-2.mp4":{"m":"assets/video/lite/cases-balaza-short-2.mp4","s":"assets/video/lite/cases-balaza-short-2.webp"},"assets/video/cases/balaza-short-3.mp4":{"m":"assets/video/lite/cases-balaza-short-3.mp4","s":"assets/video/lite/cases-balaza-short-3.webp"},"assets/video/cases/balaza-short-4.mp4":{"m":"assets/video/lite/cases-balaza-short-4.mp4","s":"assets/video/lite/cases-balaza-short-4.webp"},"assets/video/shipr.mp4":{"m":"assets/video/lite/shipr.mp4","s":"assets/video/lite/shipr.webp"},"assets/video/full/shipr.mp4":{"m":"assets/video/lite/full-shipr.mp4"},"assets/video/cases/shipr-logo.mp4":{"m":"assets/video/lite/cases-shipr-logo.mp4","s":"assets/video/lite/cases-shipr-logo.webp"},"assets/video/full/shipr-friday.mp4":{"m":"assets/video/lite/full-shipr-friday.mp4"},"assets/video/cases/shipr-bentos.mp4":{"m":"assets/video/lite/cases-shipr-bentos.mp4","s":"assets/video/lite/cases-shipr-bentos.webp"},"assets/video/cases/shipr-app.mp4":{"m":"assets/video/lite/cases-shipr-app.mp4","s":"assets/video/lite/cases-shipr-app.webp"},"assets/video/cases/shipr-maker.mp4":{"m":"assets/video/lite/cases-shipr-maker.mp4","s":"assets/video/lite/cases-shipr-maker.webp"},"assets/video/cases/shipr-home.mp4":{"m":"assets/video/lite/cases-shipr-home.mp4","s":"assets/video/lite/cases-shipr-home.webp"},"assets/video/cases/shipr-post-1.mp4":{"m":"assets/video/lite/cases-shipr-post-1.mp4","s":"assets/video/lite/cases-shipr-post-1.webp"},"assets/video/cases/shipr-post-2.mp4":{"m":"assets/video/lite/cases-shipr-post-2.mp4","s":"assets/video/lite/cases-shipr-post-2.webp"},"assets/video/cases/shipr-post-3.mp4":{"m":"assets/video/lite/cases-shipr-post-3.mp4","s":"assets/video/lite/cases-shipr-post-3.webp"},"assets/video/cases/shipr-post-4.mp4":{"m":"assets/video/lite/cases-shipr-post-4.mp4","s":"assets/video/lite/cases-shipr-post-4.webp"},"assets/video/krwq.mp4":{"m":"assets/video/lite/krwq.mp4","s":"assets/video/lite/krwq.webp"},"assets/video/full/krwq.mp4":{"m":"assets/video/lite/full-krwq.mp4"},"assets/video/kwikpik.mp4":{"m":"assets/video/lite/kwikpik.mp4","s":"assets/video/lite/kwikpik.webp"},"assets/video/full/kwikpik.mp4":{"m":"assets/video/lite/full-kwikpik.mp4"},"assets/video/full/kwikpik-portrait.mp4":{"m":"assets/video/lite/full-kwikpik-portrait.mp4"},"assets/video/moon.mp4":{"m":"assets/video/lite/moon.mp4","s":"assets/video/lite/moon.webp"},"assets/video/send.mp4":{"m":"assets/video/lite/send.mp4","s":"assets/video/lite/send.webp"},"assets/video/full/send.mp4":{"m":"assets/video/lite/full-send.mp4"},"assets/video/unifai.mp4":{"m":"assets/video/lite/unifai.mp4","s":"assets/video/lite/unifai.webp"},"assets/video/full/unifai.mp4":{"m":"assets/video/lite/full-unifai.mp4"},"assets/video/tradepal.mp4":{"m":"assets/video/lite/tradepal.mp4","s":"assets/video/lite/tradepal.webp"},"assets/video/full/tradepal-ai.mp4":{"m":"assets/video/lite/full-tradepal-ai.mp4"},"assets/video/hackrowd.mp4":{"m":"assets/video/lite/hackrowd.mp4","s":"assets/video/lite/hackrowd.webp"},"assets/video/full/hackrowd.mp4":{"m":"assets/video/lite/full-hackrowd.mp4"},"assets/video/glona.mp4":{"m":"assets/video/lite/glona.mp4","s":"assets/video/lite/glona.webp"},"assets/video/pryse.mp4":{"m":"assets/video/lite/pryse.mp4","s":"assets/video/lite/pryse.webp"},"assets/video/silverline.mp4":{"m":"assets/video/lite/silverline.mp4","s":"assets/video/lite/silverline.webp"},"assets/video/roost.mp4":{"m":"assets/video/lite/roost.mp4","s":"assets/video/lite/roost.webp"},"assets/video/aworan.mp4":{"m":"assets/video/lite/aworan.mp4","s":"assets/video/lite/aworan.webp"},"assets/video/full/aworan-ai.mp4":{"m":"assets/video/lite/full-aworan-ai.mp4"}};
+window.LITE = {"assets/video/reel-v6-1080.mp4":{"m":"assets/video/lite/reel-v6-1080.mp4"},"assets/video/pilo.mp4":{"m":"assets/video/lite/pilo.mp4","s":"assets/video/lite/pilo.webp"},"assets/video/full/pilo.mp4":{"m":"assets/video/lite/full-pilo.mp4"},"assets/video/cases/pilo-lands.mp4":{"m":"assets/video/lite/cases-pilo-lands.mp4","s":"assets/video/lite/cases-pilo-lands.webp"},"assets/video/cases/pilo-construction.mp4":{"m":"assets/video/lite/cases-pilo-construction.mp4","s":"assets/video/lite/cases-pilo-construction.webp"},"assets/video/cases/pilo-colours.mp4":{"m":"assets/video/lite/cases-pilo-colours.mp4","s":"assets/video/lite/cases-pilo-colours.webp"},"assets/video/cases/pilo-type.mp4":{"m":"assets/video/lite/cases-pilo-type.mp4","s":"assets/video/lite/cases-pilo-type.webp"},"assets/video/full/pilo-launch.mp4":{"m":"assets/video/lite/full-pilo-launch.mp4"},"assets/video/full/pilo-app.mp4":{"m":"assets/video/lite/full-pilo-app.mp4"},"assets/video/cases/pilo-days.mp4":{"m":"assets/video/lite/cases-pilo-days.mp4","s":"assets/video/lite/cases-pilo-days.webp"},"assets/video/cases/pilo-portal.mp4":{"m":"assets/video/lite/cases-pilo-portal.mp4","s":"assets/video/lite/cases-pilo-portal.webp"},"assets/video/cases/pilo-pile-for.mp4":{"m":"assets/video/lite/cases-pilo-pile-for.mp4","s":"assets/video/lite/cases-pilo-pile-for.webp"},"assets/video/cases/pilo-poster-row.mp4":{"m":"assets/video/lite/cases-pilo-poster-row.mp4","s":"assets/video/lite/cases-pilo-poster-row.webp"},"assets/video/cases/pilo-post-1.mp4":{"m":"assets/video/lite/cases-pilo-post-1.mp4","s":"assets/video/lite/cases-pilo-post-1.webp"},"assets/video/cases/pilo-post-2.mp4":{"m":"assets/video/lite/cases-pilo-post-2.mp4","s":"assets/video/lite/cases-pilo-post-2.webp"},"assets/video/cases/pilo-post-3.mp4":{"m":"assets/video/lite/cases-pilo-post-3.mp4","s":"assets/video/lite/cases-pilo-post-3.webp"},"assets/video/cases/pilo-post-4.mp4":{"m":"assets/video/lite/cases-pilo-post-4.mp4","s":"assets/video/lite/cases-pilo-post-4.webp"},"assets/video/balaza.mp4":{"m":"assets/video/lite/balaza.mp4","s":"assets/video/lite/balaza.webp"},"assets/video/full/balaza.mp4":{"m":"assets/video/lite/full-balaza.mp4"},"assets/video/cases/balaza-logo.mp4":{"m":"assets/video/lite/cases-balaza-logo.mp4","s":"assets/video/lite/cases-balaza-logo.webp"},"assets/video/full/balaza-toaster.mp4":{"m":"assets/video/lite/full-balaza-toaster.mp4"},"assets/video/full/balaza-moods.mp4":{"m":"assets/video/lite/full-balaza-moods.mp4"},"assets/video/cases/balaza-portal.mp4":{"m":"assets/video/lite/cases-balaza-portal.mp4","s":"assets/video/lite/cases-balaza-portal.webp"},"assets/video/cases/balaza-short-1.mp4":{"m":"assets/video/lite/cases-balaza-short-1.mp4","s":"assets/video/lite/cases-balaza-short-1.webp"},"assets/video/cases/balaza-short-2.mp4":{"m":"assets/video/lite/cases-balaza-short-2.mp4","s":"assets/video/lite/cases-balaza-short-2.webp"},"assets/video/cases/balaza-short-3.mp4":{"m":"assets/video/lite/cases-balaza-short-3.mp4","s":"assets/video/lite/cases-balaza-short-3.webp"},"assets/video/cases/balaza-short-4.mp4":{"m":"assets/video/lite/cases-balaza-short-4.mp4","s":"assets/video/lite/cases-balaza-short-4.webp"},"assets/video/shipr.mp4":{"m":"assets/video/lite/shipr.mp4","s":"assets/video/lite/shipr.webp"},"assets/video/full/shipr.mp4":{"m":"assets/video/lite/full-shipr.mp4"},"assets/video/cases/shipr-logo.mp4":{"m":"assets/video/lite/cases-shipr-logo.mp4","s":"assets/video/lite/cases-shipr-logo.webp"},"assets/video/full/shipr-friday.mp4":{"m":"assets/video/lite/full-shipr-friday.mp4"},"assets/video/cases/shipr-bentos.mp4":{"m":"assets/video/lite/cases-shipr-bentos.mp4","s":"assets/video/lite/cases-shipr-bentos.webp"},"assets/video/cases/shipr-app.mp4":{"m":"assets/video/lite/cases-shipr-app.mp4","s":"assets/video/lite/cases-shipr-app.webp"},"assets/video/cases/shipr-maker.mp4":{"m":"assets/video/lite/cases-shipr-maker.mp4","s":"assets/video/lite/cases-shipr-maker.webp"},"assets/video/cases/shipr-home.mp4":{"m":"assets/video/lite/cases-shipr-home.mp4","s":"assets/video/lite/cases-shipr-home.webp"},"assets/video/cases/shipr-post-1.mp4":{"m":"assets/video/lite/cases-shipr-post-1.mp4","s":"assets/video/lite/cases-shipr-post-1.webp"},"assets/video/cases/shipr-post-2.mp4":{"m":"assets/video/lite/cases-shipr-post-2.mp4","s":"assets/video/lite/cases-shipr-post-2.webp"},"assets/video/cases/shipr-post-3.mp4":{"m":"assets/video/lite/cases-shipr-post-3.mp4","s":"assets/video/lite/cases-shipr-post-3.webp"},"assets/video/cases/shipr-post-4.mp4":{"m":"assets/video/lite/cases-shipr-post-4.mp4","s":"assets/video/lite/cases-shipr-post-4.webp"},"assets/video/potluck.mp4":{"m":"assets/video/lite/potluck.mp4","s":"assets/video/lite/potluck.webp"},"assets/video/full/potluck.mp4":{"m":"assets/video/lite/full-potluck.mp4"},"assets/video/addo.mp4":{"m":"assets/video/lite/addo.mp4","s":"assets/video/lite/addo.webp"},"assets/video/full/addo.mp4":{"m":"assets/video/lite/full-addo.mp4"},"assets/video/oya.mp4":{"m":"assets/video/lite/oya.mp4","s":"assets/video/lite/oya.webp"},"assets/video/full/oya.mp4":{"m":"assets/video/lite/full-oya.mp4"},"assets/video/wole.mp4":{"m":"assets/video/lite/wole.mp4","s":"assets/video/lite/wole.webp"},"assets/video/full/wole.mp4":{"m":"assets/video/lite/full-wole.mp4"},"assets/video/tilly.mp4":{"m":"assets/video/lite/tilly.mp4","s":"assets/video/lite/tilly.webp"},"assets/video/full/tilly.mp4":{"m":"assets/video/lite/full-tilly.mp4"},"assets/video/baton.mp4":{"m":"assets/video/lite/baton.mp4","s":"assets/video/lite/baton.webp"},"assets/video/full/baton.mp4":{"m":"assets/video/lite/full-baton.mp4"},"assets/video/sika.mp4":{"m":"assets/video/lite/sika.mp4","s":"assets/video/lite/sika.webp"},"assets/video/full/sika.mp4":{"m":"assets/video/lite/full-sika.mp4"},"assets/video/ember.mp4":{"m":"assets/video/lite/ember.mp4","s":"assets/video/lite/ember.webp"},"assets/video/full/ember.mp4":{"m":"assets/video/lite/full-ember.mp4"},"assets/video/moda.mp4":{"m":"assets/video/lite/moda.mp4","s":"assets/video/lite/moda.webp"},"assets/video/full/moda.mp4":{"m":"assets/video/lite/full-moda.mp4"},"assets/video/kora.mp4":{"m":"assets/video/lite/kora.mp4","s":"assets/video/lite/kora.webp"},"assets/video/showreel-earlier.mp4":{"m":"assets/video/lite/showreel-earlier.mp4","s":"assets/video/lite/showreel-earlier.webp"},"assets/video/reel-1080.mp4":{"m":"assets/video/lite/reel-1080.mp4"},"assets/video/krwq.mp4":{"m":"assets/video/lite/krwq.mp4","s":"assets/video/lite/krwq.webp"},"assets/video/full/krwq.mp4":{"m":"assets/video/lite/full-krwq.mp4"},"assets/video/kwikpik.mp4":{"m":"assets/video/lite/kwikpik.mp4","s":"assets/video/lite/kwikpik.webp"},"assets/video/full/kwikpik.mp4":{"m":"assets/video/lite/full-kwikpik.mp4"},"assets/video/full/kwikpik-portrait.mp4":{"m":"assets/video/lite/full-kwikpik-portrait.mp4"},"assets/video/moon.mp4":{"m":"assets/video/lite/moon.mp4","s":"assets/video/lite/moon.webp"},"assets/video/send.mp4":{"m":"assets/video/lite/send.mp4","s":"assets/video/lite/send.webp"},"assets/video/full/send.mp4":{"m":"assets/video/lite/full-send.mp4"},"assets/video/unifai.mp4":{"m":"assets/video/lite/unifai.mp4","s":"assets/video/lite/unifai.webp"},"assets/video/full/unifai.mp4":{"m":"assets/video/lite/full-unifai.mp4"},"assets/video/tradepal.mp4":{"m":"assets/video/lite/tradepal.mp4","s":"assets/video/lite/tradepal.webp"},"assets/video/full/tradepal-ai.mp4":{"m":"assets/video/lite/full-tradepal-ai.mp4"},"assets/video/hackrowd.mp4":{"m":"assets/video/lite/hackrowd.mp4","s":"assets/video/lite/hackrowd.webp"},"assets/video/full/hackrowd.mp4":{"m":"assets/video/lite/full-hackrowd.mp4"},"assets/video/glona.mp4":{"m":"assets/video/lite/glona.mp4","s":"assets/video/lite/glona.webp"},"assets/video/pryse.mp4":{"m":"assets/video/lite/pryse.mp4","s":"assets/video/lite/pryse.webp"},"assets/video/silverline.mp4":{"m":"assets/video/lite/silverline.mp4","s":"assets/video/lite/silverline.webp"},"assets/video/roost.mp4":{"m":"assets/video/lite/roost.mp4","s":"assets/video/lite/roost.webp"},"assets/video/aworan.mp4":{"m":"assets/video/lite/aworan.mp4","s":"assets/video/lite/aworan.webp"},"assets/video/full/aworan-ai.mp4":{"m":"assets/video/lite/full-aworan-ai.mp4"}};
 window.PLAYGROUND = {
  "title": "Playground",
  "intro": "Images, videos and experiments I make for myself.",

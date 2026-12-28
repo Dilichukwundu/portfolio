@@ -95,7 +95,7 @@ const PLAY={title:pg.title||'Playground',intro:pg.intro||'',items:(pg.items||[])
 
 // Light versions and stills for slow connections: assets/video/lite/<name>.mp4 and .webp, made with ffmpeg
 const lite={};
-for(const f of ['assets/video/reel-1080.mp4',...projects.flatMap(p=>[p.video,p.film,p.portrait,...p.media.map(m=>m.video),...p.sections.flatMap(s=>s.media.map(m=>m.src))]),...PLAY.items.map(i=>i.src)]){
+for(const f of ['assets/video/reel-v6-1080.mp4',...projects.flatMap(p=>[p.video,p.film,p.portrait,...p.media.map(m=>m.video),...p.sections.flatMap(s=>s.media.map(m=>m.src))]),...PLAY.items.map(i=>i.src)]){
   if(!f||!/\.(mp4|webm|mov|m4v)$/i.test(f))continue;
   const n='assets/video/lite/'+f.replace('assets/','').replace('video/','').replace(/\.[^.]+$/,'').replace(/[\/ ]/g,'-'),o={};
   if(fs.existsSync(rel(n+'.mp4')))o.m=n+'.mp4';

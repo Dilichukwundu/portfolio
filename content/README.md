@@ -38,7 +38,7 @@ The Playground page comes from `content/playground.json`: `title`, `intro` and `
 | `gallery` | list of `{ "type": "image" or "video", "file": "path", "caption": "", "full_width": false }` |
 
 3. Run `node tools/make-project-pages.js`. It rebuilds `js/projects.js` and `work/*.html` and lists any missing files.
-   Netlify runs the same command on every deploy, so a push alone is enough on the live site.
+   Cloudflare runs `npm run build` (which includes this command) on every push to main, so a push alone is enough on the live site. Files over 25 MB are left out.
 4. Log the change at the top of `CHANGELOG.md` (that file is kept on Dili's PC only).
 
 ## Rules

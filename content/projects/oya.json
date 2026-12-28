@@ -1,0 +1,34 @@
+{
+  "title": "Oya",
+  "slug": "oya",
+  "order": 6,
+  "featured": false,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "A launch film for learning African languages by speaking them.",
+  "client": "",
+  "year": "2026",
+  "industry": "Language app",
+  "tags": [
+    "Motion"
+  ],
+  "loop_video": "assets/video/oya.mp4",
+  "still_second": 7.5,
+  "film_with_sound": "assets/video/full/oya.mp4",
+  "portrait_film": "",
+  "poster": "",
+  "role": "Creative direction, script and motion design",
+  "deliverables": [
+    "24-second launch film, 16:9",
+    "Script and style frames",
+    "Screens and logo animation",
+    "Music and sound design"
+  ],
+  "description": "Loud curved type, flat colour and rolling shapes, with quiet serif lines in between so the big words hit harder.\n\nIt ends where the idea started: speak like home.",
+  "highlights_title": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "gallery_title": "",
+  "gallery": []
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Earlier showreel",
+  "slug": "showreel-earlier",
+  "order": 14,
+  "featured": false,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "Two minutes of brand, product and motion work from before the new reel.",
+  "client": "",
+  "year": "2026",
+  "industry": "Showreel",
+  "tags": [
+    "Motion"
+  ],
+  "loop_video": "assets/video/showreel-earlier.mp4",
+  "still_second": 1.5,
+  "film_with_sound": "assets/video/reel-1080.mp4",
+  "portrait_film": "",
+  "poster": "",
+  "role": "Brand and motion design",
+  "deliverables": [
+    "2-minute showreel"
+  ],
+  "description": "",
+  "highlights_title": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "gallery_title": "",
+  "gallery": []
+}
