@@ -17,7 +17,8 @@
   const url=p=>ROOT+p;
 
   /* Slow connections. Every clip can have a light version and a still (assets/video/lite, listed in window.LITE).
-     The light one is used when the browser reports a slow network, or as soon as a clip struggles to play. */
+     The light one is used when the browser reports a slow network, or, in browsers that report nothing (Safari, Firefox),
+     when clips keep struggling to play. A connection reported as good always gets full quality. */
   const LITE=window.LITE||{},net=navigator.connection||{};
   let slow=!!(net.saveData||/2g|3g/.test(net.effectiveType||'')||(net.downlink&&net.downlink<.6));
   // Safari does not report network speed, so look at how long the page and its small files took to answer.
@@ -25,7 +26,7 @@
   const took=(performance.getEntriesByType?performance.getEntriesByType('resource'):[]).filter(r=>r.name.startsWith(ROOT)&&/\/(site\.css|projects\.js)/.test(r.name)).map(r=>r.duration);
   const nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
   if(!net.effectiveType&&took.length>1&&nav&&nav.responseEnd-nav.requestStart>350&&Math.min(...took)>450)slow=true;
-  try{slow=slow||sessionStorage.slow==='1'}catch(e){}
+  try{slow=slow||sessionStorage.slowNet==='1'}catch(e){}
   const lean=!!(net.saveData||/2g/.test(net.effectiveType||'')); // data saver: stills, no autoplay
   const quiet=still||lean;
   const clip=(f,t='')=>url((slow&&LITE[f]&&LITE[f].m)||f)+t;
@@ -294,11 +295,11 @@
   const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const v=e.target;if(v.dataset.poster)v.poster=v.dataset.poster;if(!slow&&!quiet&&!v.closest('.film'))v.preload='metadata';near.unobserve(v)}}),{rootMargin:'500px'});
   $$('video[data-clip]').forEach(v=>near.observe(v));
 
-  // A clip that is meant to play but has waited 3 seconds moves to its light version. When a second clip
+  // A clip that is meant to play but has waited 8 seconds moves to its light version. When a second clip
   // struggles too, the connection is slow and every clip moves.
   let stalls=0;
   const goLite=one=>{
-    if(++stalls>1){slow=true;try{sessionStorage.slow='1'}catch(e){}}
+    if(++stalls>1){slow=true;try{sessionStorage.slowNet='1'}catch(e){}}
     (slow?$$('video[data-clip]'):[one]).forEach(v=>{
       const L=LITE[v.dataset.clip],want=L&&L.m?url(L.m)+v.dataset.t:clip(v.dataset.clip,v.dataset.t);
       if(v.src===new URL(want,location.href).href||(v.readyState===4&&!v.paused))return;
@@ -308,7 +309,7 @@
     });
   };
   const waits=new WeakMap();
-  const wait=e=>{const v=e.target;if(slow||!v.dataset||!LITE[v.dataset.clip]||/\/lite\//.test(v.src))return;if(waits.get(v))return;waits.set(v,setTimeout(()=>{waits.delete(v);if(!v.paused&&v.readyState<3&&!document.hidden)goLite(v)},3000))};
+  const wait=e=>{const v=e.target;if(slow||net.effectiveType||!v.dataset||!LITE[v.dataset.clip]||/\/lite\//.test(v.src))return;if(waits.get(v))return;waits.set(v,setTimeout(()=>{waits.delete(v);if(!v.paused&&v.readyState<3&&!document.hidden)goLite(v)},8000))};
   ['play','waiting'].forEach(n=>document.addEventListener(n,wait,true));
   document.addEventListener('playing',e=>{clearTimeout(waits.get(e.target));waits.delete(e.target)},true);
   $$('video[data-clip]').forEach(v=>{if(v.autoplay||!v.paused)wait({target:v})});

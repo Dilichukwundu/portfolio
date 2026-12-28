@@ -2,6 +2,7 @@
 // 1. makes the pages from content/ (tools/make-project-pages.js), with this site's own address in the link cards
 // 2. copies the site to dist
 // 3. makes smaller copies of every picture, so phones do not download the full size
+// 4. cuts videos into 1 MB parts, which tools/worker.js streams to visitors
 const fs = require('fs'), path = require('path'), {execFileSync} = require('child_process');
 const root = path.join(__dirname, '..'), dist = path.join(root, 'dist');
 const LIMIT = 25 * 1024 * 1024; // Cloudflare refuses larger files
@@ -46,6 +47,19 @@ const rel = f => path.relative(root, f).replace(/\\/g, '/');
 
   const items = [...fs.readdirSync(root).filter(f => f.endsWith('.html') && f !== 'index-v4-layout.html'), 'work', 'js', 'css', 'assets', 'admin', 'content', '_redirects', '_headers'];
   for (const i of items) if (fs.existsSync(path.join(root, i))) fs.cpSync(path.join(root, i), path.join(dist, i), {recursive: true});
+
+  // Videos: parts plus a list the worker reads. This also means a video can be larger than 25 MB
+  const PART = 1024 * 1024, videos = {};
+  for (const f of walk(dist)) if (/\.(mp4|m4v|mov|webm)$/i.test(f)) {
+    const data = fs.readFileSync(f), id = require('crypto').createHash('sha256').update(data).digest('hex').slice(0, 16);
+    const dir = path.join(dist, 'assets/parts', id);
+    fs.mkdirSync(dir, {recursive: true});
+    for (let i = 0; i * PART < data.length; i++) fs.writeFileSync(path.join(dir, `${i}.bin`), data.subarray(i * PART, (i + 1) * PART));
+    videos[path.relative(dist, f).replace(/\\/g, '/')] = {id, size: data.length, part: PART};
+    fs.unlinkSync(f);
+  }
+  fs.mkdirSync(path.join(root, '.cloudflare'), {recursive: true});
+  fs.writeFileSync(path.join(root, '.cloudflare/videos.json'), JSON.stringify(videos));
 
   // A file over the limit would stop the whole site from publishing, so leave it out and say so
   for (const f of walk(dist)) if (fs.statSync(f).size > LIMIT) {
