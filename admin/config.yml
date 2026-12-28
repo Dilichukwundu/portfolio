@@ -1,9 +1,11 @@
 # Editor settings for Sveltia CMS (open /admin on the site).
-# Every save is a commit to main on GitHub; Netlify then rebuilds the site (netlify.toml).
+# Every save is a commit to main on GitHub. Netlify charges 15 credits each time the site is published, so a plain
+# save does not publish (skip_ci). "Save and Publish" or "Publish Changes" puts everything saved so far live in one go.
 backend:
   name: github
   repo: Dilichukwundu/portfolio
   branch: main
+  skip_ci: true
   # Login uses Netlify's GitHub OAuth provider (Netlify > Project configuration > Access & security > OAuth).
 
 site_url: https://dinduportfolio.netlify.app
