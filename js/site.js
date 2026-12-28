@@ -233,7 +233,9 @@
      with an optional strip: <div data-strip-for="gridId"></div> */
   $$('[data-grid]').forEach(grid=>{
     const only=grid.dataset.grid==='All'?CATS:grid.dataset.grid.split('|');
-    const list=P.filter(p=>p.tags.some(t=>only.includes(t)));
+    // On a one-discipline page, projects that are only that discipline come first
+    const solo=p=>only.length===1&&p.tags.length===1?0:1;
+    const list=P.filter(p=>p.tags.some(t=>only.includes(t))).sort((a,b)=>solo(a)-solo(b));
     grid.innerHTML=list.map((p,i)=>`<a class="card${p.featured&&i===0?' feature':''}" href="${url('work/'+p.slug+'.html')}" data-t="${esc(p.tags.join('|'))}">
       <div class="vid"><video ${vsrc(p)} muted loop playsinline preload="none" aria-hidden="true"></video><span class="go">View project &rarr;</span></div>
       <div class="meta"><h3>${esc(p.name)}</h3><span>${esc(p.kind)}</span></div>
@@ -315,10 +317,10 @@
   const reel=$('#reel'),snd=$('#snd');
   if(reel){
     if(slow&&!reel.src&&LITE[reel.dataset.clip])reel.src=clip(reel.dataset.clip);
-    if(still){reel.removeAttribute('autoplay');reel.pause()}
+    if(still){reel.removeAttribute('autoplay');reel.pause();const hold=()=>{reel.currentTime=5};reel.readyState?hold():reel.addEventListener('loadedmetadata',hold,{once:true})} // rests on the title, the first frame is black
     else if(!lean){const go=()=>reel.play().catch(()=>{});reel.addEventListener('canplay',go,{once:true});go()}
-    // Silent play skips the reel's own title card and end card
-    const IN=3.6,OUT=115;
+    // Silent play skips the reel's end card
+    const IN=0,OUT=62;
     const skip=()=>{if(reel.muted&&!still&&!reel.seeking&&(reel.currentTime<IN-.1||reel.currentTime>OUT)&&reel.seekable.length&&reel.seekable.end(0)>IN)reel.currentTime=IN};
     reel.addEventListener('timeupdate',skip);reel.addEventListener('loadedmetadata',skip);
     snd&&snd.addEventListener('click',()=>{

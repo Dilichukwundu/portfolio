@@ -1,0 +1,34 @@
+{
+  "title": "Baton",
+  "slug": "baton",
+  "order": 9,
+  "featured": false,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "A launch film for a work tool that passes each job to the next person.",
+  "client": "",
+  "year": "2026",
+  "industry": "Work software",
+  "tags": [
+    "Motion"
+  ],
+  "loop_video": "assets/video/baton.mp4",
+  "still_second": 7.5,
+  "film_with_sound": "assets/video/full/baton.mp4",
+  "portrait_film": "",
+  "poster": "",
+  "role": "Creative direction, script and motion design",
+  "deliverables": [
+    "30-second launch film, 16:9",
+    "Script and style frames",
+    "Screens and logo animation",
+    "Music and sound design"
+  ],
+  "description": "Most work gets lost between tools, so the film never drops anything. One blue pill is passed from word to word, then from window to window.\n\nThe camera follows it all the way into the button.",
+  "highlights_title": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "gallery_title": "",
+  "gallery": []
+}

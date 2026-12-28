@@ -1,0 +1,33 @@
+{
+  "title": "Moda",
+  "slug": "moda",
+  "order": 12,
+  "featured": false,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "A self-set product film about making slides and designs without leaving Slack.",
+  "client": "",
+  "year": "2026",
+  "industry": "Spec film, design tool",
+  "tags": [
+    "Motion"
+  ],
+  "loop_video": "assets/video/moda.mp4",
+  "still_second": 7.5,
+  "film_with_sound": "assets/video/full/moda.mp4",
+  "portrait_film": "",
+  "poster": "",
+  "role": "Motion design",
+  "deliverables": [
+    "39-second launch film, 16:9",
+    "Product screens and cursor animation",
+    "Music and sound design"
+  ],
+  "description": "A self-set piece, not commissioned by Moda. It follows one request through a chat thread, from the first message to the finished deck.",
+  "highlights_title": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "gallery_title": "",
+  "gallery": []
+}

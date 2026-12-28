@@ -1,0 +1,34 @@
+{
+  "title": "Potluck",
+  "slug": "potluck",
+  "order": 4,
+  "featured": false,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "A launch film for an app that plans the get-together, so all you do is show up.",
+  "client": "",
+  "year": "2026",
+  "industry": "Social planning app",
+  "tags": [
+    "Motion"
+  ],
+  "loop_video": "assets/video/potluck.mp4",
+  "still_second": 9.5,
+  "film_with_sound": "assets/video/full/potluck.mp4",
+  "portrait_film": "",
+  "poster": "",
+  "role": "Creative direction, script and motion design",
+  "deliverables": [
+    "67-second launch film, 16:9",
+    "Script and style frames",
+    "Screens and logo animation",
+    "Music and sound design"
+  ],
+  "description": "The best nights need planning, and nobody wants to do it. The film runs on that joke.\n\nWords climb a staircase of blocks, plates turn into windows on real nights, and the app builds itself on the beat, from the first invite to the last seat.",
+  "highlights_title": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "gallery_title": "",
+  "gallery": []
+}

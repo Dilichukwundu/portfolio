@@ -1,0 +1,33 @@
+{
+  "title": "Kora",
+  "slug": "kora",
+  "order": 13,
+  "featured": false,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "A self-set product film for a card that holds and spends many currencies.",
+  "client": "",
+  "year": "2026",
+  "industry": "Spec film, money card",
+  "tags": [
+    "Motion"
+  ],
+  "loop_video": "assets/video/kora.mp4",
+  "still_second": 9.5,
+  "film_with_sound": "",
+  "portrait_film": "",
+  "poster": "",
+  "role": "Motion design",
+  "deliverables": [
+    "16-second launch film, 16:9",
+    "Card and coin animation",
+    "Type and logo animation"
+  ],
+  "description": "A self-set piece, not commissioned by Kora. Coins, currencies and one metal card, moving from soft light into the dark and back out again.",
+  "highlights_title": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "gallery_title": "",
+  "gallery": []
+}

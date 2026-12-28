@@ -1,0 +1,34 @@
+{
+  "title": "Addo",
+  "slug": "addo",
+  "order": 5,
+  "featured": false,
+  "draft": false,
+  "needs_check": true,
+  "one_liner": "A launch film for paying people by name. Put a plus in front of it, tap it, send it.",
+  "client": "",
+  "year": "2026",
+  "industry": "Payments app",
+  "tags": [
+    "Motion"
+  ],
+  "loop_video": "assets/video/addo.mp4",
+  "still_second": 0.6,
+  "film_with_sound": "assets/video/full/addo.mp4",
+  "portrait_film": "",
+  "poster": "",
+  "role": "Creative direction, script and motion design",
+  "deliverables": [
+    "29-second launch film, 16:9",
+    "Script and style frames",
+    "3D phone animation",
+    "Music and sound design"
+  ],
+  "description": "One small sign carries the whole film. The plus gathers a ring of names, the names become a globe, and the globe turns into light.\n\nThe colour climbs from night to white and drops back again, so the app always lands in the dark.",
+  "highlights_title": "",
+  "highlights": [],
+  "stats": [],
+  "sections": [],
+  "gallery_title": "",
+  "gallery": []
+}
