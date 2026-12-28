@@ -2215,6 +2215,116 @@ window.SITE = {
  }
 };
 window.LITE = {"assets/video/reel-v6-1080.mp4":{"m":"assets/video/lite/reel-v6-1080.mp4"},"assets/video/pilo.mp4":{"m":"assets/video/lite/pilo.mp4","s":"assets/video/lite/pilo.webp"},"assets/video/full/pilo.mp4":{"m":"assets/video/lite/full-pilo.mp4"},"assets/video/cases/pilo-lands.mp4":{"m":"assets/video/lite/cases-pilo-lands.mp4","s":"assets/video/lite/cases-pilo-lands.webp"},"assets/video/cases/pilo-construction.mp4":{"m":"assets/video/lite/cases-pilo-construction.mp4","s":"assets/video/lite/cases-pilo-construction.webp"},"assets/video/cases/pilo-colours.mp4":{"m":"assets/video/lite/cases-pilo-colours.mp4","s":"assets/video/lite/cases-pilo-colours.webp"},"assets/video/cases/pilo-type.mp4":{"m":"assets/video/lite/cases-pilo-type.mp4","s":"assets/video/lite/cases-pilo-type.webp"},"assets/video/full/pilo-launch.mp4":{"m":"assets/video/lite/full-pilo-launch.mp4"},"assets/video/full/pilo-app.mp4":{"m":"assets/video/lite/full-pilo-app.mp4"},"assets/video/cases/pilo-days.mp4":{"m":"assets/video/lite/cases-pilo-days.mp4","s":"assets/video/lite/cases-pilo-days.webp"},"assets/video/cases/pilo-portal.mp4":{"m":"assets/video/lite/cases-pilo-portal.mp4","s":"assets/video/lite/cases-pilo-portal.webp"},"assets/video/cases/pilo-pile-for.mp4":{"m":"assets/video/lite/cases-pilo-pile-for.mp4","s":"assets/video/lite/cases-pilo-pile-for.webp"},"assets/video/cases/pilo-poster-row.mp4":{"m":"assets/video/lite/cases-pilo-poster-row.mp4","s":"assets/video/lite/cases-pilo-poster-row.webp"},"assets/video/cases/pilo-post-1.mp4":{"m":"assets/video/lite/cases-pilo-post-1.mp4","s":"assets/video/lite/cases-pilo-post-1.webp"},"assets/video/cases/pilo-post-2.mp4":{"m":"assets/video/lite/cases-pilo-post-2.mp4","s":"assets/video/lite/cases-pilo-post-2.webp"},"assets/video/cases/pilo-post-3.mp4":{"m":"assets/video/lite/cases-pilo-post-3.mp4","s":"assets/video/lite/cases-pilo-post-3.webp"},"assets/video/cases/pilo-post-4.mp4":{"m":"assets/video/lite/cases-pilo-post-4.mp4","s":"assets/video/lite/cases-pilo-post-4.webp"},"assets/video/balaza.mp4":{"m":"assets/video/lite/balaza.mp4","s":"assets/video/lite/balaza.webp"},"assets/video/full/balaza.mp4":{"m":"assets/video/lite/full-balaza.mp4"},"assets/video/cases/balaza-logo.mp4":{"m":"assets/video/lite/cases-balaza-logo.mp4","s":"assets/video/lite/cases-balaza-logo.webp"},"assets/video/full/balaza-toaster.mp4":{"m":"assets/video/lite/full-balaza-toaster.mp4"},"assets/video/full/balaza-moods.mp4":{"m":"assets/video/lite/full-balaza-moods.mp4"},"assets/video/cases/balaza-portal.mp4":{"m":"assets/video/lite/cases-balaza-portal.mp4","s":"assets/video/lite/cases-balaza-portal.webp"},"assets/video/cases/balaza-short-1.mp4":{"m":"assets/video/lite/cases-balaza-short-1.mp4","s":"assets/video/lite/cases-balaza-short-1.webp"},"assets/video/cases/balaza-short-2.mp4":{"m":"assets/video/lite/cases-balaza-short-2.mp4","s":"assets/video/lite/cases-balaza-short-2.webp"},"assets/video/cases/balaza-short-3.mp4":{"m":"assets/video/lite/cases-balaza-short-3.mp4","s":"assets/video/lite/cases-balaza-short-3.webp"},"assets/video/cases/balaza-short-4.mp4":{"m":"assets/video/lite/cases-balaza-short-4.mp4","s":"assets/video/lite/cases-balaza-short-4.webp"},"assets/video/shipr.mp4":{"m":"assets/video/lite/shipr.mp4","s":"assets/video/lite/shipr.webp"},"assets/video/full/shipr.mp4":{"m":"assets/video/lite/full-shipr.mp4"},"assets/video/cases/shipr-logo.mp4":{"m":"assets/video/lite/cases-shipr-logo.mp4","s":"assets/video/lite/cases-shipr-logo.webp"},"assets/video/full/shipr-friday.mp4":{"m":"assets/video/lite/full-shipr-friday.mp4"},"assets/video/cases/shipr-bentos.mp4":{"m":"assets/video/lite/cases-shipr-bentos.mp4","s":"assets/video/lite/cases-shipr-bentos.webp"},"assets/video/cases/shipr-app.mp4":{"m":"assets/video/lite/cases-shipr-app.mp4","s":"assets/video/lite/cases-shipr-app.webp"},"assets/video/cases/shipr-maker.mp4":{"m":"assets/video/lite/cases-shipr-maker.mp4","s":"assets/video/lite/cases-shipr-maker.webp"},"assets/video/cases/shipr-home.mp4":{"m":"assets/video/lite/cases-shipr-home.mp4","s":"assets/video/lite/cases-shipr-home.webp"},"assets/video/cases/shipr-post-1.mp4":{"m":"assets/video/lite/cases-shipr-post-1.mp4","s":"assets/video/lite/cases-shipr-post-1.webp"},"assets/video/cases/shipr-post-2.mp4":{"m":"assets/video/lite/cases-shipr-post-2.mp4","s":"assets/video/lite/cases-shipr-post-2.webp"},"assets/video/cases/shipr-post-3.mp4":{"m":"assets/video/lite/cases-shipr-post-3.mp4","s":"assets/video/lite/cases-shipr-post-3.webp"},"assets/video/cases/shipr-post-4.mp4":{"m":"assets/video/lite/cases-shipr-post-4.mp4","s":"assets/video/lite/cases-shipr-post-4.webp"},"assets/video/potluck.mp4":{"m":"assets/video/lite/potluck.mp4","s":"assets/video/lite/potluck.webp"},"assets/video/full/potluck.mp4":{"m":"assets/video/lite/full-potluck.mp4"},"assets/video/addo.mp4":{"m":"assets/video/lite/addo.mp4","s":"assets/video/lite/addo.webp"},"assets/video/full/addo.mp4":{"m":"assets/video/lite/full-addo.mp4"},"assets/video/oya.mp4":{"m":"assets/video/lite/oya.mp4","s":"assets/video/lite/oya.webp"},"assets/video/full/oya.mp4":{"m":"assets/video/lite/full-oya.mp4"},"assets/video/wole.mp4":{"m":"assets/video/lite/wole.mp4","s":"assets/video/lite/wole.webp"},"assets/video/full/wole.mp4":{"m":"assets/video/lite/full-wole.mp4"},"assets/video/tilly.mp4":{"m":"assets/video/lite/tilly.mp4","s":"assets/video/lite/tilly.webp"},"assets/video/full/tilly.mp4":{"m":"assets/video/lite/full-tilly.mp4"},"assets/video/baton.mp4":{"m":"assets/video/lite/baton.mp4","s":"assets/video/lite/baton.webp"},"assets/video/full/baton.mp4":{"m":"assets/video/lite/full-baton.mp4"},"assets/video/sika.mp4":{"m":"assets/video/lite/sika.mp4","s":"assets/video/lite/sika.webp"},"assets/video/full/sika.mp4":{"m":"assets/video/lite/full-sika.mp4"},"assets/video/ember.mp4":{"m":"assets/video/lite/ember.mp4","s":"assets/video/lite/ember.webp"},"assets/video/full/ember.mp4":{"m":"assets/video/lite/full-ember.mp4"},"assets/video/moda.mp4":{"m":"assets/video/lite/moda.mp4","s":"assets/video/lite/moda.webp"},"assets/video/full/moda.mp4":{"m":"assets/video/lite/full-moda.mp4"},"assets/video/kora.mp4":{"m":"assets/video/lite/kora.mp4","s":"assets/video/lite/kora.webp"},"assets/video/showreel-earlier.mp4":{"m":"assets/video/lite/showreel-earlier.mp4","s":"assets/video/lite/showreel-earlier.webp"},"assets/video/reel-1080.mp4":{"m":"assets/video/lite/reel-1080.mp4"},"assets/video/krwq.mp4":{"m":"assets/video/lite/krwq.mp4","s":"assets/video/lite/krwq.webp"},"assets/video/full/krwq.mp4":{"m":"assets/video/lite/full-krwq.mp4"},"assets/video/kwikpik.mp4":{"m":"assets/video/lite/kwikpik.mp4","s":"assets/video/lite/kwikpik.webp"},"assets/video/full/kwikpik.mp4":{"m":"assets/video/lite/full-kwikpik.mp4"},"assets/video/full/kwikpik-portrait.mp4":{"m":"assets/video/lite/full-kwikpik-portrait.mp4"},"assets/video/moon.mp4":{"m":"assets/video/lite/moon.mp4","s":"assets/video/lite/moon.webp"},"assets/video/send.mp4":{"m":"assets/video/lite/send.mp4","s":"assets/video/lite/send.webp"},"assets/video/full/send.mp4":{"m":"assets/video/lite/full-send.mp4"},"assets/video/unifai.mp4":{"m":"assets/video/lite/unifai.mp4","s":"assets/video/lite/unifai.webp"},"assets/video/full/unifai.mp4":{"m":"assets/video/lite/full-unifai.mp4"},"assets/video/tradepal.mp4":{"m":"assets/video/lite/tradepal.mp4","s":"assets/video/lite/tradepal.webp"},"assets/video/full/tradepal-ai.mp4":{"m":"assets/video/lite/full-tradepal-ai.mp4"},"assets/video/hackrowd.mp4":{"m":"assets/video/lite/hackrowd.mp4","s":"assets/video/lite/hackrowd.webp"},"assets/video/full/hackrowd.mp4":{"m":"assets/video/lite/full-hackrowd.mp4"},"assets/video/glona.mp4":{"m":"assets/video/lite/glona.mp4","s":"assets/video/lite/glona.webp"},"assets/video/pryse.mp4":{"m":"assets/video/lite/pryse.mp4","s":"assets/video/lite/pryse.webp"},"assets/video/silverline.mp4":{"m":"assets/video/lite/silverline.mp4","s":"assets/video/lite/silverline.webp"},"assets/video/roost.mp4":{"m":"assets/video/lite/roost.mp4","s":"assets/video/lite/roost.webp"},"assets/video/aworan.mp4":{"m":"assets/video/lite/aworan.mp4","s":"assets/video/lite/aworan.webp"},"assets/video/full/aworan-ai.mp4":{"m":"assets/video/lite/full-aworan-ai.mp4"}};
+window.HOME = {
+ "hero": {
+  "small_line": "A one-person studio for brand, motion and 3D",
+  "headline": "Brand, motion and 3D for fintech, AI and crypto startups",
+  "text": "I help ambitious tech teams look trustworthy, launch loud and stand out, with identities that move from the logo to the launch film.",
+  "call_button": "Book a call",
+  "work_button": "See work"
+ },
+ "clients": {
+  "title": "Brands I've *worked with*"
+ },
+ "work": {
+  "title": "Selected *work*",
+  "text": "Every project is tagged with the skills it used. Pick a discipline to filter, or open a project."
+ },
+ "services": {
+  "title": "Ways to work *together*",
+  "text": "Three clear offers. Each has a fixed scope, timeline and price, agreed before we start.",
+  "items": [
+   {
+    "name": "Brand sprint",
+    "text": "A new or refreshed identity, built to move from day one.",
+    "list": [
+     "Strategy and positioning",
+     "Logo, colour and type",
+     "Motion principles for the brand",
+     "Brand guidelines"
+    ],
+    "time": "About 3 to 4 weeks"
+   },
+   {
+    "name": "Launch motion pack",
+    "text": "Everything you need to launch a product or a feature.",
+    "list": [
+     "Launch or explainer film",
+     "Logo animation",
+     "3D product and card shots",
+     "Social cutdowns and ads"
+    ],
+    "time": "About 2 to 3 weeks"
+   },
+   {
+    "name": "Design retainer",
+    "text": "A monthly design partner for teams that ship every week.",
+    "list": [
+     "Campaign and social graphics",
+     "Motion for content and ads",
+     "Ongoing brand care",
+     "Priority turnaround"
+    ],
+    "time": "Monthly, cancel anytime"
+   }
+  ]
+ },
+ "process": {
+  "title": "How a project *runs*",
+  "text": "The same four stages every time, with two rounds of feedback in each.",
+  "items": [
+   {
+    "name": "Discover",
+    "text": "A call and a short brief to agree goals, audience, scope and dates."
+   },
+   {
+    "name": "Direct",
+    "text": "Moodboards and style frames, so we agree the look before anything moves."
+   },
+   {
+    "name": "Design",
+    "text": "Identity, layouts, animation and 3D, shared in previews as it grows."
+   },
+   {
+    "name": "Deliver",
+    "text": "Final files in every format and size, plus a handover guide."
+   }
+  ]
+ },
+ "about": {
+  "title": "I'm Dili. I design brands, then make them move in 2D and 3D.",
+  "text": "Based in Lagos, working with fintech, crypto and AI teams anywhere. Open to freelance projects and full-time roles."
+ },
+ "faq": {
+  "title": "Before you *ask*",
+  "items": [
+   {
+    "question": "How long does a project take?",
+    "answer": "A launch motion pack takes 2 to 3 weeks and a brand sprint 3 to 4 weeks. The retainer runs month to month."
+   },
+   {
+    "question": "How many revisions do I get?",
+    "answer": "Two rounds at every stage. We agree the look in style frames before anything moves, so there are few surprises later."
+   },
+   {
+    "question": "How does pricing work?",
+    "answer": "Each project has a clear scope and a fixed price, agreed before we start. The design retainer is monthly."
+   },
+   {
+    "question": "What do I get at the end?",
+    "answer": "Final files in every format and size you need, plus a handover guide."
+   },
+   {
+    "question": "Are you open to full-time roles?",
+    "answer": "Yes, both freelance projects and full-time roles. I'm based in Lagos and work with teams anywhere."
+   }
+  ]
+ },
+ "contact": {
+  "title": "Got a launch *coming up?*",
+  "text": "Tell me what you're building and when it ships. I reply within one working day."
+ }
+};
 window.PLAYGROUND = {
  "title": "Playground",
  "intro": "Images, videos and experiments I make for myself.",
