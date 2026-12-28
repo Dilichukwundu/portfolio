@@ -5,3 +5,5 @@ assets/sheet*.jpg
 assets/frames/
 assets/video/reel-hero-720.mp4
 assets/video/managemysite.mp4
+node_modules/
+dist/

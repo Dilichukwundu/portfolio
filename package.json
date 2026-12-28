@@ -1,0 +1,10 @@
+{
+  "name": "dili-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build-cloudflare.js"
+  },
+  "dependencies": {
+    "sharp": "0.35.6"
+  }
+}
