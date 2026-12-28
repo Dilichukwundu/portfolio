@@ -1,6 +1,6 @@
 {
   "hero": {
-    "small_line": "A one-person studio for brand, motion and 3D",
+    "small_line": "",
     "headline": "Brand, motion and 3D for fintech, AI and crypto startups",
     "text": "I help ambitious tech teams look trustworthy, launch loud and stand out, with identities that move from the logo to the launch film.",
     "call_button": "Book a call",
@@ -78,8 +78,8 @@
   "about": {
     "title": "I'm Dili. I design brands, then make them move in 2D and 3D.",
     "text": "Based in Lagos, working with fintech, crypto and AI teams anywhere. Open to freelance projects and full-time roles.",
-    "small_line": "About",
-    "button": "More about me"
+    "button": "More about me",
+    "small_line": "About"
   },
   "faq": {
     "title": "Before you *ask*",
@@ -111,7 +111,7 @@
     "text": "Tell me what you're building and when it ships. I reply within one working day."
   },
   "seo": {
-    "title": "Dili, brand, motion and 3D designer",
-    "description": "Dili is a brand, motion and 3D designer in Lagos, working with fintech, crypto and AI startups."
+    "description": "Dili is a brand, motion and 3D designer in Lagos, working with fintech, crypto and AI startups.",
+    "title": "Dili, brand, motion and 3D designer"
   }
 }
